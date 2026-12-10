@@ -102,6 +102,18 @@ El panel **Goal** guarda los marcados manuales en este equipo, por dirección de
 
 Importar una key parcial solo propone bosses y umbrales observados; una key terminada fuera de tiempo puede añadir los checks de completado sin avanzar Goal. El addon no se conecta al servidor ni puede comprobar cuándo recibiste los permisos.
 
+## Combat Log en vivo (POC)
+
+1. Instala el APWorld de esta rama y abre **Manual Client → Combat Log**. Puedes dejar Archipelago desconectado.
+2. Pulsa **Browse…** o escribe la ruta de WoW Retail (`World of Warcraft`, `_retail_` o `_retail_/Logs`). Pulsa **Start** antes de insertar la piedra. En WoW, habilita **Advanced Combat Logging** y activa `/combatlog` manualmente.
+3. Juega una Mítica+ y compara el inicio, nivel, especialización, wipes, bosses derrotados y cierre con lo que muestra el juego. El diagnóstico muestra la hora del evento, la hora de lectura y su diferencia. Usa **Copy** para copiar las últimas 1.000 filas y **Stop** para terminar la sesión.
+
+`Dungeon ID` es el ID de modo desafío (por ejemplo, Murder Row `587`); `Instance ID` identifica el mapa (`2813`). La spec solo se atribuye al GUID `Player-…` con afiliación **Mine**; puede quedar en blanco hasta que aparezcan tanto ese GUID como su `COMBATANT_INFO`. `Reset / empty end` identifica el cierre con ceros. `Completed (timing unknown)` confirma que acabó, pero el log no dice si fue a tiempo. El retraso incluye el tiempo que tardó WoW en escribir al disco: [Archon describe que Midnight puede escribir varios minutos después del combate](https://www.archon.gg/wow/articles/help/archon-app-help-and-faq).
+
+El lector sondea `_retail_/Logs` en modo de solo lectura, parte del final de los archivos existentes y filtra eventos anteriores a **Start**, incluso si llegan después. Si se mueve un archivo fuera de la carpeta antes del siguiente sondeo, pueden perderse sus últimos bytes; tampoco se puede detectar de forma fiable un truncamiento que vuelva a superar el offset entre sondeos. Los diagnósticos se quedan en el cliente y no envían checks ni datos a Archon. El flujo **Import from clipboard** sigue disponible.
+
+Se contrastó el formato con [WowCoach V22](https://wowcoach.gg/docs/combat-log), [wow-mplus-logs](https://github.com/cody-young/wow-mplus-logs) y archivos reales de Retail 12.1.5 y 12.1.7. La comparación simultánea con el juego queda para la prueba en vivo. Después, la integración con el motor de checks necesitará deduplicación, persistencia, recuperación y validación de permisos; para Enemy Forces habrá que contrastar los NPC IDs con la rotación y los valores de [Mythic Dungeon Tools](https://github.com/Nnoggie/MythicDungeonTools).
+
 ## Build y pruebas
 
 ```powershell

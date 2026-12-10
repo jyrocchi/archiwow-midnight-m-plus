@@ -507,6 +507,7 @@ class ManualContext(SuperContext):
         from kivy.uix.treeview import TreeView, TreeViewLabel, TreeViewNode
         from kivy.config import ConfigParser
         from .ChecksView import ChecksView
+        from .CombatLogView import CombatLogView
 
         class ManualTabLayout(BoxLayout):
             pass
@@ -601,6 +602,10 @@ class ManualContext(SuperContext):
                 panel.content.add_widget(self.tracker_and_locations_panel)
 
                 self.build_tracker_and_locations_table()
+
+                combat_log_view = CombatLogView()
+                self.add_client_tab("Combat Log", combat_log_view)
+                self.bind(on_stop=combat_log_view.stop)
 
                 return self.container
 
