@@ -352,7 +352,7 @@ class ManualContext(SuperContext):
             self.wow_live_pending = pending
             self.wow_live_retry_at = 0
         if record_goal:
-            self.save_wow_timed_run(run.dungeon, run.spec, toggle=False)
+            self.save_wow_timed_run(run.dungeon, run.spec)
             self.ui.request_update_tracker_and_locations_table()
         return len(added), record_goal
 
@@ -380,7 +380,7 @@ class ManualContext(SuperContext):
         if expected_actions is not None and (locations, record_goal) != expected_actions:
             raise ValueError("The pending checks changed. Import the report again to review them.")
         if record_goal:
-            self.save_wow_timed_run(run.dungeon, run.spec, toggle=False)
+            self.save_wow_timed_run(run.dungeon, run.spec)
         queued = 0
         for address in locations:
             if reason := self.queue_location_check(address):
@@ -391,14 +391,11 @@ class ManualContext(SuperContext):
             self.ui.request_update_tracker_and_locations_table()
         return queued, record_goal
 
-    def save_wow_timed_run(self, dungeon, spec, *, toggle):
+    def save_wow_timed_run(self, dungeon, spec):
         if self.wow_timed_path is None:
             raise ValueError("This slot has no local timed-run log.")
         runs = load_runs(self.wow_timed_path)
-        if toggle:
-            runs.symmetric_difference_update({(dungeon, spec)})
-        else:
-            runs.add((dungeon, spec))
+        runs.add((dungeon, spec))
         save_runs(self.wow_timed_path, runs)
         self.wow_timed = runs
 
@@ -899,25 +896,6 @@ class ManualContext(SuperContext):
                 send_button.bind(on_release=send_reviewed_run)
                 dialog.open()
 
-            def submit_wow_action(self, action):
-                if not self.ctx.server or self.ctx.slot is None:
-                    return False
-                kind, dungeon_id, spec = action
-                if kind != "timed":
-                    return False
-                if PERMITS[dungeon_id] not in self.ctx.received_dungeon_permits():
-                    logger.info(f"Required item: {PERMITS[dungeon_id]}.")
-                    return False
-                if spec not in self.ctx.available_specializations():
-                    return False
-                try:
-                    self.ctx.save_wow_timed_run(dungeon_id, spec, toggle=True)
-                except (OSError, ValueError):
-                    logger.exception("Could not save this slot's timed runs.")
-                    return False
-                self.request_update_tracker_and_locations_table()
-                return True
-
             def build_tracker_and_locations_table(self):
                 Window.bind(mouse_pos=self.window_mouseover)
 
@@ -951,7 +929,7 @@ class ManualContext(SuperContext):
                     import_button = Button(text=import_run_label, size_hint_x=None, width=dp(210))
                     import_button.bind(on_release=self.preview_wow_clipboard)
                     controls_styled_layout.add_widget(import_button)
-                    self.wow_checks = ChecksView(self.submit_wow_action)
+                    self.wow_checks = ChecksView()
                     self.tracker_and_locations_panel.add_widget(self.wow_checks)
                     self.refresh_wow_checks()
                     return

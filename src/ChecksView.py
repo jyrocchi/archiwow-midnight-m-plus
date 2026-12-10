@@ -19,9 +19,8 @@ COLORS = {
 
 
 class ChecksView(BoxLayout):
-    def __init__(self, submit, **kwargs):
+    def __init__(self, **kwargs):
         super().__init__(orientation="horizontal", spacing=dp(12), **kwargs)
-        self.submit = submit
         self.expanded = set()
         self.left_rows = []
         self.right_rows = []
@@ -70,10 +69,6 @@ class ChecksView(BoxLayout):
             label.bind(width=lambda widget, width: setattr(widget, "text_size", (max(0, width), None)))
             label.bind(texture_size=lambda _widget, size, line=line: setattr(line, "height", max(dp(28), size[1] + dp(6))))
             line.add_widget(label)
-            if row.action:
-                button = Button(text=row.action_label, size_hint_x=None, width=dp(88))
-                button.bind(on_release=partial(self.activate, row.action))
-                line.add_widget(button)
             column.add_widget(line)
             if opened:
                 child_search = "" if search in row.label.casefold() else search
@@ -82,7 +77,3 @@ class ChecksView(BoxLayout):
     def toggle(self, key, _button):
         self.expanded.symmetric_difference_update({key})
         self.render()
-
-    def activate(self, action, button):
-        if self.submit(action):
-            button.disabled = True

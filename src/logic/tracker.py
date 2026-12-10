@@ -16,8 +16,6 @@ class Row:
     label: str
     status: str
     children: list["Row"] = field(default_factory=list)
-    action: tuple | None = None
-    action_label: str = ""
 
 
 def enabled_specs(slot_data):
@@ -135,8 +133,6 @@ def build_tracker(slot_data, locations, checked, permits, timed, victory_sent=Fa
             can_use = unlocked and spec in unlocked_specs
             spec_rows.append(Row(
                 f"timed:{dungeon_id}:{spec}", spec_label(spec), DONE if recorded else AVAILABLE if can_use else LOCKED,
-                action=("timed", dungeon_id, spec) if can_use else None,
-                action_label="Undo" if recorded else "Mark timed",
             ))
         goal_rows.append(Row(f"goal:{dungeon_id}", f"{name} ({goal_text})", DONE if complete else status, spec_rows))
 

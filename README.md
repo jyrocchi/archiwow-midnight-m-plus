@@ -48,7 +48,7 @@ Con la configuración de ejemplo, la seed `30319` tiene 44 checks base y 3 de es
 
    Para otra seed, sustituye el nombre del ZIP por el que imprimió el generador. Conserva el guardado del servidor para reanudar la sesión. `--release_mode auto` hace que Archipelago envíe a sus destinatarios todas las recompensas pendientes del slot que ganó; `--collect_mode disabled` evita que también se recojan sus objetos en mundos de otros jugadores. Si reanudas un guardado que tenía release desactivado, escribe `/option release_mode auto` en la consola del servidor. `127.0.0.1` solo acepta clientes del mismo equipo; para una LAN, inicia con `--host 0.0.0.0` y conecta los clientes a la IP privada del anfitrión.
 2. Abre **Archipelago Launcher → JyroPielago MidnightS2**. El cliente usa `WoWMidnightS2` automáticamente. En **Server** escribe `127.0.0.1:38230` y pulsa **Connect**. Cuando aparezca `Enter slot name:`, escribe `WarlockTest` en **Command** y pulsa Enter. También puedes abrir el `.apmanual` extraído del ZIP con el Launcher para precargar el slot.
-3. En **Journey**, despliega las mazmorras para ver sus checks y specs. El verde indica checks disponibles, el rojo indica que faltan permisos y el gris indica que todos están completos. Los checks se registran con **Combat Log** o **Import Run from Clipboard**. En **Goal** puedes corregir el registro de keys en tiempo con **Mark timed** o **Undo**. Al completar la meta con los ocho permisos, el cliente registra la victoria automáticamente.
+3. En **Journey**, despliega las mazmorras para ver sus checks y specs. El verde indica checks disponibles, el rojo indica que faltan permisos y el gris indica que todos están completos. **Combat Log** e **Import Run from Clipboard** registran los checks y actualizan **Goal**. Al completar la meta con los ocho permisos, el cliente registra la victoria automáticamente.
 
 También puedes conectar directamente con el `.apmanual` **generado para tu slot dentro del ZIP**. El `.apworld` de `dist/` instala el mundo. Con el servidor ya abierto, ejecuta desde la raíz del proyecto:
 
@@ -89,7 +89,7 @@ Para jugar con checks por mazmorra y spec sin aumentar el requisito de victoria,
 
 Al confirmar la victoria, el servidor libera las recompensas pendientes con `release_mode: auto`. Con `goal` o `enabled`, el cliente solicita la liberación automáticamente. Si el anfitrión la desactivó, la victoria se registra y los checks restantes siguen pendientes.
 
-El panel **Goal** guarda los marcados manuales en este equipo, por dirección del servidor, seed y slot. No envía checks de recompensa al pulsar **Mark timed**. Para una partida nueva de la misma seed con un registro independiente, usa otra dirección o puerto.
+El panel **Goal** muestra las keys terminadas a tiempo. El cliente guarda ese progreso en este equipo, por dirección del servidor, seed y slot. Para una partida nueva de la misma seed con un registro independiente, usa otra dirección o puerto.
 
 El cliente comprueba los permisos de mazmorra y especialización al registrar checks; esta restricción también se aplica a `/send`.
 
