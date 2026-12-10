@@ -1,0 +1,273 @@
+local addonName = ...
+local SEASON = 18
+local panel = CreateFrame("Frame", "APWoWFrame", UIParent, "BasicFrameTemplateWithInset")
+panel:SetSize(560, 340)
+panel:SetPoint("CENTER")
+local title = panel.TitleText or panel:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+title:SetPoint("TOP", 0, -5)
+title:SetText("APWoW Mythic+")
+panel:Hide()
+
+local progress = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+progress:SetPoint("TOPLEFT", 18, -38)
+progress:SetPoint("TOPRIGHT", -18, -38)
+progress:SetJustifyH("LEFT")
+progress:SetJustifyV("TOP")
+
+local exportText = ""
+local export = CreateFrame("EditBox", nil, panel, "InputBoxTemplate")
+export:SetPoint("BOTTOMLEFT", 22, 24)
+export:SetPoint("BOTTOMRIGHT", -22, 24)
+export:SetHeight(30)
+export:SetFontObject(GameFontHighlightSmall)
+export:SetAutoFocus(false)
+export:SetScript("OnEscapePressed", function(box) box:ClearFocus() end)
+export:SetScript("OnEditFocusGained", function(box) box:HighlightText() end)
+export:SetScript("OnMouseUp", function(box) box:HighlightText() end)
+export:SetScript("OnTextChanged", function(box)
+    -- Keep the native EditBox selectable for Ctrl+C, but restore any user edits.
+    if box:GetText() ~= exportText then
+        box:SetText(exportText)
+        box:HighlightText()
+    end
+end)
+
+local function setExportText(text)
+    exportText = text
+    export:SetText(text)
+end
+
+local copy = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
+copy:SetSize(155, 24)
+copy:SetPoint("BOTTOMLEFT", 18, 60)
+copy:SetText("Prepare copy")
+local copyHelp = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+copyHelp:SetPoint("LEFT", copy, "RIGHT", 8, 0)
+copyHelp:SetText("Press Ctrl+C to copy the full code.")
+
+local active
+local startSequence = 0
+local objectives = {}
+local notice = "Start a Midnight Season 2 Mythic+ key."
+
+local function public(value)
+    return not issecretvalue(value)
+end
+
+local function readable(tableValue)
+    return public(tableValue) and type(tableValue) == "table" and not issecrettable(tableValue)
+end
+
+local function number(value)
+    if public(value) and type(value) == "number" then return value end
+end
+
+local function playerSpec()
+    local index = number(C_SpecializationInfo.GetSpecialization())
+    if not index or index <= 0 then return end
+    local id, name = C_SpecializationInfo.GetSpecializationInfo(index)
+    if public(name) then return number(id), name end
+    return number(id)
+end
+
+local function currentRun()
+    return active or APWoWLog.active or APWoWLog.last
+end
+
+local function formatExport(run)
+    local bosses = {}
+    for id in pairs(run.bosses) do bosses[#bosses + 1] = id end
+    table.sort(bosses)
+    -- WoW interprets pipe sequences such as "|t" as UI markup when copying.
+    return table.concat({
+        "WOWMPLUS1", SEASON, run.map, run.spec, run.level, run.startedAt, run.forces or 0,
+        #bosses > 0 and table.concat(bosses, ",") or "-", run.result or "partial",
+    }, ":")
+end
+
+local function render()
+    if not panel:IsShown() then return end
+    local _, specName = playerSpec()
+    local name, realm = UnitFullName("player")
+    local className = UnitClass("player")
+    if not public(name) or not name then name = "Player" end
+    if public(realm) and realm and realm ~= "" then name = name .. "-" .. realm end
+    if public(className) and className then name = name .. " / " .. className end
+    local lines = {name .. " / " .. (specName or "Unknown specialization"), notice}
+    local run = currentRun()
+    if run then
+        local mapName = C_ChallengeMode.GetMapUIInfo(run.map)
+        if not public(mapName) or not mapName then mapName = "Map " .. run.map end
+        local result = run.result or (active and "in progress" or "partial")
+        lines[#lines + 1] = ("%s +%d / %s"):format(mapName, run.level, result)
+        lines[#lines + 1] = "Enemy Forces: " .. (run.forces and ("%.2f%%"):format(run.forces / 100) or "unavailable")
+        local seen = 0
+        for _ in pairs(run.bosses) do seen = seen + 1 end
+        lines[#lines + 1] = "Bosses recorded: " .. seen
+        for _, objective in ipairs(objectives) do lines[#lines + 1] = objective end
+        if run.invalid then lines[#lines + 1] = run.invalid end
+    end
+    copy:SetEnabled(run ~= nil and not run.invalid)
+    progress:SetText(table.concat(lines, "\n"))
+end
+
+local function refreshCriteria()
+    if not active then return end
+    local step = C_ScenarioInfo.GetScenarioStepInfo()
+    if not readable(step) or not number(step.numCriteria) then return end
+    local rows = {}
+    for i = 1, step.numCriteria do
+        local info = C_ScenarioInfo.GetCriteriaInfo(i)
+        if readable(info) then
+            if public(info.isWeightedProgress) and info.isWeightedProgress then
+                local total = number(info.totalQuantity)
+                local current = public(info.quantityString) and type(info.quantityString) == "string"
+                    and tonumber(info.quantityString:match("^%s*(%d+)%%?%s*$"))
+                local completed = public(info.completed) and info.completed
+                if completed or (current and total and total > 0) then
+                    local forces = completed and 10000 or math.min(10000, math.floor(current * 10000 / total))
+                    active.forces = math.max(active.forces or 0, forces)
+                end
+            elseif number(info.criteriaType) == 165 then
+                local id = number(info.assetID)
+                if id and id > 0 and public(info.completed) and info.completed then
+                    active.bosses[id] = true
+                end
+                if id and public(info.description) and type(info.description) == "string" then
+                    rows[#rows + 1] = (active.bosses[id] and "Done: " or "Pending: ") .. info.description
+                end
+            end
+        end
+    end
+    objectives = rows
+    render()
+end
+
+local function finish(result)
+    if not active then return end
+    active.result = result
+    APWoWLog.last = active
+    APWoWLog.active = nil
+    active = nil
+    setExportText("")
+    render()
+end
+
+local function beginRun(sequence, remaining, startedAt, spec)
+    if sequence ~= startSequence then return end
+    local map = number(C_ChallengeMode.GetActiveChallengeMapID())
+    local level = number(C_ChallengeMode.GetActiveKeystoneInfo())
+    local season = number(C_MythicPlus.GetCurrentSeason())
+    if season and season > 0 and season ~= SEASON then
+        notice = "This addon export targets Midnight Season 2."
+    elseif season == SEASON and map and map > 0 and level and level >= 2 and spec and spec > 0 then
+        active = {map = map, spec = spec, level = level, startedAt = startedAt, bosses = {}}
+        active.gameStart = number(C_ChallengeMode.GetStartTime())
+        APWoWLog.active = active
+        notice = "Tracking this key. Copy the report to Manual Client when ready."
+        refreshCriteria()
+    elseif remaining > 0 then
+        C_Timer.After(0.25, function() beginRun(sequence, remaining - 1, startedAt, spec) end)
+    else
+        notice = "Could not identify this key at the start. Use manual checks."
+    end
+    render()
+end
+
+local function reconcile()
+    local _, instanceType, difficulty = GetInstanceInfo()
+    if not public(instanceType) or not public(difficulty) then return end
+    local previous = active
+    active = nil
+    local saved = APWoWLog.active
+    if instanceType == "party" and difficulty == 8 and saved then
+        local isActive = C_ChallengeMode.IsChallengeModeActive()
+        local start = number(C_ChallengeMode.GetStartTime())
+        if public(isActive) and isActive and start and start > 0 and saved.gameStart == start
+                and saved.map == number(C_ChallengeMode.GetActiveChallengeMapID())
+                and saved.level == number(C_ChallengeMode.GetActiveKeystoneInfo()) then
+            active = saved
+            if playerSpec() ~= active.spec then
+                active.invalid = "Starting specialization could not be verified."
+            end
+            notice = "Resumed this key."
+        end
+    end
+    if active then
+        refreshCriteria()
+    elseif saved then
+        notice = "No matching active key. The saved report contains partial progress."
+        setExportText("")
+    end
+    if previous ~= active or saved then render() end
+end
+
+copy:SetScript("OnClick", function()
+    local run = currentRun()
+    if run and not run.invalid then
+        setExportText(formatExport(run))
+        export:SetFocus()
+        export:HighlightText()
+    end
+end)
+
+SLASH_APWOW1 = "/apwow"
+SlashCmdList.APWOW = function()
+    if panel:IsShown() then
+        panel:Hide()
+    else
+        panel:Show()
+        render()
+    end
+end
+
+for _, event in ipairs({"ADDON_LOADED", "PLAYER_ENTERING_WORLD", "PLAYER_SPECIALIZATION_CHANGED",
+                        "CHALLENGE_MODE_START", "CHALLENGE_MODE_COMPLETED", "CHALLENGE_MODE_RESET",
+                        "SCENARIO_CRITERIA_UPDATE", "SCENARIO_POI_UPDATE"}) do
+    panel:RegisterEvent(event)
+end
+
+panel:SetScript("OnEvent", function(_, event, arg)
+    if event == "ADDON_LOADED" then
+        if arg == addonName then APWoWLog = APWoWLog or {} end
+    elseif event == "CHALLENGE_MODE_START" then
+        startSequence = startSequence + 1
+        active = active or APWoWLog.active
+        finish("partial")
+        objectives = {}
+        setExportText("")
+        beginRun(startSequence, 20, GetServerTime(), playerSpec())
+    elseif event == "PLAYER_ENTERING_WORLD" then
+        reconcile()
+    elseif event == "PLAYER_SPECIALIZATION_CHANGED" and arg == "player" then
+        if active and playerSpec() ~= active.spec then
+            active.invalid = "Specialization changed. Use the manual checks instead."
+            setExportText("")
+        end
+        render()
+    elseif event == "CHALLENGE_MODE_COMPLETED" and active then
+        refreshCriteria()
+        local info = C_ChallengeMode.GetChallengeCompletionInfo()
+        if readable(info) and number(info.mapChallengeModeID) == active.map
+                and number(info.level) == active.level and public(info.onTime)
+                and type(info.onTime) == "boolean" and public(info.practiceRun)
+                and type(info.practiceRun) == "boolean" then
+            if info.practiceRun then
+                active.invalid = "Practice runs cannot be imported."
+                finish("partial")
+            else
+                active.forces = 10000
+                finish(info.onTime and "timed" or "overtime")
+            end
+        else
+            notice = "Completion could not be verified. The report is partial."
+            finish("partial")
+        end
+    elseif event == "CHALLENGE_MODE_RESET" then
+        startSequence = startSequence + 1
+        active = active or APWoWLog.active
+        finish("partial")
+    elseif event == "SCENARIO_CRITERIA_UPDATE" or event == "SCENARIO_POI_UPDATE" then
+        refreshCriteria()
+    end
+end)

@@ -1,0 +1,15 @@
+[
+  {"id": "death_knight", "name": "Death Knight", "index": 1},
+  {"id": "demon_hunter", "name": "Demon Hunter", "index": 2},
+  {"id": "druid", "name": "Druid", "index": 3},
+  {"id": "evoker", "name": "Evoker", "index": 4},
+  {"id": "hunter", "name": "Hunter", "index": 5},
+  {"id": "mage", "name": "Mage", "index": 6},
+  {"id": "monk", "name": "Monk", "index": 7},
+  {"id": "paladin", "name": "Paladin", "index": 8},
+  {"id": "priest", "name": "Priest", "index": 9},
+  {"id": "rogue", "name": "Rogue", "index": 10},
+  {"id": "shaman", "name": "Shaman", "index": 11},
+  {"id": "warlock", "name": "Warlock", "index": 12},
+  {"id": "warrior", "name": "Warrior", "index": 13}
+]

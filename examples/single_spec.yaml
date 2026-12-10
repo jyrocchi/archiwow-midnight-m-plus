@@ -1,0 +1,15 @@
+name: SingleSpec
+game: Manual_WoWMidnight_Riceware
+description: Midnight M+ v0.3 Single Spec
+
+Manual_WoWMidnight_Riceware:
+  goal_difficulty: chill
+  main_class: warlock
+  multi_spec: false
+  multi_class: false
+  role: any
+  selected_specializations:
+    - warlock_affliction
+  spec_check_mode: short
+  victory_requirement: any_spec
+  starting_dungeons: 2

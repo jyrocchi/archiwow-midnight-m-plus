@@ -1,0 +1,17 @@
+name: WarlockFull
+game: Manual_WoWMidnight_Riceware
+description: Midnight M+ v0.3 Warlock Full
+
+Manual_WoWMidnight_Riceware:
+  goal_difficulty: chill
+  main_class: warlock
+  multi_spec: true
+  multi_class: false
+  role: any
+  selected_specializations:
+    - warlock_affliction
+    - warlock_demonology
+    - warlock_destruction
+  spec_check_mode: full
+  victory_requirement: all_specs
+  starting_dungeons: 2

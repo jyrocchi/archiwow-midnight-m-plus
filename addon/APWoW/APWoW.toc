@@ -1,0 +1,7 @@
+## Interface: 120107
+## Title: APWoW Mythic+
+## Notes: Records your Midnight Mythic+ progress for manual Archipelago import.
+## Version: 0.1.2
+## SavedVariablesPerCharacter: APWoWLog
+
+APWoW.lua

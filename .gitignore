@@ -1,0 +1,6 @@
+.venv/
+.serena/
+.codebase-memory/
+__pycache__/
+.pytest_cache/
+local/

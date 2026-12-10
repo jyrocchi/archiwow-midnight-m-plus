@@ -1,0 +1,19 @@
+name: HealerTest
+game: Manual_WoWMidnight_Riceware
+description: Midnight M+ v0.3 Multi-Class Healer
+
+Manual_WoWMidnight_Riceware:
+  goal_difficulty: chill
+  main_class: shaman
+  multi_spec: false
+  multi_class: true
+  role: healer
+  selected_specializations:
+    - shaman_restoration
+    - druid_restoration
+    - priest_holy
+    - paladin_holy
+    - monk_mistweaver
+  spec_check_mode: short
+  victory_requirement: any_spec
+  starting_dungeons: 2

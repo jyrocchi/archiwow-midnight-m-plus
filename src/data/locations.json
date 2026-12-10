@@ -1,0 +1,4555 @@
+[
+  {
+    "id": 1101,
+    "name": "Altar of Fangs - Defeat Rav'i",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}"
+  },
+  {
+    "id": 1102,
+    "name": "Altar of Fangs - Defeat The Writhing Coil",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}"
+  },
+  {
+    "id": 1103,
+    "name": "Altar of Fangs - Defeat Zul'jan",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}"
+  },
+  {
+    "id": 1120,
+    "name": "Altar of Fangs - Enemy Forces 25%",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}"
+  },
+  {
+    "id": 1121,
+    "name": "Altar of Fangs - Enemy Forces 50%",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}"
+  },
+  {
+    "id": 1122,
+    "name": "Altar of Fangs - Enemy Forces 75%",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}"
+  },
+  {
+    "id": 1123,
+    "name": "Altar of Fangs - Enemy Forces 100%",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}"
+  },
+  {
+    "id": 1124,
+    "name": "Altar of Fangs - Keystone Completed",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}"
+  },
+  {
+    "id": 1201,
+    "name": "Murder Row - Defeat Kystia Manaheart",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}"
+  },
+  {
+    "id": 1202,
+    "name": "Murder Row - Defeat Zaen Bladesorrow",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}"
+  },
+  {
+    "id": 1203,
+    "name": "Murder Row - Defeat Xathuux the Annihilator",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}"
+  },
+  {
+    "id": 1204,
+    "name": "Murder Row - Defeat Lithiel Cinderfury",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}"
+  },
+  {
+    "id": 1220,
+    "name": "Murder Row - Enemy Forces 25%",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}"
+  },
+  {
+    "id": 1221,
+    "name": "Murder Row - Enemy Forces 50%",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}"
+  },
+  {
+    "id": 1222,
+    "name": "Murder Row - Enemy Forces 75%",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}"
+  },
+  {
+    "id": 1223,
+    "name": "Murder Row - Enemy Forces 100%",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}"
+  },
+  {
+    "id": 1224,
+    "name": "Murder Row - Keystone Completed",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}"
+  },
+  {
+    "id": 1301,
+    "name": "Den of Nalorakk - Defeat The Hoardmonger",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}"
+  },
+  {
+    "id": 1302,
+    "name": "Den of Nalorakk - Defeat Sentinel of Winter",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}"
+  },
+  {
+    "id": 1303,
+    "name": "Den of Nalorakk - Defeat Nalorakk",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}"
+  },
+  {
+    "id": 1320,
+    "name": "Den of Nalorakk - Enemy Forces 25%",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}"
+  },
+  {
+    "id": 1321,
+    "name": "Den of Nalorakk - Enemy Forces 50%",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}"
+  },
+  {
+    "id": 1322,
+    "name": "Den of Nalorakk - Enemy Forces 75%",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}"
+  },
+  {
+    "id": 1323,
+    "name": "Den of Nalorakk - Enemy Forces 100%",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}"
+  },
+  {
+    "id": 1324,
+    "name": "Den of Nalorakk - Keystone Completed",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}"
+  },
+  {
+    "id": 1401,
+    "name": "The Blinding Vale - Defeat Lightblossom Trinity",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}"
+  },
+  {
+    "id": 1402,
+    "name": "The Blinding Vale - Defeat Ikuzz the Light Hunter",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}"
+  },
+  {
+    "id": 1403,
+    "name": "The Blinding Vale - Defeat Lightwarden Ruia",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}"
+  },
+  {
+    "id": 1404,
+    "name": "The Blinding Vale - Defeat Ziekket",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}"
+  },
+  {
+    "id": 1420,
+    "name": "The Blinding Vale - Enemy Forces 25%",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}"
+  },
+  {
+    "id": 1421,
+    "name": "The Blinding Vale - Enemy Forces 50%",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}"
+  },
+  {
+    "id": 1422,
+    "name": "The Blinding Vale - Enemy Forces 75%",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}"
+  },
+  {
+    "id": 1423,
+    "name": "The Blinding Vale - Enemy Forces 100%",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}"
+  },
+  {
+    "id": 1424,
+    "name": "The Blinding Vale - Keystone Completed",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}"
+  },
+  {
+    "id": 1501,
+    "name": "Voidscar Arena - Defeat Taz'Rah",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}"
+  },
+  {
+    "id": 1502,
+    "name": "Voidscar Arena - Defeat Atroxus",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}"
+  },
+  {
+    "id": 1503,
+    "name": "Voidscar Arena - Defeat Charonus",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}"
+  },
+  {
+    "id": 1520,
+    "name": "Voidscar Arena - Enemy Forces 25%",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}"
+  },
+  {
+    "id": 1521,
+    "name": "Voidscar Arena - Enemy Forces 50%",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}"
+  },
+  {
+    "id": 1522,
+    "name": "Voidscar Arena - Enemy Forces 75%",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}"
+  },
+  {
+    "id": 1523,
+    "name": "Voidscar Arena - Enemy Forces 100%",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}"
+  },
+  {
+    "id": 1524,
+    "name": "Voidscar Arena - Keystone Completed",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}"
+  },
+  {
+    "id": 1601,
+    "name": "Ruby Life Pools - Defeat Melidrussa Chillworn",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}"
+  },
+  {
+    "id": 1602,
+    "name": "Ruby Life Pools - Defeat Kokia Blazehoof",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}"
+  },
+  {
+    "id": 1603,
+    "name": "Ruby Life Pools - Defeat Kyrakka and Erkhart Stormvein",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}"
+  },
+  {
+    "id": 1620,
+    "name": "Ruby Life Pools - Enemy Forces 25%",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}"
+  },
+  {
+    "id": 1621,
+    "name": "Ruby Life Pools - Enemy Forces 50%",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}"
+  },
+  {
+    "id": 1622,
+    "name": "Ruby Life Pools - Enemy Forces 75%",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}"
+  },
+  {
+    "id": 1623,
+    "name": "Ruby Life Pools - Enemy Forces 100%",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}"
+  },
+  {
+    "id": 1624,
+    "name": "Ruby Life Pools - Keystone Completed",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}"
+  },
+  {
+    "id": 1701,
+    "name": "Kings' Rest - Defeat The Golden Serpent",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}"
+  },
+  {
+    "id": 1702,
+    "name": "Kings' Rest - Defeat Mchimba the Embalmer",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}"
+  },
+  {
+    "id": 1703,
+    "name": "Kings' Rest - Defeat The Council of Tribes",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}"
+  },
+  {
+    "id": 1704,
+    "name": "Kings' Rest - Defeat Dazar, the First King",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}"
+  },
+  {
+    "id": 1720,
+    "name": "Kings' Rest - Enemy Forces 25%",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}"
+  },
+  {
+    "id": 1721,
+    "name": "Kings' Rest - Enemy Forces 50%",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}"
+  },
+  {
+    "id": 1722,
+    "name": "Kings' Rest - Enemy Forces 75%",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}"
+  },
+  {
+    "id": 1723,
+    "name": "Kings' Rest - Enemy Forces 100%",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}"
+  },
+  {
+    "id": 1724,
+    "name": "Kings' Rest - Keystone Completed",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}"
+  },
+  {
+    "id": 1801,
+    "name": "Temple of Sethraliss - Defeat Adderis and Aspix",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}"
+  },
+  {
+    "id": 1802,
+    "name": "Temple of Sethraliss - Defeat Merektha",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}"
+  },
+  {
+    "id": 1803,
+    "name": "Temple of Sethraliss - Defeat Galvazzt",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}"
+  },
+  {
+    "id": 1804,
+    "name": "Temple of Sethraliss - Defeat Avatar of Sethraliss",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}"
+  },
+  {
+    "id": 1820,
+    "name": "Temple of Sethraliss - Enemy Forces 25%",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}"
+  },
+  {
+    "id": 1821,
+    "name": "Temple of Sethraliss - Enemy Forces 50%",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}"
+  },
+  {
+    "id": 1822,
+    "name": "Temple of Sethraliss - Enemy Forces 75%",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}"
+  },
+  {
+    "id": 1823,
+    "name": "Temple of Sethraliss - Enemy Forces 100%",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}"
+  },
+  {
+    "id": 1824,
+    "name": "Temple of Sethraliss - Keystone Completed",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}"
+  },
+  {
+    "id": 10101,
+    "name": "Altar of Fangs - Complete as Blood Death Knight",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "death_knight_blood",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10102,
+    "name": "Altar of Fangs - Complete as Frost Death Knight",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "death_knight_frost",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10103,
+    "name": "Altar of Fangs - Complete as Unholy Death Knight",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "death_knight_unholy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10104,
+    "name": "Altar of Fangs - Complete as Havoc Demon Hunter",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "demon_hunter_havoc",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10105,
+    "name": "Altar of Fangs - Complete as Vengeance Demon Hunter",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "demon_hunter_vengeance",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10106,
+    "name": "Altar of Fangs - Complete as Devourer Demon Hunter",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "demon_hunter_devourer",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10107,
+    "name": "Altar of Fangs - Complete as Balance Druid",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "druid_balance",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10108,
+    "name": "Altar of Fangs - Complete as Feral Druid",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "druid_feral",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10109,
+    "name": "Altar of Fangs - Complete as Guardian Druid",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "druid_guardian",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10110,
+    "name": "Altar of Fangs - Complete as Restoration Druid",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "druid_restoration",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10111,
+    "name": "Altar of Fangs - Complete as Devastation Evoker",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "evoker_devastation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10112,
+    "name": "Altar of Fangs - Complete as Preservation Evoker",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "evoker_preservation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10113,
+    "name": "Altar of Fangs - Complete as Augmentation Evoker",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "evoker_augmentation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10114,
+    "name": "Altar of Fangs - Complete as Beast Mastery Hunter",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "hunter_beast_mastery",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10115,
+    "name": "Altar of Fangs - Complete as Marksmanship Hunter",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "hunter_marksmanship",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10116,
+    "name": "Altar of Fangs - Complete as Survival Hunter",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "hunter_survival",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10117,
+    "name": "Altar of Fangs - Complete as Arcane Mage",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "mage_arcane",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10118,
+    "name": "Altar of Fangs - Complete as Fire Mage",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "mage_fire",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10119,
+    "name": "Altar of Fangs - Complete as Frost Mage",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "mage_frost",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10120,
+    "name": "Altar of Fangs - Complete as Brewmaster Monk",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "monk_brewmaster",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10121,
+    "name": "Altar of Fangs - Complete as Mistweaver Monk",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "monk_mistweaver",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10122,
+    "name": "Altar of Fangs - Complete as Windwalker Monk",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "monk_windwalker",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10123,
+    "name": "Altar of Fangs - Complete as Holy Paladin",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "paladin_holy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10124,
+    "name": "Altar of Fangs - Complete as Protection Paladin",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "paladin_protection",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10125,
+    "name": "Altar of Fangs - Complete as Retribution Paladin",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "paladin_retribution",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10126,
+    "name": "Altar of Fangs - Complete as Discipline Priest",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "priest_discipline",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10127,
+    "name": "Altar of Fangs - Complete as Holy Priest",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "priest_holy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10128,
+    "name": "Altar of Fangs - Complete as Shadow Priest",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "priest_shadow",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10129,
+    "name": "Altar of Fangs - Complete as Assassination Rogue",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "rogue_assassination",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10130,
+    "name": "Altar of Fangs - Complete as Outlaw Rogue",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "rogue_outlaw",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10131,
+    "name": "Altar of Fangs - Complete as Subtlety Rogue",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "rogue_subtlety",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10132,
+    "name": "Altar of Fangs - Complete as Elemental Shaman",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "shaman_elemental",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10133,
+    "name": "Altar of Fangs - Complete as Enhancement Shaman",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "shaman_enhancement",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10134,
+    "name": "Altar of Fangs - Complete as Restoration Shaman",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "shaman_restoration",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10135,
+    "name": "Altar of Fangs - Complete as Affliction Warlock",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "warlock_affliction",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10136,
+    "name": "Altar of Fangs - Complete as Demonology Warlock",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "warlock_demonology",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10137,
+    "name": "Altar of Fangs - Complete as Destruction Warlock",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "warlock_destruction",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10138,
+    "name": "Altar of Fangs - Complete as Arms Warrior",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "warrior_arms",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10139,
+    "name": "Altar of Fangs - Complete as Fury Warrior",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "warrior_fury",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10140,
+    "name": "Altar of Fangs - Complete as Protection Warrior",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "specialization_id": "warrior_protection",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10201,
+    "name": "Murder Row - Complete as Blood Death Knight",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "death_knight_blood",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10202,
+    "name": "Murder Row - Complete as Frost Death Knight",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "death_knight_frost",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10203,
+    "name": "Murder Row - Complete as Unholy Death Knight",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "death_knight_unholy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10204,
+    "name": "Murder Row - Complete as Havoc Demon Hunter",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "demon_hunter_havoc",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10205,
+    "name": "Murder Row - Complete as Vengeance Demon Hunter",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "demon_hunter_vengeance",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10206,
+    "name": "Murder Row - Complete as Devourer Demon Hunter",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "demon_hunter_devourer",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10207,
+    "name": "Murder Row - Complete as Balance Druid",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "druid_balance",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10208,
+    "name": "Murder Row - Complete as Feral Druid",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "druid_feral",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10209,
+    "name": "Murder Row - Complete as Guardian Druid",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "druid_guardian",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10210,
+    "name": "Murder Row - Complete as Restoration Druid",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "druid_restoration",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10211,
+    "name": "Murder Row - Complete as Devastation Evoker",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "evoker_devastation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10212,
+    "name": "Murder Row - Complete as Preservation Evoker",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "evoker_preservation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10213,
+    "name": "Murder Row - Complete as Augmentation Evoker",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "evoker_augmentation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10214,
+    "name": "Murder Row - Complete as Beast Mastery Hunter",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "hunter_beast_mastery",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10215,
+    "name": "Murder Row - Complete as Marksmanship Hunter",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "hunter_marksmanship",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10216,
+    "name": "Murder Row - Complete as Survival Hunter",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "hunter_survival",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10217,
+    "name": "Murder Row - Complete as Arcane Mage",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "mage_arcane",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10218,
+    "name": "Murder Row - Complete as Fire Mage",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "mage_fire",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10219,
+    "name": "Murder Row - Complete as Frost Mage",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "mage_frost",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10220,
+    "name": "Murder Row - Complete as Brewmaster Monk",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "monk_brewmaster",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10221,
+    "name": "Murder Row - Complete as Mistweaver Monk",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "monk_mistweaver",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10222,
+    "name": "Murder Row - Complete as Windwalker Monk",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "monk_windwalker",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10223,
+    "name": "Murder Row - Complete as Holy Paladin",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "paladin_holy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10224,
+    "name": "Murder Row - Complete as Protection Paladin",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "paladin_protection",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10225,
+    "name": "Murder Row - Complete as Retribution Paladin",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "paladin_retribution",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10226,
+    "name": "Murder Row - Complete as Discipline Priest",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "priest_discipline",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10227,
+    "name": "Murder Row - Complete as Holy Priest",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "priest_holy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10228,
+    "name": "Murder Row - Complete as Shadow Priest",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "priest_shadow",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10229,
+    "name": "Murder Row - Complete as Assassination Rogue",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "rogue_assassination",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10230,
+    "name": "Murder Row - Complete as Outlaw Rogue",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "rogue_outlaw",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10231,
+    "name": "Murder Row - Complete as Subtlety Rogue",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "rogue_subtlety",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10232,
+    "name": "Murder Row - Complete as Elemental Shaman",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "shaman_elemental",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10233,
+    "name": "Murder Row - Complete as Enhancement Shaman",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "shaman_enhancement",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10234,
+    "name": "Murder Row - Complete as Restoration Shaman",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "shaman_restoration",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10235,
+    "name": "Murder Row - Complete as Affliction Warlock",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "warlock_affliction",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10236,
+    "name": "Murder Row - Complete as Demonology Warlock",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "warlock_demonology",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10237,
+    "name": "Murder Row - Complete as Destruction Warlock",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "warlock_destruction",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10238,
+    "name": "Murder Row - Complete as Arms Warrior",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "warrior_arms",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10239,
+    "name": "Murder Row - Complete as Fury Warrior",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "warrior_fury",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10240,
+    "name": "Murder Row - Complete as Protection Warrior",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "specialization_id": "warrior_protection",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10301,
+    "name": "Den of Nalorakk - Complete as Blood Death Knight",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "death_knight_blood",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10302,
+    "name": "Den of Nalorakk - Complete as Frost Death Knight",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "death_knight_frost",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10303,
+    "name": "Den of Nalorakk - Complete as Unholy Death Knight",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "death_knight_unholy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10304,
+    "name": "Den of Nalorakk - Complete as Havoc Demon Hunter",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "demon_hunter_havoc",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10305,
+    "name": "Den of Nalorakk - Complete as Vengeance Demon Hunter",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "demon_hunter_vengeance",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10306,
+    "name": "Den of Nalorakk - Complete as Devourer Demon Hunter",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "demon_hunter_devourer",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10307,
+    "name": "Den of Nalorakk - Complete as Balance Druid",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "druid_balance",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10308,
+    "name": "Den of Nalorakk - Complete as Feral Druid",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "druid_feral",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10309,
+    "name": "Den of Nalorakk - Complete as Guardian Druid",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "druid_guardian",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10310,
+    "name": "Den of Nalorakk - Complete as Restoration Druid",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "druid_restoration",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10311,
+    "name": "Den of Nalorakk - Complete as Devastation Evoker",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "evoker_devastation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10312,
+    "name": "Den of Nalorakk - Complete as Preservation Evoker",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "evoker_preservation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10313,
+    "name": "Den of Nalorakk - Complete as Augmentation Evoker",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "evoker_augmentation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10314,
+    "name": "Den of Nalorakk - Complete as Beast Mastery Hunter",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "hunter_beast_mastery",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10315,
+    "name": "Den of Nalorakk - Complete as Marksmanship Hunter",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "hunter_marksmanship",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10316,
+    "name": "Den of Nalorakk - Complete as Survival Hunter",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "hunter_survival",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10317,
+    "name": "Den of Nalorakk - Complete as Arcane Mage",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "mage_arcane",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10318,
+    "name": "Den of Nalorakk - Complete as Fire Mage",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "mage_fire",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10319,
+    "name": "Den of Nalorakk - Complete as Frost Mage",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "mage_frost",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10320,
+    "name": "Den of Nalorakk - Complete as Brewmaster Monk",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "monk_brewmaster",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10321,
+    "name": "Den of Nalorakk - Complete as Mistweaver Monk",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "monk_mistweaver",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10322,
+    "name": "Den of Nalorakk - Complete as Windwalker Monk",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "monk_windwalker",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10323,
+    "name": "Den of Nalorakk - Complete as Holy Paladin",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "paladin_holy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10324,
+    "name": "Den of Nalorakk - Complete as Protection Paladin",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "paladin_protection",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10325,
+    "name": "Den of Nalorakk - Complete as Retribution Paladin",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "paladin_retribution",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10326,
+    "name": "Den of Nalorakk - Complete as Discipline Priest",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "priest_discipline",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10327,
+    "name": "Den of Nalorakk - Complete as Holy Priest",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "priest_holy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10328,
+    "name": "Den of Nalorakk - Complete as Shadow Priest",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "priest_shadow",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10329,
+    "name": "Den of Nalorakk - Complete as Assassination Rogue",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "rogue_assassination",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10330,
+    "name": "Den of Nalorakk - Complete as Outlaw Rogue",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "rogue_outlaw",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10331,
+    "name": "Den of Nalorakk - Complete as Subtlety Rogue",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "rogue_subtlety",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10332,
+    "name": "Den of Nalorakk - Complete as Elemental Shaman",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "shaman_elemental",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10333,
+    "name": "Den of Nalorakk - Complete as Enhancement Shaman",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "shaman_enhancement",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10334,
+    "name": "Den of Nalorakk - Complete as Restoration Shaman",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "shaman_restoration",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10335,
+    "name": "Den of Nalorakk - Complete as Affliction Warlock",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "warlock_affliction",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10336,
+    "name": "Den of Nalorakk - Complete as Demonology Warlock",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "warlock_demonology",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10337,
+    "name": "Den of Nalorakk - Complete as Destruction Warlock",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "warlock_destruction",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10338,
+    "name": "Den of Nalorakk - Complete as Arms Warrior",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "warrior_arms",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10339,
+    "name": "Den of Nalorakk - Complete as Fury Warrior",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "warrior_fury",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10340,
+    "name": "Den of Nalorakk - Complete as Protection Warrior",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "specialization_id": "warrior_protection",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10401,
+    "name": "The Blinding Vale - Complete as Blood Death Knight",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "death_knight_blood",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10402,
+    "name": "The Blinding Vale - Complete as Frost Death Knight",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "death_knight_frost",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10403,
+    "name": "The Blinding Vale - Complete as Unholy Death Knight",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "death_knight_unholy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10404,
+    "name": "The Blinding Vale - Complete as Havoc Demon Hunter",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "demon_hunter_havoc",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10405,
+    "name": "The Blinding Vale - Complete as Vengeance Demon Hunter",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "demon_hunter_vengeance",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10406,
+    "name": "The Blinding Vale - Complete as Devourer Demon Hunter",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "demon_hunter_devourer",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10407,
+    "name": "The Blinding Vale - Complete as Balance Druid",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "druid_balance",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10408,
+    "name": "The Blinding Vale - Complete as Feral Druid",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "druid_feral",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10409,
+    "name": "The Blinding Vale - Complete as Guardian Druid",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "druid_guardian",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10410,
+    "name": "The Blinding Vale - Complete as Restoration Druid",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "druid_restoration",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10411,
+    "name": "The Blinding Vale - Complete as Devastation Evoker",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "evoker_devastation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10412,
+    "name": "The Blinding Vale - Complete as Preservation Evoker",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "evoker_preservation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10413,
+    "name": "The Blinding Vale - Complete as Augmentation Evoker",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "evoker_augmentation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10414,
+    "name": "The Blinding Vale - Complete as Beast Mastery Hunter",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "hunter_beast_mastery",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10415,
+    "name": "The Blinding Vale - Complete as Marksmanship Hunter",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "hunter_marksmanship",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10416,
+    "name": "The Blinding Vale - Complete as Survival Hunter",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "hunter_survival",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10417,
+    "name": "The Blinding Vale - Complete as Arcane Mage",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "mage_arcane",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10418,
+    "name": "The Blinding Vale - Complete as Fire Mage",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "mage_fire",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10419,
+    "name": "The Blinding Vale - Complete as Frost Mage",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "mage_frost",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10420,
+    "name": "The Blinding Vale - Complete as Brewmaster Monk",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "monk_brewmaster",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10421,
+    "name": "The Blinding Vale - Complete as Mistweaver Monk",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "monk_mistweaver",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10422,
+    "name": "The Blinding Vale - Complete as Windwalker Monk",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "monk_windwalker",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10423,
+    "name": "The Blinding Vale - Complete as Holy Paladin",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "paladin_holy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10424,
+    "name": "The Blinding Vale - Complete as Protection Paladin",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "paladin_protection",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10425,
+    "name": "The Blinding Vale - Complete as Retribution Paladin",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "paladin_retribution",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10426,
+    "name": "The Blinding Vale - Complete as Discipline Priest",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "priest_discipline",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10427,
+    "name": "The Blinding Vale - Complete as Holy Priest",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "priest_holy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10428,
+    "name": "The Blinding Vale - Complete as Shadow Priest",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "priest_shadow",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10429,
+    "name": "The Blinding Vale - Complete as Assassination Rogue",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "rogue_assassination",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10430,
+    "name": "The Blinding Vale - Complete as Outlaw Rogue",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "rogue_outlaw",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10431,
+    "name": "The Blinding Vale - Complete as Subtlety Rogue",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "rogue_subtlety",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10432,
+    "name": "The Blinding Vale - Complete as Elemental Shaman",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "shaman_elemental",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10433,
+    "name": "The Blinding Vale - Complete as Enhancement Shaman",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "shaman_enhancement",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10434,
+    "name": "The Blinding Vale - Complete as Restoration Shaman",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "shaman_restoration",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10435,
+    "name": "The Blinding Vale - Complete as Affliction Warlock",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "warlock_affliction",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10436,
+    "name": "The Blinding Vale - Complete as Demonology Warlock",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "warlock_demonology",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10437,
+    "name": "The Blinding Vale - Complete as Destruction Warlock",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "warlock_destruction",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10438,
+    "name": "The Blinding Vale - Complete as Arms Warrior",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "warrior_arms",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10439,
+    "name": "The Blinding Vale - Complete as Fury Warrior",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "warrior_fury",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10440,
+    "name": "The Blinding Vale - Complete as Protection Warrior",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "specialization_id": "warrior_protection",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10501,
+    "name": "Voidscar Arena - Complete as Blood Death Knight",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "death_knight_blood",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10502,
+    "name": "Voidscar Arena - Complete as Frost Death Knight",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "death_knight_frost",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10503,
+    "name": "Voidscar Arena - Complete as Unholy Death Knight",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "death_knight_unholy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10504,
+    "name": "Voidscar Arena - Complete as Havoc Demon Hunter",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "demon_hunter_havoc",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10505,
+    "name": "Voidscar Arena - Complete as Vengeance Demon Hunter",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "demon_hunter_vengeance",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10506,
+    "name": "Voidscar Arena - Complete as Devourer Demon Hunter",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "demon_hunter_devourer",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10507,
+    "name": "Voidscar Arena - Complete as Balance Druid",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "druid_balance",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10508,
+    "name": "Voidscar Arena - Complete as Feral Druid",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "druid_feral",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10509,
+    "name": "Voidscar Arena - Complete as Guardian Druid",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "druid_guardian",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10510,
+    "name": "Voidscar Arena - Complete as Restoration Druid",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "druid_restoration",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10511,
+    "name": "Voidscar Arena - Complete as Devastation Evoker",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "evoker_devastation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10512,
+    "name": "Voidscar Arena - Complete as Preservation Evoker",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "evoker_preservation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10513,
+    "name": "Voidscar Arena - Complete as Augmentation Evoker",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "evoker_augmentation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10514,
+    "name": "Voidscar Arena - Complete as Beast Mastery Hunter",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "hunter_beast_mastery",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10515,
+    "name": "Voidscar Arena - Complete as Marksmanship Hunter",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "hunter_marksmanship",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10516,
+    "name": "Voidscar Arena - Complete as Survival Hunter",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "hunter_survival",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10517,
+    "name": "Voidscar Arena - Complete as Arcane Mage",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "mage_arcane",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10518,
+    "name": "Voidscar Arena - Complete as Fire Mage",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "mage_fire",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10519,
+    "name": "Voidscar Arena - Complete as Frost Mage",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "mage_frost",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10520,
+    "name": "Voidscar Arena - Complete as Brewmaster Monk",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "monk_brewmaster",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10521,
+    "name": "Voidscar Arena - Complete as Mistweaver Monk",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "monk_mistweaver",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10522,
+    "name": "Voidscar Arena - Complete as Windwalker Monk",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "monk_windwalker",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10523,
+    "name": "Voidscar Arena - Complete as Holy Paladin",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "paladin_holy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10524,
+    "name": "Voidscar Arena - Complete as Protection Paladin",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "paladin_protection",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10525,
+    "name": "Voidscar Arena - Complete as Retribution Paladin",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "paladin_retribution",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10526,
+    "name": "Voidscar Arena - Complete as Discipline Priest",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "priest_discipline",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10527,
+    "name": "Voidscar Arena - Complete as Holy Priest",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "priest_holy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10528,
+    "name": "Voidscar Arena - Complete as Shadow Priest",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "priest_shadow",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10529,
+    "name": "Voidscar Arena - Complete as Assassination Rogue",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "rogue_assassination",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10530,
+    "name": "Voidscar Arena - Complete as Outlaw Rogue",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "rogue_outlaw",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10531,
+    "name": "Voidscar Arena - Complete as Subtlety Rogue",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "rogue_subtlety",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10532,
+    "name": "Voidscar Arena - Complete as Elemental Shaman",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "shaman_elemental",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10533,
+    "name": "Voidscar Arena - Complete as Enhancement Shaman",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "shaman_enhancement",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10534,
+    "name": "Voidscar Arena - Complete as Restoration Shaman",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "shaman_restoration",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10535,
+    "name": "Voidscar Arena - Complete as Affliction Warlock",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "warlock_affliction",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10536,
+    "name": "Voidscar Arena - Complete as Demonology Warlock",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "warlock_demonology",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10537,
+    "name": "Voidscar Arena - Complete as Destruction Warlock",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "warlock_destruction",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10538,
+    "name": "Voidscar Arena - Complete as Arms Warrior",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "warrior_arms",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10539,
+    "name": "Voidscar Arena - Complete as Fury Warrior",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "warrior_fury",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10540,
+    "name": "Voidscar Arena - Complete as Protection Warrior",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "specialization_id": "warrior_protection",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10601,
+    "name": "Ruby Life Pools - Complete as Blood Death Knight",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "death_knight_blood",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10602,
+    "name": "Ruby Life Pools - Complete as Frost Death Knight",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "death_knight_frost",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10603,
+    "name": "Ruby Life Pools - Complete as Unholy Death Knight",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "death_knight_unholy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10604,
+    "name": "Ruby Life Pools - Complete as Havoc Demon Hunter",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "demon_hunter_havoc",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10605,
+    "name": "Ruby Life Pools - Complete as Vengeance Demon Hunter",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "demon_hunter_vengeance",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10606,
+    "name": "Ruby Life Pools - Complete as Devourer Demon Hunter",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "demon_hunter_devourer",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10607,
+    "name": "Ruby Life Pools - Complete as Balance Druid",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "druid_balance",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10608,
+    "name": "Ruby Life Pools - Complete as Feral Druid",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "druid_feral",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10609,
+    "name": "Ruby Life Pools - Complete as Guardian Druid",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "druid_guardian",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10610,
+    "name": "Ruby Life Pools - Complete as Restoration Druid",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "druid_restoration",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10611,
+    "name": "Ruby Life Pools - Complete as Devastation Evoker",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "evoker_devastation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10612,
+    "name": "Ruby Life Pools - Complete as Preservation Evoker",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "evoker_preservation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10613,
+    "name": "Ruby Life Pools - Complete as Augmentation Evoker",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "evoker_augmentation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10614,
+    "name": "Ruby Life Pools - Complete as Beast Mastery Hunter",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "hunter_beast_mastery",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10615,
+    "name": "Ruby Life Pools - Complete as Marksmanship Hunter",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "hunter_marksmanship",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10616,
+    "name": "Ruby Life Pools - Complete as Survival Hunter",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "hunter_survival",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10617,
+    "name": "Ruby Life Pools - Complete as Arcane Mage",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "mage_arcane",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10618,
+    "name": "Ruby Life Pools - Complete as Fire Mage",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "mage_fire",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10619,
+    "name": "Ruby Life Pools - Complete as Frost Mage",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "mage_frost",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10620,
+    "name": "Ruby Life Pools - Complete as Brewmaster Monk",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "monk_brewmaster",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10621,
+    "name": "Ruby Life Pools - Complete as Mistweaver Monk",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "monk_mistweaver",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10622,
+    "name": "Ruby Life Pools - Complete as Windwalker Monk",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "monk_windwalker",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10623,
+    "name": "Ruby Life Pools - Complete as Holy Paladin",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "paladin_holy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10624,
+    "name": "Ruby Life Pools - Complete as Protection Paladin",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "paladin_protection",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10625,
+    "name": "Ruby Life Pools - Complete as Retribution Paladin",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "paladin_retribution",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10626,
+    "name": "Ruby Life Pools - Complete as Discipline Priest",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "priest_discipline",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10627,
+    "name": "Ruby Life Pools - Complete as Holy Priest",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "priest_holy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10628,
+    "name": "Ruby Life Pools - Complete as Shadow Priest",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "priest_shadow",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10629,
+    "name": "Ruby Life Pools - Complete as Assassination Rogue",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "rogue_assassination",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10630,
+    "name": "Ruby Life Pools - Complete as Outlaw Rogue",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "rogue_outlaw",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10631,
+    "name": "Ruby Life Pools - Complete as Subtlety Rogue",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "rogue_subtlety",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10632,
+    "name": "Ruby Life Pools - Complete as Elemental Shaman",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "shaman_elemental",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10633,
+    "name": "Ruby Life Pools - Complete as Enhancement Shaman",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "shaman_enhancement",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10634,
+    "name": "Ruby Life Pools - Complete as Restoration Shaman",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "shaman_restoration",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10635,
+    "name": "Ruby Life Pools - Complete as Affliction Warlock",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "warlock_affliction",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10636,
+    "name": "Ruby Life Pools - Complete as Demonology Warlock",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "warlock_demonology",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10637,
+    "name": "Ruby Life Pools - Complete as Destruction Warlock",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "warlock_destruction",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10638,
+    "name": "Ruby Life Pools - Complete as Arms Warrior",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "warrior_arms",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10639,
+    "name": "Ruby Life Pools - Complete as Fury Warrior",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "warrior_fury",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10640,
+    "name": "Ruby Life Pools - Complete as Protection Warrior",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "specialization_id": "warrior_protection",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10701,
+    "name": "Kings' Rest - Complete as Blood Death Knight",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "death_knight_blood",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10702,
+    "name": "Kings' Rest - Complete as Frost Death Knight",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "death_knight_frost",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10703,
+    "name": "Kings' Rest - Complete as Unholy Death Knight",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "death_knight_unholy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10704,
+    "name": "Kings' Rest - Complete as Havoc Demon Hunter",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "demon_hunter_havoc",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10705,
+    "name": "Kings' Rest - Complete as Vengeance Demon Hunter",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "demon_hunter_vengeance",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10706,
+    "name": "Kings' Rest - Complete as Devourer Demon Hunter",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "demon_hunter_devourer",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10707,
+    "name": "Kings' Rest - Complete as Balance Druid",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "druid_balance",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10708,
+    "name": "Kings' Rest - Complete as Feral Druid",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "druid_feral",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10709,
+    "name": "Kings' Rest - Complete as Guardian Druid",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "druid_guardian",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10710,
+    "name": "Kings' Rest - Complete as Restoration Druid",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "druid_restoration",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10711,
+    "name": "Kings' Rest - Complete as Devastation Evoker",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "evoker_devastation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10712,
+    "name": "Kings' Rest - Complete as Preservation Evoker",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "evoker_preservation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10713,
+    "name": "Kings' Rest - Complete as Augmentation Evoker",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "evoker_augmentation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10714,
+    "name": "Kings' Rest - Complete as Beast Mastery Hunter",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "hunter_beast_mastery",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10715,
+    "name": "Kings' Rest - Complete as Marksmanship Hunter",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "hunter_marksmanship",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10716,
+    "name": "Kings' Rest - Complete as Survival Hunter",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "hunter_survival",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10717,
+    "name": "Kings' Rest - Complete as Arcane Mage",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "mage_arcane",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10718,
+    "name": "Kings' Rest - Complete as Fire Mage",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "mage_fire",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10719,
+    "name": "Kings' Rest - Complete as Frost Mage",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "mage_frost",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10720,
+    "name": "Kings' Rest - Complete as Brewmaster Monk",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "monk_brewmaster",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10721,
+    "name": "Kings' Rest - Complete as Mistweaver Monk",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "monk_mistweaver",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10722,
+    "name": "Kings' Rest - Complete as Windwalker Monk",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "monk_windwalker",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10723,
+    "name": "Kings' Rest - Complete as Holy Paladin",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "paladin_holy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10724,
+    "name": "Kings' Rest - Complete as Protection Paladin",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "paladin_protection",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10725,
+    "name": "Kings' Rest - Complete as Retribution Paladin",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "paladin_retribution",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10726,
+    "name": "Kings' Rest - Complete as Discipline Priest",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "priest_discipline",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10727,
+    "name": "Kings' Rest - Complete as Holy Priest",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "priest_holy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10728,
+    "name": "Kings' Rest - Complete as Shadow Priest",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "priest_shadow",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10729,
+    "name": "Kings' Rest - Complete as Assassination Rogue",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "rogue_assassination",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10730,
+    "name": "Kings' Rest - Complete as Outlaw Rogue",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "rogue_outlaw",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10731,
+    "name": "Kings' Rest - Complete as Subtlety Rogue",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "rogue_subtlety",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10732,
+    "name": "Kings' Rest - Complete as Elemental Shaman",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "shaman_elemental",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10733,
+    "name": "Kings' Rest - Complete as Enhancement Shaman",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "shaman_enhancement",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10734,
+    "name": "Kings' Rest - Complete as Restoration Shaman",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "shaman_restoration",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10735,
+    "name": "Kings' Rest - Complete as Affliction Warlock",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "warlock_affliction",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10736,
+    "name": "Kings' Rest - Complete as Demonology Warlock",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "warlock_demonology",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10737,
+    "name": "Kings' Rest - Complete as Destruction Warlock",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "warlock_destruction",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10738,
+    "name": "Kings' Rest - Complete as Arms Warrior",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "warrior_arms",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10739,
+    "name": "Kings' Rest - Complete as Fury Warrior",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "warrior_fury",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10740,
+    "name": "Kings' Rest - Complete as Protection Warrior",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "specialization_id": "warrior_protection",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10801,
+    "name": "Temple of Sethraliss - Complete as Blood Death Knight",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "death_knight_blood",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10802,
+    "name": "Temple of Sethraliss - Complete as Frost Death Knight",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "death_knight_frost",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10803,
+    "name": "Temple of Sethraliss - Complete as Unholy Death Knight",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "death_knight_unholy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10804,
+    "name": "Temple of Sethraliss - Complete as Havoc Demon Hunter",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "demon_hunter_havoc",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10805,
+    "name": "Temple of Sethraliss - Complete as Vengeance Demon Hunter",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "demon_hunter_vengeance",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10806,
+    "name": "Temple of Sethraliss - Complete as Devourer Demon Hunter",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "demon_hunter_devourer",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10807,
+    "name": "Temple of Sethraliss - Complete as Balance Druid",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "druid_balance",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10808,
+    "name": "Temple of Sethraliss - Complete as Feral Druid",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "druid_feral",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10809,
+    "name": "Temple of Sethraliss - Complete as Guardian Druid",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "druid_guardian",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10810,
+    "name": "Temple of Sethraliss - Complete as Restoration Druid",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "druid_restoration",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10811,
+    "name": "Temple of Sethraliss - Complete as Devastation Evoker",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "evoker_devastation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10812,
+    "name": "Temple of Sethraliss - Complete as Preservation Evoker",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "evoker_preservation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10813,
+    "name": "Temple of Sethraliss - Complete as Augmentation Evoker",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "evoker_augmentation",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10814,
+    "name": "Temple of Sethraliss - Complete as Beast Mastery Hunter",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "hunter_beast_mastery",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10815,
+    "name": "Temple of Sethraliss - Complete as Marksmanship Hunter",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "hunter_marksmanship",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10816,
+    "name": "Temple of Sethraliss - Complete as Survival Hunter",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "hunter_survival",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10817,
+    "name": "Temple of Sethraliss - Complete as Arcane Mage",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "mage_arcane",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10818,
+    "name": "Temple of Sethraliss - Complete as Fire Mage",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "mage_fire",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10819,
+    "name": "Temple of Sethraliss - Complete as Frost Mage",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "mage_frost",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10820,
+    "name": "Temple of Sethraliss - Complete as Brewmaster Monk",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "monk_brewmaster",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10821,
+    "name": "Temple of Sethraliss - Complete as Mistweaver Monk",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "monk_mistweaver",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10822,
+    "name": "Temple of Sethraliss - Complete as Windwalker Monk",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "monk_windwalker",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10823,
+    "name": "Temple of Sethraliss - Complete as Holy Paladin",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "paladin_holy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10824,
+    "name": "Temple of Sethraliss - Complete as Protection Paladin",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "paladin_protection",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10825,
+    "name": "Temple of Sethraliss - Complete as Retribution Paladin",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "paladin_retribution",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10826,
+    "name": "Temple of Sethraliss - Complete as Discipline Priest",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "priest_discipline",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10827,
+    "name": "Temple of Sethraliss - Complete as Holy Priest",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "priest_holy",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10828,
+    "name": "Temple of Sethraliss - Complete as Shadow Priest",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "priest_shadow",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10829,
+    "name": "Temple of Sethraliss - Complete as Assassination Rogue",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "rogue_assassination",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10830,
+    "name": "Temple of Sethraliss - Complete as Outlaw Rogue",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "rogue_outlaw",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10831,
+    "name": "Temple of Sethraliss - Complete as Subtlety Rogue",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "rogue_subtlety",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10832,
+    "name": "Temple of Sethraliss - Complete as Elemental Shaman",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "shaman_elemental",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10833,
+    "name": "Temple of Sethraliss - Complete as Enhancement Shaman",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "shaman_enhancement",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10834,
+    "name": "Temple of Sethraliss - Complete as Restoration Shaman",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "shaman_restoration",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10835,
+    "name": "Temple of Sethraliss - Complete as Affliction Warlock",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "warlock_affliction",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10836,
+    "name": "Temple of Sethraliss - Complete as Demonology Warlock",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "warlock_demonology",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10837,
+    "name": "Temple of Sethraliss - Complete as Destruction Warlock",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "warlock_destruction",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10838,
+    "name": "Temple of Sethraliss - Complete as Arms Warrior",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "warrior_arms",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10839,
+    "name": "Temple of Sethraliss - Complete as Fury Warrior",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "warrior_fury",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 10840,
+    "name": "Temple of Sethraliss - Complete as Protection Warrior",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "specialization_id": "warrior_protection",
+    "spec_check_mode": "full"
+  },
+  {
+    "id": 20001,
+    "name": "Complete any Keystone as Blood Death Knight",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "death_knight_blood",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20002,
+    "name": "Complete any Keystone as Frost Death Knight",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "death_knight_frost",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20003,
+    "name": "Complete any Keystone as Unholy Death Knight",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "death_knight_unholy",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20004,
+    "name": "Complete any Keystone as Havoc Demon Hunter",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "demon_hunter_havoc",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20005,
+    "name": "Complete any Keystone as Vengeance Demon Hunter",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "demon_hunter_vengeance",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20006,
+    "name": "Complete any Keystone as Devourer Demon Hunter",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "demon_hunter_devourer",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20007,
+    "name": "Complete any Keystone as Balance Druid",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "druid_balance",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20008,
+    "name": "Complete any Keystone as Feral Druid",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "druid_feral",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20009,
+    "name": "Complete any Keystone as Guardian Druid",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "druid_guardian",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20010,
+    "name": "Complete any Keystone as Restoration Druid",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "druid_restoration",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20011,
+    "name": "Complete any Keystone as Devastation Evoker",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "evoker_devastation",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20012,
+    "name": "Complete any Keystone as Preservation Evoker",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "evoker_preservation",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20013,
+    "name": "Complete any Keystone as Augmentation Evoker",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "evoker_augmentation",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20014,
+    "name": "Complete any Keystone as Beast Mastery Hunter",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "hunter_beast_mastery",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20015,
+    "name": "Complete any Keystone as Marksmanship Hunter",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "hunter_marksmanship",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20016,
+    "name": "Complete any Keystone as Survival Hunter",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "hunter_survival",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20017,
+    "name": "Complete any Keystone as Arcane Mage",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "mage_arcane",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20018,
+    "name": "Complete any Keystone as Fire Mage",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "mage_fire",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20019,
+    "name": "Complete any Keystone as Frost Mage",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "mage_frost",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20020,
+    "name": "Complete any Keystone as Brewmaster Monk",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "monk_brewmaster",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20021,
+    "name": "Complete any Keystone as Mistweaver Monk",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "monk_mistweaver",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20022,
+    "name": "Complete any Keystone as Windwalker Monk",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "monk_windwalker",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20023,
+    "name": "Complete any Keystone as Holy Paladin",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "paladin_holy",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20024,
+    "name": "Complete any Keystone as Protection Paladin",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "paladin_protection",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20025,
+    "name": "Complete any Keystone as Retribution Paladin",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "paladin_retribution",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20026,
+    "name": "Complete any Keystone as Discipline Priest",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "priest_discipline",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20027,
+    "name": "Complete any Keystone as Holy Priest",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "priest_holy",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20028,
+    "name": "Complete any Keystone as Shadow Priest",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "priest_shadow",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20029,
+    "name": "Complete any Keystone as Assassination Rogue",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "rogue_assassination",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20030,
+    "name": "Complete any Keystone as Outlaw Rogue",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "rogue_outlaw",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20031,
+    "name": "Complete any Keystone as Subtlety Rogue",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "rogue_subtlety",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20032,
+    "name": "Complete any Keystone as Elemental Shaman",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "shaman_elemental",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20033,
+    "name": "Complete any Keystone as Enhancement Shaman",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "shaman_enhancement",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20034,
+    "name": "Complete any Keystone as Restoration Shaman",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "shaman_restoration",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20035,
+    "name": "Complete any Keystone as Affliction Warlock",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "warlock_affliction",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20036,
+    "name": "Complete any Keystone as Demonology Warlock",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "warlock_demonology",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20037,
+    "name": "Complete any Keystone as Destruction Warlock",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "warlock_destruction",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20038,
+    "name": "Complete any Keystone as Arms Warrior",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "warrior_arms",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20039,
+    "name": "Complete any Keystone as Fury Warrior",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "warrior_fury",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 20040,
+    "name": "Complete any Keystone as Protection Warrior",
+    "category": [
+      "Specializations"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "warrior_protection",
+    "spec_check_mode": "short"
+  },
+  {
+    "id": 21000,
+    "name": "Time the Midnight Season 2 Dungeons",
+    "category": [
+      "Victory"
+    ],
+    "requires": "{HasAllDungeonPermits()}",
+    "victory": true
+  },
+  {
+    "id": 22001,
+    "name": "Specialization Training - Time any Keystone as Blood Death Knight",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "death_knight_blood",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22002,
+    "name": "Specialization Training - Time any Keystone as Frost Death Knight",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "death_knight_frost",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22003,
+    "name": "Specialization Training - Time any Keystone as Unholy Death Knight",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "death_knight_unholy",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22004,
+    "name": "Specialization Training - Time any Keystone as Havoc Demon Hunter",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "demon_hunter_havoc",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22005,
+    "name": "Specialization Training - Time any Keystone as Vengeance Demon Hunter",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "demon_hunter_vengeance",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22006,
+    "name": "Specialization Training - Time any Keystone as Devourer Demon Hunter",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "demon_hunter_devourer",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22007,
+    "name": "Specialization Training - Time any Keystone as Balance Druid",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "druid_balance",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22008,
+    "name": "Specialization Training - Time any Keystone as Feral Druid",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "druid_feral",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22009,
+    "name": "Specialization Training - Time any Keystone as Guardian Druid",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "druid_guardian",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22010,
+    "name": "Specialization Training - Time any Keystone as Restoration Druid",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "druid_restoration",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22011,
+    "name": "Specialization Training - Time any Keystone as Devastation Evoker",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "evoker_devastation",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22012,
+    "name": "Specialization Training - Time any Keystone as Preservation Evoker",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "evoker_preservation",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22013,
+    "name": "Specialization Training - Time any Keystone as Augmentation Evoker",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "evoker_augmentation",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22014,
+    "name": "Specialization Training - Time any Keystone as Beast Mastery Hunter",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "hunter_beast_mastery",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22015,
+    "name": "Specialization Training - Time any Keystone as Marksmanship Hunter",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "hunter_marksmanship",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22016,
+    "name": "Specialization Training - Time any Keystone as Survival Hunter",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "hunter_survival",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22017,
+    "name": "Specialization Training - Time any Keystone as Arcane Mage",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "mage_arcane",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22018,
+    "name": "Specialization Training - Time any Keystone as Fire Mage",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "mage_fire",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22019,
+    "name": "Specialization Training - Time any Keystone as Frost Mage",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "mage_frost",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22020,
+    "name": "Specialization Training - Time any Keystone as Brewmaster Monk",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "monk_brewmaster",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22021,
+    "name": "Specialization Training - Time any Keystone as Mistweaver Monk",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "monk_mistweaver",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22022,
+    "name": "Specialization Training - Time any Keystone as Windwalker Monk",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "monk_windwalker",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22023,
+    "name": "Specialization Training - Time any Keystone as Holy Paladin",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "paladin_holy",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22024,
+    "name": "Specialization Training - Time any Keystone as Protection Paladin",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "paladin_protection",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22025,
+    "name": "Specialization Training - Time any Keystone as Retribution Paladin",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "paladin_retribution",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22026,
+    "name": "Specialization Training - Time any Keystone as Discipline Priest",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "priest_discipline",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22027,
+    "name": "Specialization Training - Time any Keystone as Holy Priest",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "priest_holy",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22028,
+    "name": "Specialization Training - Time any Keystone as Shadow Priest",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "priest_shadow",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22029,
+    "name": "Specialization Training - Time any Keystone as Assassination Rogue",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "rogue_assassination",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22030,
+    "name": "Specialization Training - Time any Keystone as Outlaw Rogue",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "rogue_outlaw",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22031,
+    "name": "Specialization Training - Time any Keystone as Subtlety Rogue",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "rogue_subtlety",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22032,
+    "name": "Specialization Training - Time any Keystone as Elemental Shaman",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "shaman_elemental",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22033,
+    "name": "Specialization Training - Time any Keystone as Enhancement Shaman",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "shaman_enhancement",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22034,
+    "name": "Specialization Training - Time any Keystone as Restoration Shaman",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "shaman_restoration",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22035,
+    "name": "Specialization Training - Time any Keystone as Affliction Warlock",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "warlock_affliction",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22036,
+    "name": "Specialization Training - Time any Keystone as Demonology Warlock",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "warlock_demonology",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22037,
+    "name": "Specialization Training - Time any Keystone as Destruction Warlock",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "warlock_destruction",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22038,
+    "name": "Specialization Training - Time any Keystone as Arms Warrior",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "warrior_arms",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22039,
+    "name": "Specialization Training - Time any Keystone as Fury Warrior",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "warrior_fury",
+    "spec_check_mode": "training"
+  },
+  {
+    "id": 22040,
+    "name": "Specialization Training - Time any Keystone as Protection Warrior",
+    "category": [
+      "Specialization Training"
+    ],
+    "requires": "{HasAnyDungeonPermit()}",
+    "specialization_id": "warrior_protection",
+    "spec_check_mode": "training"
+  }
+]

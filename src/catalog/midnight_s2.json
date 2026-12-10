@@ -1,0 +1,78 @@
+{
+  "expansion": "Midnight",
+  "season": 2,
+  "sources": [
+    "https://worldofwarcraft.blizzard.com/en-us/news/24294369/",
+    "https://conquestcapped.com/guides/wow/mythic-plus-dungeons-list/"
+  ],
+  "dungeons": [
+    {
+      "id": "altar_of_fangs", "name": "Altar of Fangs", "index": 1, "origin": "Midnight", "zone_id": 16865,
+      "bosses": [
+        {"id": "ravi", "name": "Rav'i", "index": 1},
+        {"id": "the_writhing_coil", "name": "The Writhing Coil", "index": 2},
+        {"id": "zuljan", "name": "Zul'jan", "index": 3}
+      ]
+    },
+    {
+      "id": "murder_row", "name": "Murder Row", "index": 2, "origin": "Midnight", "zone_id": 16091,
+      "bosses": [
+        {"id": "kystia_manaheart", "name": "Kystia Manaheart", "index": 1},
+        {"id": "zaen_bladesorrow", "name": "Zaen Bladesorrow", "index": 2},
+        {"id": "xathuux_the_annihilator", "name": "Xathuux the Annihilator", "index": 3},
+        {"id": "lithiel_cinderfury", "name": "Lithiel Cinderfury", "index": 4}
+      ]
+    },
+    {
+      "id": "den_of_nalorakk", "name": "Den of Nalorakk", "index": 3, "origin": "Midnight", "zone_id": 16368,
+      "bosses": [
+        {"id": "the_hoardmonger", "name": "The Hoardmonger", "index": 1},
+        {"id": "sentinel_of_winter", "name": "Sentinel of Winter", "index": 2},
+        {"id": "nalorakk", "name": "Nalorakk", "index": 3}
+      ]
+    },
+    {
+      "id": "the_blinding_vale", "name": "The Blinding Vale", "index": 4, "origin": "Midnight", "zone_id": 16359,
+      "bosses": [
+        {"id": "lightblossom_trinity", "name": "Lightblossom Trinity", "index": 1},
+        {"id": "ikuzz_the_light_hunter", "name": "Ikuzz the Light Hunter", "index": 2},
+        {"id": "lightwarden_ruia", "name": "Lightwarden Ruia", "index": 3},
+        {"id": "ziekket", "name": "Ziekket", "index": 4}
+      ]
+    },
+    {
+      "id": "voidscar_arena", "name": "Voidscar Arena", "index": 5, "origin": "Midnight", "zone_id": 16425,
+      "bosses": [
+        {"id": "tazrah", "name": "Taz'Rah", "index": 1},
+        {"id": "atroxus", "name": "Atroxus", "index": 2},
+        {"id": "charonus", "name": "Charonus", "index": 3}
+      ]
+    },
+    {
+      "id": "ruby_life_pools", "name": "Ruby Life Pools", "index": 6, "origin": "Dragonflight", "zone_id": 14063,
+      "bosses": [
+        {"id": "melidrussa_chillworn", "name": "Melidrussa Chillworn", "index": 1},
+        {"id": "kokia_blazehoof", "name": "Kokia Blazehoof", "index": 2},
+        {"id": "kyrakka_and_erkhart_stormvein", "name": "Kyrakka and Erkhart Stormvein", "index": 3}
+      ]
+    },
+    {
+      "id": "kings_rest", "name": "Kings' Rest", "index": 7, "origin": "Battle for Azeroth", "zone_id": 9526,
+      "bosses": [
+        {"id": "the_golden_serpent", "name": "The Golden Serpent", "index": 1},
+        {"id": "mchimba_the_embalmer", "name": "Mchimba the Embalmer", "index": 2},
+        {"id": "the_council_of_tribes", "name": "The Council of Tribes", "index": 3},
+        {"id": "dazar_the_first_king", "name": "Dazar, the First King", "index": 4}
+      ]
+    },
+    {
+      "id": "temple_of_sethraliss", "name": "Temple of Sethraliss", "index": 8, "origin": "Battle for Azeroth", "zone_id": 9527,
+      "bosses": [
+        {"id": "adderis_and_aspix", "name": "Adderis and Aspix", "index": 1},
+        {"id": "merektha", "name": "Merektha", "index": 2},
+        {"id": "galvazzt", "name": "Galvazzt", "index": 3},
+        {"id": "avatar_of_sethraliss", "name": "Avatar of Sethraliss", "index": 4}
+      ]
+    }
+  ]
+}

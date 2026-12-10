@@ -1,0 +1,18 @@
+{
+  "docs": {
+    "apworld_description": "World of Warcraft: Midnight Season 2 Mythic+ with manually reported checks and dungeon access gated by Archipelago permits.",
+    "web": {
+      "theme": "grass",
+      "tutorials": [
+        {
+          "name": "Midnight Season 2 Setup Guide",
+          "description": "Install and play Midnight Mythic+ using Manual Client.",
+          "language": "English",
+          "file_name": "setup_en.md",
+          "link": "setup/en",
+          "authors": ["Riceware"]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,434 @@
+[
+  {
+    "id": 101,
+    "name": "Specialization Permit: Blood Death Knight",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 102,
+    "name": "Specialization Permit: Frost Death Knight",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 103,
+    "name": "Specialization Permit: Unholy Death Knight",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 104,
+    "name": "Specialization Permit: Havoc Demon Hunter",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 105,
+    "name": "Specialization Permit: Vengeance Demon Hunter",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 106,
+    "name": "Specialization Permit: Devourer Demon Hunter",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 107,
+    "name": "Specialization Permit: Balance Druid",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 108,
+    "name": "Specialization Permit: Feral Druid",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 109,
+    "name": "Specialization Permit: Guardian Druid",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 110,
+    "name": "Specialization Permit: Restoration Druid",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 111,
+    "name": "Specialization Permit: Devastation Evoker",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 112,
+    "name": "Specialization Permit: Preservation Evoker",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 113,
+    "name": "Specialization Permit: Augmentation Evoker",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 114,
+    "name": "Specialization Permit: Beast Mastery Hunter",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 115,
+    "name": "Specialization Permit: Marksmanship Hunter",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 116,
+    "name": "Specialization Permit: Survival Hunter",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 117,
+    "name": "Specialization Permit: Arcane Mage",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 118,
+    "name": "Specialization Permit: Fire Mage",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 119,
+    "name": "Specialization Permit: Frost Mage",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 120,
+    "name": "Specialization Permit: Brewmaster Monk",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 121,
+    "name": "Specialization Permit: Mistweaver Monk",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 122,
+    "name": "Specialization Permit: Windwalker Monk",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 123,
+    "name": "Specialization Permit: Holy Paladin",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 124,
+    "name": "Specialization Permit: Protection Paladin",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 125,
+    "name": "Specialization Permit: Retribution Paladin",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 126,
+    "name": "Specialization Permit: Discipline Priest",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 127,
+    "name": "Specialization Permit: Holy Priest",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 128,
+    "name": "Specialization Permit: Shadow Priest",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 129,
+    "name": "Specialization Permit: Assassination Rogue",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 130,
+    "name": "Specialization Permit: Outlaw Rogue",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 131,
+    "name": "Specialization Permit: Subtlety Rogue",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 132,
+    "name": "Specialization Permit: Elemental Shaman",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 133,
+    "name": "Specialization Permit: Enhancement Shaman",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 134,
+    "name": "Specialization Permit: Restoration Shaman",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 135,
+    "name": "Specialization Permit: Affliction Warlock",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 136,
+    "name": "Specialization Permit: Demonology Warlock",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 137,
+    "name": "Specialization Permit: Destruction Warlock",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 138,
+    "name": "Specialization Permit: Arms Warrior",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 139,
+    "name": "Specialization Permit: Fury Warrior",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 140,
+    "name": "Specialization Permit: Protection Warrior",
+    "category": [
+      "Specialization Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 1001,
+    "name": "Dungeon Permit: Altar of Fangs",
+    "category": [
+      "Dungeon Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 1002,
+    "name": "Dungeon Permit: Murder Row",
+    "category": [
+      "Dungeon Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 1003,
+    "name": "Dungeon Permit: Den of Nalorakk",
+    "category": [
+      "Dungeon Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 1004,
+    "name": "Dungeon Permit: The Blinding Vale",
+    "category": [
+      "Dungeon Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 1005,
+    "name": "Dungeon Permit: Voidscar Arena",
+    "category": [
+      "Dungeon Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 1006,
+    "name": "Dungeon Permit: Ruby Life Pools",
+    "category": [
+      "Dungeon Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 1007,
+    "name": "Dungeon Permit: Kings' Rest",
+    "category": [
+      "Dungeon Permits"
+    ],
+    "progression": true,
+    "count": 1
+  },
+  {
+    "id": 1008,
+    "name": "Dungeon Permit: Temple of Sethraliss",
+    "category": [
+      "Dungeon Permits"
+    ],
+    "progression": true,
+    "count": 1
+  }
+]
