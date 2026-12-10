@@ -60,7 +60,8 @@ def validate_catalogs():
 
 def validate_structure():
     required_paths = (
-        "__init__.py", "archipelago.json", "container.py", "Data.py", "DataValidation.py", "Game.py", "Helpers.py",
+        "__init__.py", "archipelago.json", "assets/jyrodoro.png", "container.py", "Data.py", "DataValidation.py",
+        "Game.py", "Helpers.py",
         "Items.py", "Locations.py", "ManualClient.py", "ChecksView.py", "Meta.py", "Options.py", "Regions.py", "Rules.py",
         "hooks/__init__.py", "hooks/Data.py", "hooks/Helpers.py", "hooks/Options.py", "hooks/Rules.py",
         "hooks/World.py", "test/__init__.py", "test/manual_test.py", "docs/setup_en.md",

@@ -1,3 +1,8 @@
+from atexit import register
+from contextlib import ExitStack
+from functools import cache
+from importlib.resources import as_file, files
+
 from .Data import game_table
 
 game_name = game_table["game"]
@@ -14,3 +19,13 @@ if "starting_index" in game_table:
         raise Exception("The value of data/game.json:'starting_index' should be an int")
 else:
     starting_index = 1
+
+
+_icon_resources = ExitStack()
+register(_icon_resources.close)
+
+
+@cache
+def client_icon_path() -> str:
+    icon = files(__package__).joinpath("assets", "jyrodoro.png")
+    return str(_icon_resources.enter_context(as_file(icon)))

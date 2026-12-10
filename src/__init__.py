@@ -7,7 +7,7 @@ from worlds.generic.Rules import forbid_items_for_player
 from worlds.LauncherComponents import Component, SuffixIdentifier, components, Type, launch_subprocess, icon_paths
 
 from .Data import item_table, location_table, event_table, region_table, category_table
-from .Game import client_name, game_name, filler_item_name, starting_items
+from .Game import client_icon_path, client_name, game_name, filler_item_name, starting_items
 from .Meta import world_description, world_webworld
 from .Locations import location_id_to_name, location_name_to_id, location_name_to_location, location_name_groups, victory_names, event_name_to_event
 from .Items import item_id_to_name, item_name_to_id, item_name_to_item, item_name_groups
@@ -562,13 +562,12 @@ class WoWSlotIdentifier(SuffixIdentifier):
         return super().__call__(path) and is_wow_slot_file(path)
 
 def add_client_to_launcher() -> None:
-    if "manual" not in icon_paths:
-        icon_paths["manual"] = Utils.user_path('data', 'manual.png')
+    icon_paths["jyropielago"] = client_icon_path()
 
     # Prefer the game-specific handler over the generic Manual .apmanual handler.
     components.insert(0, Component(
         client_name, "JyroPielagoMidnightS2", func=launch_client, component_type=Type.CLIENT,
-        file_identifier=WoWSlotIdentifier(".apmanual"), icon="manual", game_name=game_name,
+        file_identifier=WoWSlotIdentifier(".apmanual"), icon="jyropielago", game_name=game_name,
     ))
 
 add_client_to_launcher()

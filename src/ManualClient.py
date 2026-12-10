@@ -1,7 +1,6 @@
 from __future__ import annotations
 import asyncio
 from functools import cache
-import os
 import re
 import sys
 import time
@@ -9,10 +8,8 @@ import typing
 from typing import Any, Dict, List, Optional
 from enum import IntEnum
 
-import requests
 from websockets.exceptions import ConnectionClosed
 from worlds import AutoWorldRegister, network_data_package
-from worlds.LauncherComponents import icon_paths
 import json
 import traceback
 
@@ -24,7 +21,7 @@ import Utils
 from NetUtils import ClientStatus
 from CommonClient import gui_enabled, logger, get_base_parser, ClientCommandProcessor, server_loop
 from MultiServer import mark_raw
-from .Game import client_name, game_name as wow_game_name, import_run_label, wow_game_names
+from .Game import client_icon_path, client_name, game_name as wow_game_name, import_run_label, wow_game_names
 from .logic.catalog import DUNGEONS, PERMITS, SPECIALIZATION_PERMITS
 from .logic.permits import permit_error
 from .logic.run_import import Run, parse_run, suggested_checks
@@ -82,10 +79,6 @@ def strip_articles(title: str) -> str:
     elif lower.startswith("an "):
         title = title[3:]
     return title
-
-
-def supports_game(game: str) -> bool:
-    return game in wow_game_names or game.startswith("Manual_")
 
 
 class ManualClientCommandProcessor(ClientCommandProcessor):
@@ -190,7 +183,6 @@ class ManualContext(SuperContext):
         'deathlink_received': [1, 0, 0, 1],
         'deathlink_primed': [1, 1, 1, 1],
         'deathlink_sent': [0, 1, 0, 1],
-        'game_select_button': [200/255, 200/255, 200/255, 1],
         'header_background': [15/255, 80/255, 112/255, 1]
     }
 
@@ -212,17 +204,15 @@ class ManualContext(SuperContext):
         self.wow_live_pending = set()
         self.wow_live_retry_at = 0
         self.combat_log_auto_folder = None
-        self.game = game
+        self.game = game or wow_game_name
         self.username = player_name
 
     async def server_auth(self, password_requested: bool = False):
         if password_requested and not self.password:
             await super(ManualContext, self).server_auth(password_requested)
 
-        game = self.ui.game_bar_text.text if self.ui else self.suggested_game
-        if not supports_game(game):
-            raise ValueError(f"{client_name} cannot connect to {game}.")
-        self.game = game
+        if self.game not in wow_game_names:
+            raise ValueError(f"{client_name} cannot connect to {self.game}.")
 
         world = AutoWorldRegister.world_types.get(self.game)
         if not self.location_table and not self.item_table and world is None:
@@ -246,10 +236,6 @@ class ManualContext(SuperContext):
         self.wow_goal_retry_at = 0
         self.wow_pending_run = None
         await super(ManualContext, self).connection_closed()
-
-    @property
-    def suggested_game(self) -> str:
-        return self.game or wow_game_name
 
     def get_location_by_name(self, name) -> dict[str, Any]:
         location = self.location_table.get(name)
@@ -460,7 +446,6 @@ class ManualContext(SuperContext):
                 self.wow_pending_run = None
                 self.wow_live_pending = set()
                 self.wow_live_retry_at = 0
-                Utils.persistent_store("client", "last_manual_game", self.game)
                 if self.game in wow_game_names:
                     self.wow_slot_data = args.get("slot_data", {})
                     status_key = f"_read_client_status_{self.team}_{self.slot}"
@@ -578,14 +563,12 @@ class ManualContext(SuperContext):
         from kivy.properties import ColorProperty
         from kivy.uix.boxlayout import BoxLayout
         from kivy.uix.button import Button
-        from kivy.uix.dropdown import DropDown
         from kivy.uix.gridlayout import GridLayout
         from kivy.uix.label import Label
         from kivy.uix.layout import Layout
         from kivy.uix.popup import Popup
         from kivy.uix.scrollview import ScrollView
         from kivy.uix.settings import Settings
-        from kivy.uix.spinner import Spinner, SpinnerOption
         from kivy.uix.textinput import TextInput
         from kivy.uix.treeview import TreeView, TreeViewLabel, TreeViewNode
         from kivy.config import ConfigParser
@@ -612,13 +595,6 @@ class ManualContext(SuperContext):
             id: int = None
 
         class TreeViewScrollView(ScrollView, TreeViewNode):
-            pass
-
-        class GameSelectOption(SpinnerOption):
-            background_color = self.colors['game_select_button']
-
-        class GameSelectDropDown(DropDown):
-            # If someone can figure out how to give this a solid background, I'd be very happy.
             pass
 
         Builder.load_string(
@@ -656,6 +632,7 @@ class ManualContext(SuperContext):
 
             def __init__(self, ctx):
                 super().__init__(ctx)
+                self.icon = client_icon_path()
 
             def build(self) -> Layout:
                 super().build()
@@ -666,17 +643,6 @@ class ManualContext(SuperContext):
                 self.ctx.items_sorting = self.config.get('manual', 'items_sorting_order')
                 self.ctx.locations_sorting = self.config.get('manual', 'locations_sorting_order')
                 self.ctx.block_unreachable_location_press = True if self.config.get('universal-tracker', 'block_unreachable_location_press') == "Yes" else False
-
-                self.manual_game_layout = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(30))
-
-                game_bar_label = Label(text="Game ID", size=(dp(150), dp(30)), size_hint_y=None, size_hint_x=None)
-                manuals = sorted(game for game in AutoWorldRegister.world_types if supports_game(game))
-                self.manual_game_layout.add_widget(game_bar_label)
-                self.game_bar_text = Spinner(text=self.ctx.suggested_game, size_hint_y=None, height=dp(30), sync_height=True,
-                                             values=manuals, option_cls=GameSelectOption, dropdown_cls=GameSelectDropDown)
-                self.manual_game_layout.add_widget(self.game_bar_text)
-
-                self.grid.add_widget(self.manual_game_layout, 3)
 
                 panel = self.add_client_tab("Journey", ManualTabLayout(orientation="vertical"))
 
@@ -852,10 +818,6 @@ class ManualContext(SuperContext):
                 if self.connect_layout.collide_point(*self.mouse_pos):
                     return True
 
-                # check game id section and dropdown
-                if self.manual_game_layout.collide_point(*self.mouse_pos):
-                    return True
-
                 # check tabbed navigation
                 if self.tabs.collide_point(*self.mouse_pos):
                     return True
@@ -864,10 +826,6 @@ class ManualContext(SuperContext):
 
             def get_top_obj_at_mouse_pos(self) -> Any:
                 for child in self.connect_layout.children:
-                    if child.collide_point(*self.mouse_pos):
-                        return child
-
-                for child in self.manual_game_layout.children:
                     if child.collide_point(*self.mouse_pos):
                         return child
 
@@ -1598,16 +1556,10 @@ def launch(argv: typing.Sequence[str] | None = None) -> None:
     args = list(argv) if argv is not None else sys.argv[1:]
     if args and args[0] in {client_name, "Manual Client"}:
         args.pop(0)
-    args, rest = parser.parse_known_args(args=args)
+    args, _ = parser.parse_known_args(args=args)
     colorama.init()
     asyncio.run(main(args))
     colorama.deinit()
-
-    if not os.path.exists(icon_paths["manual"]):
-        # Download the icon for next time
-        icon_url = "https://manualforarchipelago.github.io/ManualBuilder/images/ap-manual-discord-logo-square-96x96.png"
-        with open(icon_paths["manual"], 'wb') as f:
-            f.write(requests.get(icon_url).content)
 
 if __name__ == '__main__':
     launch()
