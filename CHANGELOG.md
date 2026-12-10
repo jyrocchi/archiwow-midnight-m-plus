@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1
+
+- **APWoW 0.3.0** recupera el progreso de una key al reconectar, incluidos los bosses y las fuerzas que Blizzard todavía muestra en la instancia.
+- Si la key terminó durante el corte y se puede vincular al intento guardado, el reporte permite reclamar todos los bosses y los checks de completado, incluido el de especialización cuando corresponda. **Keystone Timed** y **Goal** solo avanzan si se confirma que la key terminó en tiempo.
+- Para importar un reporte recuperado, actualiza tanto `APWoW.zip` en WoW como `wowmidnights2.apworld` en Archipelago. En el cliente, usa **Journey → Import Run from Clipboard**.
+
 ## 0.5.0
 
 - Options Creator nativo de Archipelago 0.6.8 con dos secciones: **Goal** reúne Progression Balance, Minimum Keystone Level y Victory Requirement; **Character** usa una sola lista de especializaciones, con autocompletado y una referencia de las 13 clases y 40 specs.

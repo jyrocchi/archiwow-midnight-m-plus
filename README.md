@@ -2,12 +2,12 @@
 
 APWorld de [Archipelago](https://archipelago.gg/) para **World of Warcraft Retail: Midnight, Mythic+ Season 2**. Se juega en WoW y los checks se envían desde **JyroPielago MidnightS2**. Recibir un `Dungeon Permit` desbloquea esa mazmorra según las reglas de la sesión.
 
-- [Descargas de la versión v0.5.0](https://github.com/jyrocchi/archiwow-midnight-m-plus/releases/tag/v0.5.0)
+- [Descargas de la versión v0.5.1](https://github.com/jyrocchi/archiwow-midnight-m-plus/releases/tag/v0.5.1)
 - APWorld y cliente JyroPielago MidnightS2: [`dist/wowmidnights2.apworld`](dist/wowmidnights2.apworld)
 - Game ID: `WoWMidnightS2`
 - YAML de prueba: [`examples/warlock_any_spec.yaml`](examples/warlock_any_spec.yaml)
 - Registro de keys: [`tracker.md`](tracker.md)
-- Addon de registro manual v0.2.0: [`dist/APWoW.zip`](dist/APWoW.zip) · [guía y diseño](docs/addon-midnight.md)
+- Addon de registro manual v0.3.0: [`dist/APWoW.zip`](dist/APWoW.zip) · [guía y diseño](docs/addon-midnight.md)
 
 ## Versiones y dependencias
 
@@ -93,6 +93,8 @@ El cliente comprueba los permisos de mazmorra y especialización al registrar ch
 4. Si la key pertenece a esta sesión y ya tenías los permisos al iniciarla, pulsa **Send checks**. Una key válida en tiempo también se añade al panel **Goal**. También puedes usar `/wow_import <código>` y `/wow_confirm` desde **Command**.
 
 En seeds nuevas, importar una key parcial solo propone bosses observados; una key terminada fuera de tiempo puede añadir los checks de completado sin avanzar Goal. El addon no se conecta al servidor ni puede comprobar cuándo recibiste los permisos.
+
+Si te reconectas en mitad de una key, `/apwow` recupera los bosses y las fuerzas que WoW todavía muestra en la instancia. Si WoW confirma que la misma key terminó durante el corte, el reporte da todos sus bosses y `Keystone Completed`, aunque el tiempo no se pueda verificar. `Keystone Timed` y el progreso de Goal requieren un resultado confirmado en tiempo. Copia el reporte con **Prepare copy** e impórtalo en **Journey**.
 
 ## Combat Log en vivo
 

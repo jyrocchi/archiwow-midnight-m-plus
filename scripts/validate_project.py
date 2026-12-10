@@ -8,7 +8,7 @@ SRC = ROOT / "src"
 WORLD_PACKAGE = "wowmidnights2"
 GAME_ID = "WoWMidnightS2"
 AP_VERSION = (0, 6, 8)
-VERSION = "0.5.0"
+VERSION = "0.5.1"
 
 
 def ensure(condition, message):

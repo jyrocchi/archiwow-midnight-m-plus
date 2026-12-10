@@ -185,6 +185,17 @@ local function finish(result)
     render()
 end
 
+local function trackRun(map, level, startedAt, spec, gameStart, instanceID, message)
+    active = {map = map, spec = spec, level = level, startedAt = startedAt, bosses = {},
+              gameStart = gameStart, instanceID = instanceID}
+    APWoWLog.active = active
+    objectives = {}
+    setExportText("")
+    notice = message
+    refreshCriteria()
+    render()
+end
+
 local function beginRun(sequence, remaining, startedAt, spec)
     if sequence ~= startSequence then return end
     local map = number(C_ChallengeMode.GetActiveChallengeMapID())
@@ -193,45 +204,133 @@ local function beginRun(sequence, remaining, startedAt, spec)
     if season and season > 0 and season ~= SEASON then
         notice = "This addon export targets Midnight Season 2."
     elseif season == SEASON and map and map > 0 and level and level >= 2 and spec and spec > 0 then
-        active = {map = map, spec = spec, level = level, startedAt = startedAt, bosses = {}}
-        active.gameStart = number(C_ChallengeMode.GetStartTime())
-        APWoWLog.active = active
-        notice = "Tracking this key. Copy the report to Manual Client when ready."
-        refreshCriteria()
+        trackRun(map, level, startedAt, spec, number(C_ChallengeMode.GetStartTime()),
+                 number(select(8, GetInstanceInfo())), "Tracking this key. Copy the report when ready.")
     elseif remaining > 0 then
-        C_Timer.After(0.25, function() beginRun(sequence, remaining - 1, startedAt, spec) end)
+        C_Timer.After(0.25, function() beginRun(sequence, remaining - 1, startedAt, spec or playerSpec()) end)
     else
         notice = "Could not identify this key at the start. Use manual checks."
     end
     render()
 end
 
-local function reconcile()
-    local _, instanceType, difficulty = GetInstanceInfo()
-    if not public(instanceType) or not public(difficulty) then return end
-    local previous = active
-    active = nil
-    local saved = APWoWLog.active
-    if instanceType == "party" and difficulty == 8 and saved then
-        local isActive = C_ChallengeMode.IsChallengeModeActive()
-        local start = number(C_ChallengeMode.GetStartTime())
-        if public(isActive) and isActive and start and start > 0 and saved.gameStart == start
-                and saved.map == number(C_ChallengeMode.GetActiveChallengeMapID())
-                and saved.level == number(C_ChallengeMode.GetActiveKeystoneInfo()) then
-            active = saved
-            if playerSpec() ~= active.spec then
-                active.invalid = "Starting specialization could not be verified."
+local function completionResult(run, info, timingConfirmed)
+    if not readable(info) or number(info.mapChallengeModeID) ~= run.map or number(info.level) ~= run.level
+            or not public(info.practiceRun) or type(info.practiceRun) ~= "boolean" then
+        return nil
+    end
+    if info.practiceRun then
+        run.invalid = "Practice runs cannot be imported."
+        return "partial"
+    end
+    if timingConfirmed and public(info.onTime) and type(info.onTime) == "boolean" then
+        return info.onTime and "timed" or "overtime"
+    end
+    return "completed"
+end
+
+local function finishCompleted(result)
+    refreshCriteria()
+    if result ~= "partial" then active.forces = 10000 end
+    notice = result == "completed" and "Key finished. Timer not verified. Copy the report when ready."
+        or "Key finished. Copy the report when ready."
+    finish(result)
+end
+
+local function sameKey(run, map, level, gameStart, instanceID)
+    return run and gameStart and gameStart > 0 and run.gameStart == gameStart
+        and run.map == map and run.level == level and (not run.instanceID or run.instanceID == instanceID)
+end
+
+local function recoveredStart()
+    for _, timerID in ipairs({GetWorldElapsedTimers()}) do
+        if number(timerID) then
+            local _, elapsed, timerType = GetWorldElapsedTime(timerID)
+            elapsed = number(elapsed)
+            if elapsed and elapsed >= 0 and number(timerType) == Enum.WorldElapsedTimerTypes.ChallengeMode then
+                return GetServerTime() - math.floor(elapsed)
             end
-            notice = "Resumed this key."
         end
     end
-    if active then
-        refreshCriteria()
-    elseif saved then
-        notice = "No matching active key. The saved report contains partial progress."
+end
+
+local function reconcile(sequence, remaining)
+    if sequence ~= startSequence then return end
+    local _, instanceType, difficulty, _, _, _, _, instanceID = GetInstanceInfo()
+    local saved = APWoWLog.active
+    if public(instanceType) and public(difficulty) and instanceType and difficulty
+            and (instanceType ~= "party" or difficulty ~= 8) then
+        active = nil
+        objectives = {}
+        notice = saved and "Outside the key. The saved report contains partial progress."
+            or "Start a Midnight Season 2 Mythic+ key."
         setExportText("")
+        render()
+        return
     end
-    if previous ~= active or saved then render() end
+
+    local season = number(C_MythicPlus.GetCurrentSeason())
+    local isActive = C_ChallengeMode.IsChallengeModeActive()
+    if public(instanceType) and public(difficulty) and instanceType == "party" and difficulty == 8
+            and season == SEASON and public(isActive) and type(isActive) == "boolean" then
+        instanceID = number(instanceID)
+        local map = number(C_ChallengeMode.GetActiveChallengeMapID())
+        local level = number(C_ChallengeMode.GetActiveKeystoneInfo())
+        local gameStart = number(C_ChallengeMode.GetStartTime())
+        local spec = playerSpec()
+        if isActive and map and map > 0 and level and level >= 2 and gameStart and gameStart > 0 and spec and spec > 0 then
+            if sameKey(saved, map, level, gameStart, instanceID) then
+                active = saved
+                if spec ~= active.spec then
+                    active.invalid = "Starting specialization could not be verified."
+                    setExportText("")
+                end
+                notice = "Resumed this key. Progress refreshed from the current instance."
+                refreshCriteria()
+                render()
+                return
+            elseif sameKey(APWoWLog.last, map, level, gameStart, instanceID) then
+                return  -- The game can briefly report an active challenge after completion.
+            end
+            local startedAt = recoveredStart()
+            if startedAt and startedAt > 0 then
+                active = saved
+                finish("partial")
+                trackRun(map, level, startedAt, spec, gameStart, instanceID,
+                         "Recovered an in-progress key. Verify your starting permissions before importing.")
+                return
+            end
+        elseif not isActive and saved and spec == saved.spec then
+            local scenario = C_ScenarioInfo.GetScenarioInfo()
+            local info = C_ChallengeMode.GetChallengeCompletionInfo()
+            if readable(scenario) and public(scenario.isComplete) and scenario.isComplete and readable(info) then
+                local matchingStart = sameKey(saved, number(info.mapChallengeModeID), number(info.level),
+                                              gameStart, instanceID)
+                local hasDuration = (number(info.time) or 0) > 0
+                -- The finished scenario can still establish completion if WoW no longer exposes the start.
+                local missingStart = (not gameStart or gameStart == 0) and instanceID and instanceID == saved.instanceID
+                local result = (matchingStart or missingStart)
+                    and completionResult(saved, info, matchingStart and hasDuration)
+                if result then
+                    active = saved
+                    finishCompleted(result)
+                    return
+                end
+            end
+        end
+    end
+
+    active = nil
+    objectives = {}
+    setExportText("")
+    if remaining > 0 then
+        notice = "Checking the current Mythic+ instance..."
+        C_Timer.After(0.25, function() reconcile(sequence, remaining - 1) end)
+    else
+        notice = saved and "Run recovery could not be verified. Saved progress is partial."
+            or "No current Mythic+ key could be verified."
+    end
+    render()
 end
 
 copy:SetScript("OnClick", function()
@@ -277,7 +376,8 @@ panel:SetScript("OnEvent", function(_, event, arg)
         setExportText("")
         beginRun(startSequence, 20, GetServerTime(), playerSpec())
     elseif event == "PLAYER_ENTERING_WORLD" then
-        reconcile()
+        startSequence = startSequence + 1
+        reconcile(startSequence, 20)
     elseif event == "PLAYER_SPECIALIZATION_CHANGED" and arg == "player" then
         if active and playerSpec() ~= active.spec then
             active.invalid = "Specialization changed. Use the manual checks instead."
@@ -285,23 +385,17 @@ panel:SetScript("OnEvent", function(_, event, arg)
         end
         render()
     elseif event == "CHALLENGE_MODE_COMPLETED" and active then
-        refreshCriteria()
-        local info = C_ChallengeMode.GetChallengeCompletionInfo()
-        if readable(info) and number(info.mapChallengeModeID) == active.map
-                and number(info.level) == active.level and public(info.onTime)
-                and type(info.onTime) == "boolean" and public(info.practiceRun)
-                and type(info.practiceRun) == "boolean" then
-            if info.practiceRun then
-                active.invalid = "Practice runs cannot be imported."
-                finish("partial")
-            else
-                active.forces = 10000
-                finish(info.onTime and "timed" or "overtime")
-            end
+        local result = completionResult(active, C_ChallengeMode.GetChallengeCompletionInfo(), true)
+        if result then
+            finishCompleted(result)
         else
+            refreshCriteria()
             notice = "Completion could not be verified. The report is partial."
             finish("partial")
         end
+    elseif event == "CHALLENGE_MODE_COMPLETED" then
+        startSequence = startSequence + 1
+        reconcile(startSequence, 20)
     elseif event == "CHALLENGE_MODE_RESET" then
         startSequence = startSequence + 1
         active = active or APWoWLog.active

@@ -38,12 +38,16 @@ def parse_run(text: str) -> Run:
         raise ValueError("The addon did not identify a supported specialization.")
     if level < 2 or started <= 0 or not 0 <= forces <= 10000:
         raise ValueError("The keystone level, start time, or Enemy Forces is invalid.")
-    if result not in {"partial", "timed", "overtime"}:
+    if result not in {"partial", "completed", "timed", "overtime"}:
         raise ValueError("Unsupported result in the addon export.")
     dungeon = MAP_IDS[map_id]
     boss_ids = frozenset(map(int, boss_fields))
-    if boss_ids - set(WOW_IDS["dungeons"][dungeon]["bosses"]):
+    dungeon_bosses = frozenset(WOW_IDS["dungeons"][dungeon]["bosses"])
+    if boss_ids - dungeon_bosses:
         raise ValueError("The export includes an encounter outside the dungeon.")
+    if result != "partial":
+        # A completed Mythic+ key required every boss, including ones killed while the player was offline.
+        boss_ids = dungeon_bosses
     return Run(dungeon, SPEC_IDS[spec_id], level, started, forces, boss_ids, result)
 
 

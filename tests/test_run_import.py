@@ -35,6 +35,17 @@ def test_overtime_still_suggests_completion_and_spec_checks():
     assert "Murder Row - Keystone Overtime" in suggested_checks(run, legacy_overtime=True)
 
 
+def test_completed_export_without_a_timer_or_encounter_log_recovers_boss_checks():
+    run = parse_run("WOWMPLUS1:18:587:265:15:1796830000:10000:-:completed")
+    assert run.bosses == set(WOW_IDS["dungeons"]["murder_row"]["bosses"])
+    checks = suggested_checks(run)
+    assert sum(" - Defeat " in check for check in checks) == 4
+    assert "Murder Row - Keystone Completed" in checks
+    assert "Murder Row - Complete as Affliction Warlock" in checks
+    assert "Murder Row - Keystone Timed" not in checks
+    assert "Murder Row - Keystone Overtime" not in suggested_checks(run, legacy_overtime=True)
+
+
 @pytest.mark.parametrize("export", [
     "WOWMPLUS1|19|587|265|10|1796830000|7600|3101|partial",
     "WOWMPLUS1|18|587|265|10|1796830000|7600|3456|partial",

@@ -301,8 +301,9 @@ class ManualContext(SuperContext):
 
     def wow_import_preview(self, run: Run, locations: list[int], record_goal: bool) -> list[str]:
         started = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(run.started_at))
+        result = "completed (timer not verified)" if run.result == "completed" else run.result
         lines = [
-            f"{DUNGEONS[run.dungeon]['name']} +{run.level} / {spec_label(run.spec)} / {run.result}",
+            f"{DUNGEONS[run.dungeon]['name']} +{run.level} / {spec_label(run.spec)} / {result}",
             f"Started {started} (local)",
         ]
         lines.extend(f"Check: {self.location_names.lookup_in_game(address)}" for address in locations)

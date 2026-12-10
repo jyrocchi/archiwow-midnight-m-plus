@@ -1,10 +1,12 @@
 from lupa.lua51 import LuaRuntime
+import pytest
 
+from logic.catalog import WOW_IDS
 from logic.run_import import parse_run, suggested_checks
 from validate_project import ROOT
 
 
-def load_addon():
+def load_addon(*, start=True):
     lua = LuaRuntime()
     lua.execute("""
     widgets = {}
@@ -53,27 +55,38 @@ def load_addon():
     function UnitClass() return "Warlock" end
     function UnitFullName() return "Test", "Realm" end
     function GetServerTime() return 1796830000 end
+    instanceID, map, level, keyStart = 2813, 587, 10, 80
     inDungeon = true
     function GetInstanceInfo()
-        if inDungeon then return "Murder Row", "party", 8 end
+        if inDungeon then return "Murder Row", "party", 8, nil, nil, nil, nil, instanceID end
         return "Outside", "none", 0
     end
+    timers = {}
+    C_Timer = {After = function(_, callback) table.insert(timers, callback) end}
+    elapsed = 120
+    Enum = {WorldElapsedTimerTypes = {ChallengeMode = 2}}
+    function GetWorldElapsedTimers() return 1 end
+    function GetWorldElapsedTime() return "", elapsed, Enum.WorldElapsedTimerTypes.ChallengeMode end
     C_MythicPlus = {GetCurrentSeason = function() return 18 end}
+    keyActive = true
     C_ChallengeMode = {
-        GetActiveChallengeMapID = function() return 587 end,
-        GetActiveKeystoneInfo = function() return 10 end,
-        GetStartTime = function() return 80 end,
-        IsChallengeModeActive = function() return inDungeon end,
+        GetActiveChallengeMapID = function() return map end,
+        GetActiveKeystoneInfo = function() return level end,
+        GetStartTime = function() return keyStart end,
+        IsChallengeModeActive = function() return inDungeon and keyActive end,
         GetMapUIInfo = function() return "Murder Row" end,
         GetChallengeCompletionInfo = function()
-            return {mapChallengeModeID = 587, level = 10, onTime = false, practiceRun = false}
+            return {mapChallengeModeID = 587, level = 10, time = 2500000, onTime = false, practiceRun = false}
         end,
     }
     forces = "305%"
+    firstBoss, secondBoss, scenarioComplete = true, false, false
     C_ScenarioInfo = {
-        GetScenarioStepInfo = function() return {numCriteria = 2} end,
+        GetScenarioInfo = function() return {isComplete = scenarioComplete} end,
+        GetScenarioStepInfo = function() return {numCriteria = 3} end,
         GetCriteriaInfo = function(i)
-            if i == 1 then return {criteriaType = 165, assetID = 3101, completed = true} end
+            if i == 1 then return {criteriaType = 165, assetID = 3101, completed = firstBoss} end
+            if i == 2 then return {criteriaType = 165, assetID = 3102, completed = secondBoss} end
             return {isWeightedProgress = true, totalQuantity = 400, quantityString = forces}
         end,
     }
@@ -81,7 +94,9 @@ def load_addon():
     function exportRun() widgets[4]:OnClick(); return widgets[3].text end
     """)
     lua.execute((ROOT / "addon/APWoW/APWoW.lua").read_text(encoding="utf-8"), "APWoW")
-    lua.execute('fire("ADDON_LOADED", "APWoW"); fire("CHALLENGE_MODE_START")')
+    lua.execute('fire("ADDON_LOADED", "APWoW")')
+    if start:
+        lua.execute('fire("CHALLENGE_MODE_START")')
     return lua
 
 
@@ -148,5 +163,64 @@ def test_lua_preserves_partial_progress_and_resumes_the_same_key_on_reentry():
     lua = load_addon()
     lua.execute('inDungeon = false; fire("PLAYER_ENTERING_WORLD")')
     assert parse_run(lua.eval("exportRun()")).forces == 7625
-    lua.execute('inDungeon = true; fire("PLAYER_ENTERING_WORLD"); fire("CHALLENGE_MODE_COMPLETED")')
+    lua.execute('inDungeon = true; secondBoss = true; fire("PLAYER_ENTERING_WORLD")')
+    assert parse_run(lua.eval("exportRun()")).bosses == {3101, 3102}
+    lua.execute('fire("CHALLENGE_MODE_COMPLETED")')
     assert parse_run(lua.eval("exportRun()")).result == "overtime"
+
+
+def test_reconstructs_active_key_without_saved_data_once_wow_restores_the_timer():
+    lua = load_addon(start=False)
+    lua.execute('secondBoss = true; elapsed = secret; fire("PLAYER_ENTERING_WORLD")')
+    assert lua.eval("APWoWLog.active") is None
+    lua.execute("elapsed = 120; table.remove(timers, 1)()")
+    run = parse_run(lua.eval("exportRun()"))
+    assert (run.dungeon, run.level, run.started_at, run.bosses, run.result) == (
+        "murder_row", 10, 1796829880, {3101, 3102}, "partial",
+    )
+    lua.execute('fire("CHALLENGE_MODE_COMPLETED")')
+    assert parse_run(lua.eval("exportRun()")).result == "overtime"
+
+
+def test_new_key_of_same_map_and_level_does_not_inherit_bosses():
+    lua = load_addon()
+    lua.execute('keyStart = 100; firstBoss = false; secondBoss = true; fire("PLAYER_ENTERING_WORLD")')
+    assert parse_run(lua.eval("exportRun()")).bosses == {3102}
+    assert lua.eval("APWoWLog.last.bosses[3101]") is True
+
+
+@pytest.mark.parametrize(("current_state", "on_time", "result"), [
+    ("", "true", "timed"),
+    ("", "false", "overtime"),
+    ("", "secret", "completed"),
+    ("keyStart = 0", "true", "completed"),
+    ("keyStart = secret; completionDuration = secret", "secret", "completed"),
+    ("keyStart = 0; instanceID = 9999", "true", "partial"),
+    ("keyStart = 100", "true", "partial"),
+    ("instanceID = 9999", "true", "partial"),
+    ("scenarioComplete = false", "true", "partial"),
+])
+def test_reconnect_after_completion_requires_the_same_finished_instance(current_state, on_time, result):
+    lua = load_addon(start=False)
+    lua.execute("""
+        APWoWLog.active = {map = 587, level = 10, spec = 265, startedAt = 1796829880,
+                          gameStart = 80, instanceID = 2813, bosses = {[3101] = true}}
+        keyActive = false
+        secondBoss = true
+        scenarioComplete = true
+    """)
+    lua.execute("completionDuration = 2000000")
+    lua.execute(current_state)
+    lua.execute(f"""
+        C_ChallengeMode.GetChallengeCompletionInfo = function()
+            return {{mapChallengeModeID = 587, level = 10, time = completionDuration, onTime = {on_time}, practiceRun = false}}
+        end
+    """)
+    lua.execute('fire("PLAYER_ENTERING_WORLD")')
+    run = parse_run(lua.eval("exportRun()"))
+    assert run.result == result
+    expected_bosses = {3101} if result == "partial" else set(WOW_IDS["dungeons"]["murder_row"]["bosses"])
+    assert run.bosses == expected_bosses
+    checks = suggested_checks(run)
+    assert ("Murder Row - Keystone Completed" in checks) == (result != "partial")
+    assert ("Murder Row - Keystone Timed" in checks) == (result == "timed")
