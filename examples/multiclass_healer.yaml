@@ -1,6 +1,6 @@
 name: HealerTest
 game: WoWMidnightS2
-description: Midnight M+ v0.3 Multi-Class Healer
+description: Midnight M+ v0.4 Multi-Class Healer
 
 WoWMidnightS2:
   goal_difficulty: chill

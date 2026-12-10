@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+- APWorld `WoWMidnightS2` con el cliente **JyroPielago MidnightS2** incluido. Se abre desde el Launcher de Archipelago 0.6.8 o desde el `.apmanual` del slot.
+- Combat Log de WoW Retail en solo lectura. Registra jefes, keys completadas y keys en tiempo, valida los permisos al inicio y reintenta los checks pendientes al reconectar. La importación desde el portapapeles sigue disponible como respaldo.
+- Las seeds nuevas tienen 44 checks base: 28 jefes, 8 completados y 8 en tiempo. El resultado en tiempo compara la duración del log con los límites de Blizzard verificados para Retail 12.1.7.
+- **Journey** muestra el progreso sin botones de marcado manual. El cliente reporta la victoria al completar el objetivo y libera los checks restantes si el servidor lo permite.
+- Icono de Jyrodoro en el cliente. El addon **JyroPielago APWoW MidnightS2** (`0.2.0`) tiene un panel más compacto, guarda su posición por personaje e incluye la ilustración al 30 % sobre el fondo de Blizzard.
+
+Descarga `wowmidnights2.apworld` para instalar el mundo y el cliente en Archipelago. `APWoW.zip` es el addon opcional de WoW que permite exportar runs para importarlas manualmente.
+
 ## 0.3.0
 
 - APWorld de Midnight Season 2 basado en Manual estable `manual_stable_20260319` para Archipelago 0.6.8.

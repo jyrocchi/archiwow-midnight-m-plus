@@ -1,6 +1,6 @@
 name: DPSTest
 game: WoWMidnightS2
-description: Midnight M+ v0.3 Multi-Class and Multi-Spec DPS
+description: Midnight M+ v0.4 Multi-Class and Multi-Spec DPS
 
 WoWMidnightS2:
   goal_difficulty: express

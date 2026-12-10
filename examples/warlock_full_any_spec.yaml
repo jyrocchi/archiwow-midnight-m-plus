@@ -1,6 +1,6 @@
 name: WarlockFullAny
 game: WoWMidnightS2
-description: Midnight M+ v0.3 - Per-dungeon specialization checks, Any Spec victory
+description: Midnight M+ v0.4 - Per-dungeon specialization checks, Any Spec victory
 
 WoWMidnightS2:
   goal_difficulty: chill
