@@ -1,7 +1,7 @@
 from generate_catalog import generate_tables
 from logic.catalog import DUNGEONS, PERMITS
 from logic.timed_store import load_runs, review_file, save_runs
-from logic.tracker import AVAILABLE, DONE, LOCKED, build_tracker
+from logic.tracker import AVAILABLE, DONE, LOCKED, build_tracker, goal_ready
 
 SPECS = ["warlock_affliction", "warlock_demonology", "warlock_destruction"]
 
@@ -42,6 +42,19 @@ def test_goal_accounts_for_any_or_all_selected_specs():
     assert all_rows[0].label == "Goal: All Specs +18 (0/8)"
     timed.update((dungeon, spec) for dungeon in DUNGEONS for spec in specs)
     assert build_tracker(dict(options, victory_requirement=1), {}, set(), set(PERMITS.values()), timed)[2]
+
+
+def test_goal_is_reportable_only_with_all_permits_and_qualifying_specs():
+    options = {"selected_specializations": SPECS}
+    permits = set(PERMITS.values())
+    timed = {(dungeon, SPECS[0]) for dungeon in DUNGEONS}
+    assert goal_ready(options, permits, timed, {SPECS[0]})
+    assert not goal_ready(options, permits - {PERMITS["murder_row"]}, timed, {SPECS[0]})
+    assert not goal_ready(options, permits, timed, set(SPECS[1:]))
+    _, right, ready = build_tracker(options, {}, set(), permits, timed, victory_sent=True)
+    assert not ready
+    assert right[0].label.endswith("(8/8) — Complete")
+    assert all(row.key != "victory" for row in right)
 
 
 def test_timed_runs_are_persisted_separately_for_each_session(tmp_path):

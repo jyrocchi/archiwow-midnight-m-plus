@@ -34,6 +34,17 @@ def dungeon_goal_complete(dungeon_id, specs, timed, all_specs):
     return bool(specs) and (all(recorded) if all_specs else any(recorded))
 
 
+def goal_ready(slot_data, permits, timed, unlocked_specs):
+    selected = enabled_specs(slot_data)
+    usable = tuple(spec for spec in selected if spec in unlocked_specs)
+    all_specs = bool(slot_data.get("victory_requirement"))
+    if all_specs and usable != selected:
+        return False
+    return set(PERMITS.values()) <= permits and all(
+        dungeon_goal_complete(dungeon, usable, timed, all_specs) for dungeon in DUNGEONS
+    )
+
+
 def check_group_status(rows):
     if any(row.status == AVAILABLE for row in rows):
         return AVAILABLE
@@ -139,15 +150,13 @@ def build_tracker(slot_data, locations, checked, permits, timed, victory_sent=Fa
         ]
         classes.append(Row(f"class:{class_id}", entry["name"], class_status, children))
 
-    victory_ready = (
-        completed_goals == len(DUNGEONS) and set(PERMITS.values()) <= permits and not victory_sent
-        and (not all_specs or selected <= unlocked_specs)
-    )
+    victory_ready = not victory_sent and goal_ready(slot_data, permits, timed, unlocked_specs)
+    goal_label = f"Goal: {'All Specs' if all_specs else 'Any Spec'} +{level} ({completed_goals}/{len(DUNGEONS)})"
+    if victory_sent:
+        goal_label += " — Complete"
     right = [
-        Row("goal-heading", f"Goal: {'All Specs' if all_specs else 'Any Spec'} +{level} ({completed_goals}/{len(DUNGEONS)})", HEADING),
+        Row("goal-heading", goal_label, HEADING),
         *goal_rows,
-        Row("victory", "Victory sent" if victory_sent else "Report Victory", DONE if victory_sent else
-            AVAILABLE if victory_ready else LOCKED, action=("victory",) if victory_ready else None, action_label="Victory"),
         Row("classes-heading", f"Classes ({len(unlocked_classes)}/{len(class_ids)} unlocked)", HEADING),
         *classes,
     ]

@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Optional
 from enum import IntEnum
 
 import requests
+from websockets.exceptions import ConnectionClosed
 from worlds import AutoWorldRegister, network_data_package
 from worlds.LauncherComponents import icon_paths
 import json
@@ -28,7 +29,7 @@ from .logic.catalog import DUNGEONS, PERMITS, SPECIALIZATION_PERMITS
 from .logic.permits import permit_error
 from .logic.run_import import Run, parse_run, suggested_checks
 from .logic.timed_store import load_runs, review_file, save_entries, save_runs
-from .logic.tracker import build_tracker, dungeon_goal_complete, enabled_specs, spec_label
+from .logic.tracker import build_tracker, enabled_specs, goal_ready, spec_label
 
 tracker_loaded = False
 try:
@@ -203,7 +204,7 @@ class ManualContext(SuperContext):
 
         self.send_index: int = 0
         self.syncing = False
-        self.wow_goal_pending = False
+        self.wow_goal_retry_at = 0
         self.wow_slot_data = {}
         self.wow_timed = set()
         self.wow_timed_path = None
@@ -242,7 +243,7 @@ class ManualContext(SuperContext):
         await self.send_connect()
 
     async def connection_closed(self):
-        self.wow_goal_pending = False
+        self.wow_goal_retry_at = 0
         self.wow_pending_run = None
         await super(ManualContext, self).connection_closed()
 
@@ -330,6 +331,29 @@ class ManualContext(SuperContext):
             if self.wow_slot_data.get("keystone_result_checks"):
                 return self.wow_timed_path
         return None
+
+    async def update_wow_goal(self):
+        if not self.server or self.slot is None or not self.wow_slot_data:
+            return
+        now = time.monotonic()
+        if now < self.wow_goal_retry_at:
+            return
+        if self.finished_game:
+            if not self.missing_locations or self.permissions.get("release") not in {"auto", "auto_enabled", "goal", "enabled"}:
+                return
+            message = {"cmd": "Say", "text": "!release"}
+        else:
+            status_key = f"_read_client_status_{self.team}_{self.slot}"
+            if self.stored_data.get(status_key) is None or not goal_ready(
+                self.wow_slot_data, self.received_dungeon_permits(), self.wow_timed, self.available_specializations(),
+            ):
+                return
+            message = {"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}
+        self.wow_goal_retry_at = now + 5
+        try:
+            await self.send_msgs([message])
+        except (OSError, ConnectionClosed):
+            logger.debug("WoW goal update interrupted; it will retry after reconnecting.", exc_info=True)
 
     def record_live_run(self, scope, run):
         if self.wow_live_scope() != scope:
@@ -440,7 +464,7 @@ class ManualContext(SuperContext):
                 if self.game in wow_game_names:
                     self.wow_slot_data = args.get("slot_data", {})
                     status_key = f"_read_client_status_{self.team}_{self.slot}"
-                    Utils.async_start(self.send_msgs([{"cmd": "Get", "keys": [status_key]}]), name="Read WoW goal status")
+                    self.set_notify(status_key)
                     self.wow_timed_path = review_file(
                         Utils.user_path("wow_midnight_timed"),
                         self.server_address, self.server_seed_name, self.team, self.slot,
@@ -475,12 +499,16 @@ class ManualContext(SuperContext):
             self.ui.request_update_tracker_and_locations_table(update_highlights=True)
         elif cmd in {"RoomUpdate"}:
             self.ui.request_update_tracker_and_locations_table(update_highlights=False)
-        elif cmd == "Retrieved" and self.game in wow_game_names:
+        elif cmd in {"Retrieved", "SetReply"} and self.game in wow_game_names:
             status_key = f"_read_client_status_{self.team}_{self.slot}"
-            if args["keys"].get(status_key) == ClientStatus.CLIENT_GOAL:
+            if not self.finished_game and self.stored_data.get(status_key) == ClientStatus.CLIENT_GOAL:
                 self.finished_game = True
-                self.wow_goal_pending = False
-                self.ui.request_update_tracker_and_locations_table()
+                release_mode = self.permissions.get("release")
+                self.wow_goal_retry_at = time.monotonic() + 5 if release_mode in {"auto", "auto_enabled"} else 0
+                if self.missing_locations and release_mode == "disabled":
+                    logger.info("Goal complete. The host has disabled the release of remaining checks.")
+                if self.ui:
+                    self.ui.request_update_tracker_and_locations_table()
 
     def on_deathlink(self, data: typing.Dict[str, typing.Any]) -> None:
         super().on_deathlink(data)
@@ -916,32 +944,13 @@ class ManualContext(SuperContext):
             def submit_wow_action(self, action):
                 if not self.ctx.server or self.ctx.slot is None:
                     return False
-                kind, *args = action
-                permits = self.ctx.received_dungeon_permits()
-                specs = enabled_specs(self.ctx.wow_slot_data)
-                unlocked_specs = self.ctx.available_specializations()
-                if kind == "victory":
-                    all_specs = bool(self.ctx.wow_slot_data.get("victory_requirement"))
-                    if all_specs and set(specs) - unlocked_specs:
-                        return False
-                    if self.ctx.finished_game or self.ctx.wow_goal_pending or not all(
-                        dungeon_goal_complete(dungeon, specs, self.ctx.wow_timed, all_specs) for dungeon in DUNGEONS
-                    ):
-                        return False
-                    if reason := self.ctx.location_permit_error(self.ctx.goal_location, permits):
-                        logger.info(reason)
-                        return False
-                    self.ctx.wow_goal_pending = True
-                    self.request_update_tracker_and_locations_table()
-                    return True
-
+                kind, dungeon_id, spec = action
                 if kind != "timed":
                     return False
-                dungeon_id, spec = args
-                if PERMITS[dungeon_id] not in permits:
+                if PERMITS[dungeon_id] not in self.ctx.received_dungeon_permits():
                     logger.info(f"Required item: {PERMITS[dungeon_id]}.")
                     return False
-                if spec not in unlocked_specs:
+                if spec not in self.ctx.available_specializations():
                     return False
                 try:
                     self.ctx.save_wow_timed_run(dungeon_id, spec, toggle=True)
@@ -1523,20 +1532,12 @@ async def game_watcher_manual(ctx: ManualContext):
             ctx.deathlink_out = False
             await ctx.send_death()
 
-        victory = ctx.wow_goal_pending or "__Victory__" in ctx.items_received
         ctx.locations_checked = []
-        if not ctx.finished_game and victory:
-            messages = [{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}]
-            if ctx.game in wow_game_names:
-                release_mode = ctx.permissions["release"]
-                if release_mode in {"goal", "enabled"}:
-                    # With server-side auto release, the goal packet already releases the slot.
-                    messages.append({"cmd": "Say", "text": "!release"})
-                elif release_mode == "disabled":
-                    logger.info("The server has disabled releasing remaining checks. Ask the host to enable automatic release.")
-            await ctx.send_msgs(messages)
+        if ctx.game in wow_game_names:
+            await ctx.update_wow_goal()
+        elif not ctx.finished_game and "__Victory__" in ctx.items_received:
+            await ctx.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}])
             ctx.finished_game = True
-            ctx.wow_goal_pending = False
         await asyncio.sleep(0.1)
 
 

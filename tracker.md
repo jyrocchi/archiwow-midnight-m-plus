@@ -21,4 +21,4 @@ Duplica o elimina columnas de especialización según tu YAML. Registra la mejor
 
 - **Any Spec:** cada fila tiene al menos una key válida.
 - **All Specs:** cada fila tiene una key válida en cada columna de spec habilitada.
-- Cuando esté completa la meta y tengas los ocho permisos, registra Victory en **Journey**. Los checks con recompensa se registran con el Combat Log o al importar la run.
+- Cuando esté completa la meta y tengas los ocho permisos, el cliente registra la victoria automáticamente. Los checks con recompensa se registran con el Combat Log o al importar la run.
