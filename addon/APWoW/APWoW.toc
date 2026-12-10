@@ -1,7 +1,7 @@
 ## Interface: 120107
-## Title: APWoW Mythic+
+## Title: JyroPielago APWoW MidnightS2
 ## Notes: Records your Midnight Mythic+ progress for manual Archipelago import.
-## Version: 0.1.2
+## Version: 0.1.3
 ## SavedVariablesPerCharacter: APWoWLog
 
 APWoW.lua

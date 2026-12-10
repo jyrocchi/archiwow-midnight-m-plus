@@ -10,6 +10,13 @@ def load_addon():
     widgets = {}
     local methods = {}
     function methods:SetScript(event, callback) self[event] = callback end
+    methods.HookScript = methods.SetScript
+    function methods:SetPoint(...) self.point = {...} end
+    function methods:GetCenter() return self.centerX, self.centerY end
+    function methods:StartMoving() self.moving = true end
+    function methods:StopMovingOrSizing() self.moving = false end
+    function methods:SetTexture(path) self.texturePath = path end
+    function methods:SetAlpha(alpha) self.alpha = alpha end
     function methods:SetText(text)
         self.text = text
         self.selection = ""
@@ -22,11 +29,17 @@ def load_addon():
     function methods:Show() self.shown = true end
     function methods:Hide() self.shown = false end
     function methods:CreateFontString() return CreateFrame() end
+    function methods:CreateTexture()
+        self.illustration = setmetatable({}, getmetatable(self))
+        return self.illustration
+    end
+    UIParent = {GetCenter = function() return 960, 540 end}
     function CreateFrame()
         local frame = setmetatable({}, {__index = function(_, name)
             return methods[name] or function() end
         end})
         frame.TitleText = frame
+        frame.InsetBg = setmetatable({}, getmetatable(frame))
         widgets[#widgets + 1] = frame
         return frame
     end
@@ -70,6 +83,25 @@ def load_addon():
     lua.execute((ROOT / "addon/APWoW/APWoW.lua").read_text(encoding="utf-8"), "APWoW")
     lua.execute('fire("ADDON_LOADED", "APWoW"); fire("CHALLENGE_MODE_START")')
     return lua
+
+
+def test_addon_background_and_drag_position():
+    lua = load_addon()
+    panel = lua.eval("widgets[1]")
+    assert panel.text == "JyroPielago APWoW MidnightS2"
+    assert panel.illustration.texturePath == r"Interface\AddOns\APWoW\Media\Jyrodoro.tga"
+    assert panel.illustration.alpha == 0.30
+    lua.execute("""
+    local panel = widgets[1]
+    panel:OnDragStart()
+    assert(panel.moving)
+    panel.centerX, panel.centerY = 820, 620
+    panel:OnDragStop()
+    assert(not panel.moving)
+    fire("ADDON_LOADED", "APWoW")
+    """)
+    assert panel.point[4] == -140 and panel.point[5] == 80
+    assert parse_run(lua.eval("exportRun()")).bosses == {3101}
 
 
 def test_lua_exports_observed_progress_and_completed_runs_for_manual():

@@ -4,6 +4,8 @@
 
 La primera versión está en [`addon/APWoW/`](../addon/APWoW/) y se distribuye como [`APWoW.zip`](../dist/APWoW.zip). Es un addon Lua de solo lectura: muestra el personaje, la spec, el nivel de la key, los bosses pendientes y las fuerzas enemigas. El jugador copia un resumen con `/apwow` → **Prepare copy** y lo revisa en **Journey → Import Run from Clipboard** antes de enviarlo.
 
+En **JyroPielago APWoW MidnightS2**, arrastra el panel con el botón izquierdo para moverlo. El addon guarda la posición por personaje y la restaura al volver a entrar.
+
 ## Qué lee el addon
 
 | Dato | API y eventos de Retail 12.1.7 | Qué se guarda |

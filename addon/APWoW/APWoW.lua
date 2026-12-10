@@ -1,24 +1,56 @@
 local addonName = ...
 local SEASON = 18
 local panel = CreateFrame("Frame", "APWoWFrame", UIParent, "BasicFrameTemplateWithInset")
-panel:SetSize(560, 340)
+panel:SetSize(488, 290)
 panel:SetPoint("CENTER")
+panel:SetMovable(true)
+panel:SetClampedToScreen(true)
+panel:EnableMouse(true)
+panel:RegisterForDrag("LeftButton")
+local dragging = false
+local function stopDragging(frame)
+    if not dragging then return end
+    dragging = false
+    frame:StopMovingOrSizing()
+    local x, y = frame:GetCenter()
+    local screenX, screenY = UIParent:GetCenter()
+    frame:SetUserPlaced(false)
+    if x and y and screenX and screenY then
+        APWoWLog.position = {x = x - screenX, y = y - screenY}
+    end
+end
+panel:SetScript("OnDragStart", function(frame)
+    frame:StartMoving()
+    dragging = true
+end)
+panel:SetScript("OnDragStop", stopDragging)
+panel:HookScript("OnHide", stopDragging)
+
+if panel.InsetBg then
+    panel.InsetBg:SetVertexColor(0.60, 0.60, 0.60)
+end
+local illustration = panel:CreateTexture(nil, "BACKGROUND", nil, 2)
+illustration:SetTexture([[Interface\AddOns\]] .. addonName .. [[\Media\Jyrodoro.tga]])
+illustration:SetPoint("CENTER", 0, -10)
+illustration:SetSize(248, 248)
+illustration:SetAlpha(0.30)
+
 local title = panel.TitleText or panel:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 title:SetPoint("TOP", 0, -5)
-title:SetText("APWoW Mythic+")
+title:SetText("JyroPielago APWoW MidnightS2")
 panel:Hide()
 
 local progress = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-progress:SetPoint("TOPLEFT", 18, -38)
-progress:SetPoint("TOPRIGHT", -18, -38)
+progress:SetPoint("TOPLEFT", 16, -34)
+progress:SetPoint("TOPRIGHT", -16, -34)
 progress:SetJustifyH("LEFT")
 progress:SetJustifyV("TOP")
 
 local exportText = ""
 local export = CreateFrame("EditBox", nil, panel, "InputBoxTemplate")
-export:SetPoint("BOTTOMLEFT", 22, 24)
-export:SetPoint("BOTTOMRIGHT", -22, 24)
-export:SetHeight(30)
+export:SetPoint("BOTTOMLEFT", 20, 19)
+export:SetPoint("BOTTOMRIGHT", -20, 19)
+export:SetHeight(27)
 export:SetFontObject(GameFontHighlightSmall)
 export:SetAutoFocus(false)
 export:SetScript("OnEscapePressed", function(box) box:ClearFocus() end)
@@ -39,7 +71,7 @@ end
 
 local copy = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
 copy:SetSize(155, 24)
-copy:SetPoint("BOTTOMLEFT", 18, 60)
+copy:SetPoint("BOTTOMLEFT", 16, 52)
 copy:SetText("Prepare copy")
 local copyHelp = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 copyHelp:SetPoint("LEFT", copy, "RIGHT", 8, 0)
@@ -229,7 +261,14 @@ end
 
 panel:SetScript("OnEvent", function(_, event, arg)
     if event == "ADDON_LOADED" then
-        if arg == addonName then APWoWLog = APWoWLog or {} end
+        if arg == addonName then
+            APWoWLog = APWoWLog or {}
+            local position = APWoWLog.position
+            if type(position) == "table" and type(position.x) == "number" and type(position.y) == "number" then
+                panel:ClearAllPoints()
+                panel:SetPoint("CENTER", UIParent, "CENTER", position.x, position.y)
+            end
+        end
     elseif event == "CHALLENGE_MODE_START" then
         startSequence = startSequence + 1
         active = active or APWoWLog.active
