@@ -78,7 +78,7 @@ def before_create_regions(world: World, multiworld: MultiWorld, player: int):
     tracker_slot = getattr(multiworld, "re_gen_passthrough", {}).get(world.game)
     if tracker_slot:
         validate_player_options(world)
-    world.keystone_result_checks = tracker_slot is None or bool(tracker_slot.get("keystone_result_checks"))
+    world.keystone_result_checks = 2 if tracker_slot is None else int(tracker_slot.get("keystone_result_checks", 0))
     world.specialization_permits_enabled = (
         bool(tracker_slot.get("specialization_permits_enabled")) if tracker_slot
         else len(world.options.selected_specializations.value) > 1

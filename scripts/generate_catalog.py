@@ -34,7 +34,8 @@ def generate_tables():
                          keystone_check_set="legacy")
         add_location(offset + 24, f"{name} - Keystone Completed", category, requirement)
         add_location(offset + 25, f"{name} - Keystone Timed", category, requirement, keystone_check_set="result")
-        add_location(offset + 26, f"{name} - Keystone Overtime", category, requirement, keystone_check_set="result")
+        # Retain the address for seeds generated during the first live-logging test.
+        add_location(offset + 26, f"{name} - Keystone Overtime", category, requirement, keystone_check_set="overtime")
 
         for spec in specs:
             spec_name = f"{spec['name']} {class_names[spec['class_id']]}"
@@ -65,7 +66,7 @@ def generate_tables():
         unique(entries, "id", label)
         unique(entries, "name", label)
         entries.sort(key=lambda entry: entry["id"])
-    ensure(len(locations) == 485, "Expected 52 base, 32 legacy, 360 specialization, 40 training, and 1 goal.")
+    ensure(len(locations) == 485, "Expected 44 base, 40 legacy, 360 specialization, 40 training, and 1 goal.")
     return {"items": items, "locations": locations, "categories": categories}
 
 

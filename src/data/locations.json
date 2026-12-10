@@ -83,7 +83,7 @@
       "Dungeons: Altar of Fangs"
     ],
     "requires": "{HasDungeonPermit(altar_of_fangs)}",
-    "keystone_check_set": "result"
+    "keystone_check_set": "overtime"
   },
   {
     "id": 1201,
@@ -177,7 +177,7 @@
       "Dungeons: Murder Row"
     ],
     "requires": "{HasDungeonPermit(murder_row)}",
-    "keystone_check_set": "result"
+    "keystone_check_set": "overtime"
   },
   {
     "id": 1301,
@@ -263,7 +263,7 @@
       "Dungeons: Den of Nalorakk"
     ],
     "requires": "{HasDungeonPermit(den_of_nalorakk)}",
-    "keystone_check_set": "result"
+    "keystone_check_set": "overtime"
   },
   {
     "id": 1401,
@@ -357,7 +357,7 @@
       "Dungeons: The Blinding Vale"
     ],
     "requires": "{HasDungeonPermit(the_blinding_vale)}",
-    "keystone_check_set": "result"
+    "keystone_check_set": "overtime"
   },
   {
     "id": 1501,
@@ -443,7 +443,7 @@
       "Dungeons: Voidscar Arena"
     ],
     "requires": "{HasDungeonPermit(voidscar_arena)}",
-    "keystone_check_set": "result"
+    "keystone_check_set": "overtime"
   },
   {
     "id": 1601,
@@ -529,7 +529,7 @@
       "Dungeons: Ruby Life Pools"
     ],
     "requires": "{HasDungeonPermit(ruby_life_pools)}",
-    "keystone_check_set": "result"
+    "keystone_check_set": "overtime"
   },
   {
     "id": 1701,
@@ -623,7 +623,7 @@
       "Dungeons: Kings' Rest"
     ],
     "requires": "{HasDungeonPermit(kings_rest)}",
-    "keystone_check_set": "result"
+    "keystone_check_set": "overtime"
   },
   {
     "id": 1801,
@@ -717,7 +717,7 @@
       "Dungeons: Temple of Sethraliss"
     ],
     "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
-    "keystone_check_set": "result"
+    "keystone_check_set": "overtime"
   },
   {
     "id": 10101,

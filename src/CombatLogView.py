@@ -98,9 +98,14 @@ class CombatLogView(BoxLayout):
         if self._task is not None:
             self.stop()
         else:
-            self._set_running(True)
-            self.status.text = "Opening diagnostic session…"
-            self._task = asyncio.create_task(self._watch(self.folder.text, self.auto.state == "down"))
+            self.start(self.folder.text, auto_send=self.auto.state == "down")
+
+    def start(self, selection, *, auto_send):
+        self.folder.text = selection
+        self.auto.state = "down" if auto_send else "normal"
+        self._set_running(True)
+        self.status.text = "Opening diagnostic session…"
+        self._task = asyncio.create_task(self._watch(selection, auto_send))
 
     def stop(self, *_):
         if self._task is not None:

@@ -47,7 +47,7 @@ def parse_run(text: str) -> Run:
     return Run(dungeon, SPEC_IDS[spec_id], level, started, forces, boss_ids, result)
 
 
-def suggested_checks(run: Run, *, legacy_forces: bool = False) -> list[str]:
+def suggested_checks(run: Run, *, legacy_forces: bool = False, legacy_overtime: bool = False) -> list[str]:
     dungeon = DUNGEONS[run.dungeon]
     name = dungeon["name"]
     checks = [
@@ -58,7 +58,7 @@ def suggested_checks(run: Run, *, legacy_forces: bool = False) -> list[str]:
     if legacy_forces:
         checks.extend(f"{name} - Enemy Forces {threshold}%" for threshold in (25, 50, 75, 100)
                       if run.forces >= threshold * 100)
-    elif run.result in {"timed", "overtime"}:
+    elif run.result == "timed" or (legacy_overtime and run.result == "overtime"):
         checks.append(f"{name} - Keystone {run.result.title()}")
     if run.result != "partial":
         label = spec_label(run.spec)

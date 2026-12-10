@@ -205,6 +205,7 @@ class ManualContext(SuperContext):
         self.wow_pending_run: Run | None = None
         self.wow_live_pending = set()
         self.wow_live_retry_at = 0
+        self.combat_log_auto_folder = None
         self.game = game
         self.username = player_name
 
@@ -301,7 +302,8 @@ class ManualContext(SuperContext):
         if run.spec not in self.available_specializations():
             raise ValueError(f"{spec_label(run.spec)} is not enabled and unlocked in this slot.")
         checks = []
-        for name in suggested_checks(run, legacy_forces=not self.wow_slot_data.get("keystone_result_checks")):
+        check_set = self.wow_slot_data.get("keystone_result_checks", 0)
+        for name in suggested_checks(run, legacy_forces=not check_set, legacy_overtime=check_set == 1):
             address = self.location_names_to_id.get(name)
             if address in self.missing_locations and address not in self.locations_checked:
                 checks.append(address)
@@ -538,6 +540,7 @@ class ManualContext(SuperContext):
             from kvui import GameManager
             ui = GameManager
 
+        from kivy.clock import Clock
         from kivy.core.clipboard import Clipboard
         from kivy.core.window import Window
         from kivy.lang import Builder
@@ -654,8 +657,13 @@ class ManualContext(SuperContext):
                 self.build_tracker_and_locations_table()
 
                 combat_log_view = CombatLogView(self.ctx)
-                self.add_client_tab("Combat Log", combat_log_view)
+                combat_log_tab = self.add_client_tab("Combat Log", combat_log_view)
                 self.bind(on_stop=combat_log_view.stop)
+                if self.ctx.combat_log_auto_folder:
+                    def start_combat_log(_):
+                        combat_log_tab.on_release()
+                        combat_log_view.start(self.ctx.combat_log_auto_folder, auto_send=True)
+                    Clock.schedule_once(start_combat_log)
 
                 return self.container
 
@@ -1560,6 +1568,7 @@ async def main(args):
     if args.apmanual_file:
         config_file = read_apmanual_file(args.apmanual_file)
     ctx = ManualContext(args.connect, args.password, config_file.get("game"), config_file.get("player_name"))
+    ctx.combat_log_auto_folder = args.combat_log_auto_folder
     ctx.server_task = asyncio.create_task(server_loop(ctx), name="server loop")
 
     ctx.item_table = config_file.get("items", {})
@@ -1588,6 +1597,8 @@ def launch(argv: typing.Sequence[str] | None = None) -> None:
     parser = get_base_parser(description="Manual Client, for operating a Manual game in Archipelago.")
     parser.add_argument('apmanual_file', default="", type=str, nargs="?",
                         help='Path to an APMANUAL file')
+    parser.add_argument("--combat-log-auto-folder",
+                        help="Start sending eligible Combat Log checks from this WoW Retail folder")
 
     args = list(argv) if argv is not None else sys.argv[1:]
     if "Manual Client" in args:

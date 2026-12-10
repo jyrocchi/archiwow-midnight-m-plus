@@ -34,7 +34,7 @@ Pop-Location
 
 Para crear otros YAML, copia un [ejemplo](examples/) y ajusta `name` y las opciones individuales. También puedes reiniciar el Launcher tras instalar el APWorld, elegir **Generate Template Options** y editar el YAML del Game ID anterior. Para varios jugadores, usa nombres distintos y pon sus YAML en el mismo directorio, incluidos los de juegos oficiales.
 
-Con la configuración de ejemplo, la seed `30319` tiene 52 checks base y 3 de especialización. Empiezas con 2 permisos de mazmorra y Affliction Warlock. El pool contiene 6 permisos de mazmorra, 2 permisos de especialización y 47 `Headpat!`. La meta requiere 8 keys distintas +10 o superiores en tiempo.
+Con la configuración de ejemplo, la seed `30319` tiene 44 checks base y 3 de especialización. Empiezas con 2 permisos de mazmorra y Affliction Warlock. El pool contiene 6 permisos de mazmorra, 2 permisos de especialización y 39 `Headpat!`. La meta requiere 8 keys distintas +10 o superiores en tiempo.
 
 1. En una segunda ventana de PowerShell, desde la raíz del proyecto, inicia el servidor con el ZIP **sin extraer**. Mantén la ventana abierta:
 
@@ -79,11 +79,11 @@ El nombre `Headpat!` se usa en las seeds nuevas. Las ya generadas mantienen el n
 
 **Permisos de especialización.** Si seleccionas varias specs, empiezas con la primera de `selected_specializations`; cada otra spec seleccionada se desbloquea al recibir su `Specialization Permit` del Multiworld. Una clase queda disponible al recibir el permiso de cualquiera de sus specs seleccionadas. Los permisos se reparten en los checks con recompensa que ya existen, incluidos los de completar una mazmorra con una spec en Full. Las seeds nuevas no tienen checks de Training; las que ya se generaron conservan sus checks y recompensas originales.
 
-**Checks base.** En las seeds nuevas son 28 encuentros y, por cada mazmorra, `Keystone Completed`, `Keystone Timed` y `Keystone Overtime`. Una finalización da `Completed` y solo su resultado; para obtener ambos resultados hay que completar dos keys. Los bosses derrotados cuentan aunque se abandone la key. Las seeds antiguas conservan sus checks de Enemy Forces.
+**Checks base.** En las seeds nuevas son 28 encuentros y, por cada mazmorra, `Keystone Completed` y `Keystone Timed`. Una finalización fuera de tiempo da solo `Completed`; una finalización a tiempo puede dar ambos. Los bosses derrotados cuentan aunque se abandone la key. Las seeds anteriores conservan la lista de checks con la que se generaron.
 
 **`spec_check_mode`.** Solo añade checks cuando `multi_spec` o `multi_class` están activos. `short` añade un check por spec por completar cualquier mazmorra permitida. `full` añade ocho por spec, uno por cada mazmorra; es una modalidad para sesiones largas.
 
-Para jugar con checks por mazmorra y spec sin aumentar el requisito de victoria, usa [`examples/warlock_full_any_spec.yaml`](examples/warlock_full_any_spec.yaml): `spec_check_mode: full` con `victory_requirement: any_spec`. Con las tres specs de Warlock tendrás **76 checks** (52 base y 24 de spec). Tras desbloquear Destruction, puedes marcar su check de Murder Row incluso con una key fuera de tiempo; los de Affliction y Demonology se mantienen separados. Si la key fue en tiempo y la marcas en Goal, Murder Row ya cuenta para la victoria.
+Para jugar con checks por mazmorra y spec sin aumentar el requisito de victoria, usa [`examples/warlock_full_any_spec.yaml`](examples/warlock_full_any_spec.yaml): `spec_check_mode: full` con `victory_requirement: any_spec`. Con las tres specs de Warlock tendrás **68 checks** (44 base y 24 de spec). Tras desbloquear Destruction, puedes marcar su check de Murder Row incluso con una key fuera de tiempo; los de Affliction y Demonology se mantienen separados. Si la key fue en tiempo y la marcas en Goal, Murder Row ya cuenta para la victoria.
 
 **`victory_requirement`.** Es independiente de Short/Full. `any_spec` requiere las ocho mazmorras en tiempo usando cualquier combinación de specs desbloqueadas; se puede ganar solo con la spec inicial. `all_specs` requiere desbloquear todas las specs seleccionadas y hacer las ocho en tiempo con cada una (24 keys con tres specs; 40 con cinco). Las keys fuera del tiempo o anteriores a la sesión no cuentan. No es necesario vaciar todos los checks; la lógica de Archipelago requiere los ocho permisos de mazmorra y el jugador confirma las keys en tiempo antes de pulsar la meta.
 
@@ -100,13 +100,15 @@ El panel **Goal** guarda los marcados manuales en este equipo, por dirección de
 3. En la pestaña **Manual**, pulsa **Import from clipboard** y revisa los checks pendientes. La vista previa todavía no envía nada.
 4. Si la key pertenece a esta sesión y ya tenías los permisos al iniciarla, pulsa **Send checks**. Una key válida en tiempo también se añade al panel **Goal**; el botón **Victory** sigue siendo manual. También puedes usar `/wow_import <código>` y `/wow_confirm` desde **Command**.
 
-En seeds nuevas, importar una key parcial solo propone bosses observados; una key terminada fuera de tiempo puede añadir los checks de completado y `Overtime` sin avanzar Goal. El addon no se conecta al servidor ni puede comprobar cuándo recibiste los permisos.
+En seeds nuevas, importar una key parcial solo propone bosses observados; una key terminada fuera de tiempo puede añadir los checks de completado sin avanzar Goal. El addon no se conecta al servidor ni puede comprobar cuándo recibiste los permisos.
 
 ## Combat Log en vivo
 
 1. Instala el APWorld y abre **Manual Client → Combat Log**. Para enviar checks, conecta una seed nueva y selecciona **Auto: on**; **Auto: off** solo muestra el diagnóstico.
 2. Pulsa **Browse…** o escribe la ruta de WoW Retail (`World of Warcraft`, `_retail_` o `_retail_/Logs`). Pulsa **Start** antes de insertar la piedra. Habilita **Advanced Combat Logging** en WoW y activa `/combatlog` manualmente después de pulsar **Start**, para que el lector vea la versión del log.
 3. Juega una Mítica+ y compara el inicio, nivel, especialización, wipes, bosses derrotados y cierre con lo que muestra el juego. El diagnóstico muestra la hora del evento, la hora de lectura y su diferencia. Usa **Copy** para copiar las últimas 1.000 filas y **Stop** para terminar la sesión.
+
+Para abrir el cliente con el lector ya activo y el envío automático habilitado, puedes pasar `--combat-log-auto-folder "C:\ruta\World of Warcraft\_retail_"` entre los argumentos del Manual Client, después del `--` del Launcher.
 
 `Dungeon ID` es el ID de modo desafío (por ejemplo, Murder Row `587`); `Instance ID` identifica el mapa (`2813`). La spec solo se atribuye al jugador local. Auto requiere haber observado los permisos de mazmorra y spec antes de empezar la key. Los checks pendientes de confirmación se reintentan en el mismo slot al reconectar. `Reset / empty end` identifica el cierre con ceros.
 

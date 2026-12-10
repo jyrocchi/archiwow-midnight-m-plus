@@ -26,10 +26,13 @@ def test_partial_run_only_suggests_bosses_in_new_seeds():
 
 def test_overtime_still_suggests_completion_and_spec_checks():
     run = parse_run("WOWMPLUS1|18|587|265|10|1796830000|10000|3101,3102,3103,3105|overtime")
-    assert suggested_checks(run)[-4:] == [
-        "Murder Row - Keystone Overtime", "Murder Row - Keystone Completed", "Murder Row - Complete as Affliction Warlock",
+    checks = suggested_checks(run)
+    assert not any("Overtime" in name or "Timed" in name for name in checks)
+    assert checks[-3:] == [
+        "Murder Row - Keystone Completed", "Murder Row - Complete as Affliction Warlock",
         "Complete any Keystone as Affliction Warlock",
     ]
+    assert "Murder Row - Keystone Overtime" in suggested_checks(run, legacy_overtime=True)
 
 
 @pytest.mark.parametrize("export", [

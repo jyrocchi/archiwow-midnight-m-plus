@@ -17,7 +17,11 @@ def before_is_item_enabled(multiworld: MultiWorld, player: int, item:  dict[str,
 def before_is_location_enabled(multiworld: MultiWorld, player: int, location:  dict[str, Any]) -> Optional[bool]:
     world = multiworld.worlds[player]
     if check_set := location.get("keystone_check_set"):
-        return world.keystone_result_checks == (check_set == "result")
+        return {
+            "legacy": world.keystone_result_checks == 0,
+            "result": world.keystone_result_checks >= 1,
+            "overtime": world.keystone_result_checks == 1,
+        }[check_set]
     specialization = location.get("specialization_id")
     if specialization is None:
         return None
