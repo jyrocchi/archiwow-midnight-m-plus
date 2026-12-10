@@ -104,6 +104,7 @@ def check_slot(data, slots, player, expected_checks):
     assert data["slot_info"][slot].game == GAME_ID
     locations = [
         location for location in generate_tables()["locations"] if not location.get("victory")
+        and location.get("keystone_check_set") != "legacy"
         and (
             "specialization_id" not in location or (
                 (options["multi_spec"] or options["multi_class"])
@@ -133,6 +134,7 @@ def check_slot(data, slots, player, expected_checks):
     assert actual_pool == +expected_pool
 
     slot_data = data["slot_data"][slot]
+    assert slot_data["keystone_result_checks"] is True
     assert slot_data["goal_difficulty"] == KEYSTONE_LEVELS[options["goal_difficulty"]]
     assert slot_data["main_class"] == CLASSES[options["main_class"]]["index"]
     assert slot_data["role"] == ["any", "tank", "healer", "dps"].index(options["role"])
@@ -157,8 +159,8 @@ def test_all_modalities_and_mixed_multiworld(installation, tmp_path):
     full = example("warlock_full")
     full[GAME_ID]["starting_dungeons"] = 8
     healer = example("multiclass_healer")
-    cases = [(single, 68), (short, 71), (full, 92), (healer, 73)]
-    for mode, count in (("short", 72), ("full", 100)):
+    cases = [(single, 52), (short, 55), (full, 76), (healer, 57)]
+    for mode, count in (("short", 56), ("full", 84)):
         druid = example("warlock_short")
         druid["name"] = f"Druid{mode}"
         druid[GAME_ID].update(
@@ -169,8 +171,8 @@ def test_all_modalities_and_mixed_multiworld(installation, tmp_path):
     healer_full = example("multiclass_healer")
     healer_full["name"] = "HealersFull"
     healer_full[GAME_ID]["spec_check_mode"] = "full"
-    cases.append((healer_full, 108))
-    for role, count in (("tank", 116), ("healer", 124), ("dps", 284)):
+    cases.append((healer_full, 92))
+    for role, count in (("tank", 100), ("healer", 108), ("dps", 268)):
         player = example("multiclass_dps")
         player["name"] = f"All{role}"
         player[GAME_ID].update(
@@ -195,7 +197,7 @@ def test_warlock_seed_is_reproducible_and_permits_unlock_in_order(installation, 
     player = example("warlock_short")
     first, spoiler, slots = read_seed(installation, tmp_path / "first", [player])
     second, _, _ = read_seed(installation, tmp_path / "second", [player])
-    check_slot(first, slots, player, 71)
+    check_slot(first, slots, player, 55)
     for key in ("locations", "precollected_items", "slot_data", "spheres"):
         assert first[key] == second[key]
     package = first["datapackage"][GAME_ID]
@@ -232,5 +234,5 @@ def test_invalid_yaml_fails_before_fill(installation, tmp_path):
 def test_full_specialization_checks_with_any_spec_victory(installation, tmp_path):
     player = example("warlock_full_any_spec")
     data, spoiler, slots = read_seed(installation, tmp_path, [player])
-    check_slot(data, slots, player, 92)
+    check_slot(data, slots, player, 76)
     assert f"{GOAL}: __Victory__" in spoiler.split("Playthrough:", 1)[1]

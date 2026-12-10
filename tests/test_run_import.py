@@ -13,9 +13,12 @@ def test_wow_ids_cover_the_ap_catalog():
         assert len(set(entry["bosses"])) == len(DUNGEONS[dungeon]["bosses"])
 
 
-def test_partial_run_only_suggests_observed_checks_without_rounding_up():
+def test_partial_run_only_suggests_bosses_in_new_seeds():
     run = parse_run("WOWMPLUS1|18|587|265|10|1796830000|7499|3101,3102|partial")
     assert suggested_checks(run) == [
+        "Murder Row - Defeat Kystia Manaheart", "Murder Row - Defeat Zaen Bladesorrow",
+    ]
+    assert suggested_checks(run, legacy_forces=True) == [
         "Murder Row - Defeat Kystia Manaheart", "Murder Row - Defeat Zaen Bladesorrow",
         "Murder Row - Enemy Forces 25%", "Murder Row - Enemy Forces 50%",
     ]
@@ -23,8 +26,8 @@ def test_partial_run_only_suggests_observed_checks_without_rounding_up():
 
 def test_overtime_still_suggests_completion_and_spec_checks():
     run = parse_run("WOWMPLUS1|18|587|265|10|1796830000|10000|3101,3102,3103,3105|overtime")
-    assert suggested_checks(run)[-3:] == [
-        "Murder Row - Keystone Completed", "Murder Row - Complete as Affliction Warlock",
+    assert suggested_checks(run)[-4:] == [
+        "Murder Row - Keystone Overtime", "Murder Row - Keystone Completed", "Murder Row - Complete as Affliction Warlock",
         "Complete any Keystone as Affliction Warlock",
     ]
 

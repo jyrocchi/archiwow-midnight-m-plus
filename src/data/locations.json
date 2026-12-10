@@ -29,7 +29,8 @@
     "category": [
       "Dungeons: Altar of Fangs"
     ],
-    "requires": "{HasDungeonPermit(altar_of_fangs)}"
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1121,
@@ -37,7 +38,8 @@
     "category": [
       "Dungeons: Altar of Fangs"
     ],
-    "requires": "{HasDungeonPermit(altar_of_fangs)}"
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1122,
@@ -45,7 +47,8 @@
     "category": [
       "Dungeons: Altar of Fangs"
     ],
-    "requires": "{HasDungeonPermit(altar_of_fangs)}"
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1123,
@@ -53,7 +56,8 @@
     "category": [
       "Dungeons: Altar of Fangs"
     ],
-    "requires": "{HasDungeonPermit(altar_of_fangs)}"
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1124,
@@ -62,6 +66,24 @@
       "Dungeons: Altar of Fangs"
     ],
     "requires": "{HasDungeonPermit(altar_of_fangs)}"
+  },
+  {
+    "id": 1125,
+    "name": "Altar of Fangs - Keystone Timed",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "keystone_check_set": "result"
+  },
+  {
+    "id": 1126,
+    "name": "Altar of Fangs - Keystone Overtime",
+    "category": [
+      "Dungeons: Altar of Fangs"
+    ],
+    "requires": "{HasDungeonPermit(altar_of_fangs)}",
+    "keystone_check_set": "result"
   },
   {
     "id": 1201,
@@ -101,7 +123,8 @@
     "category": [
       "Dungeons: Murder Row"
     ],
-    "requires": "{HasDungeonPermit(murder_row)}"
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1221,
@@ -109,7 +132,8 @@
     "category": [
       "Dungeons: Murder Row"
     ],
-    "requires": "{HasDungeonPermit(murder_row)}"
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1222,
@@ -117,7 +141,8 @@
     "category": [
       "Dungeons: Murder Row"
     ],
-    "requires": "{HasDungeonPermit(murder_row)}"
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1223,
@@ -125,7 +150,8 @@
     "category": [
       "Dungeons: Murder Row"
     ],
-    "requires": "{HasDungeonPermit(murder_row)}"
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1224,
@@ -134,6 +160,24 @@
       "Dungeons: Murder Row"
     ],
     "requires": "{HasDungeonPermit(murder_row)}"
+  },
+  {
+    "id": 1225,
+    "name": "Murder Row - Keystone Timed",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "keystone_check_set": "result"
+  },
+  {
+    "id": 1226,
+    "name": "Murder Row - Keystone Overtime",
+    "category": [
+      "Dungeons: Murder Row"
+    ],
+    "requires": "{HasDungeonPermit(murder_row)}",
+    "keystone_check_set": "result"
   },
   {
     "id": 1301,
@@ -165,7 +209,8 @@
     "category": [
       "Dungeons: Den of Nalorakk"
     ],
-    "requires": "{HasDungeonPermit(den_of_nalorakk)}"
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1321,
@@ -173,7 +218,8 @@
     "category": [
       "Dungeons: Den of Nalorakk"
     ],
-    "requires": "{HasDungeonPermit(den_of_nalorakk)}"
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1322,
@@ -181,7 +227,8 @@
     "category": [
       "Dungeons: Den of Nalorakk"
     ],
-    "requires": "{HasDungeonPermit(den_of_nalorakk)}"
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1323,
@@ -189,7 +236,8 @@
     "category": [
       "Dungeons: Den of Nalorakk"
     ],
-    "requires": "{HasDungeonPermit(den_of_nalorakk)}"
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1324,
@@ -198,6 +246,24 @@
       "Dungeons: Den of Nalorakk"
     ],
     "requires": "{HasDungeonPermit(den_of_nalorakk)}"
+  },
+  {
+    "id": 1325,
+    "name": "Den of Nalorakk - Keystone Timed",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "keystone_check_set": "result"
+  },
+  {
+    "id": 1326,
+    "name": "Den of Nalorakk - Keystone Overtime",
+    "category": [
+      "Dungeons: Den of Nalorakk"
+    ],
+    "requires": "{HasDungeonPermit(den_of_nalorakk)}",
+    "keystone_check_set": "result"
   },
   {
     "id": 1401,
@@ -237,7 +303,8 @@
     "category": [
       "Dungeons: The Blinding Vale"
     ],
-    "requires": "{HasDungeonPermit(the_blinding_vale)}"
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1421,
@@ -245,7 +312,8 @@
     "category": [
       "Dungeons: The Blinding Vale"
     ],
-    "requires": "{HasDungeonPermit(the_blinding_vale)}"
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1422,
@@ -253,7 +321,8 @@
     "category": [
       "Dungeons: The Blinding Vale"
     ],
-    "requires": "{HasDungeonPermit(the_blinding_vale)}"
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1423,
@@ -261,7 +330,8 @@
     "category": [
       "Dungeons: The Blinding Vale"
     ],
-    "requires": "{HasDungeonPermit(the_blinding_vale)}"
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1424,
@@ -270,6 +340,24 @@
       "Dungeons: The Blinding Vale"
     ],
     "requires": "{HasDungeonPermit(the_blinding_vale)}"
+  },
+  {
+    "id": 1425,
+    "name": "The Blinding Vale - Keystone Timed",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "keystone_check_set": "result"
+  },
+  {
+    "id": 1426,
+    "name": "The Blinding Vale - Keystone Overtime",
+    "category": [
+      "Dungeons: The Blinding Vale"
+    ],
+    "requires": "{HasDungeonPermit(the_blinding_vale)}",
+    "keystone_check_set": "result"
   },
   {
     "id": 1501,
@@ -301,7 +389,8 @@
     "category": [
       "Dungeons: Voidscar Arena"
     ],
-    "requires": "{HasDungeonPermit(voidscar_arena)}"
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1521,
@@ -309,7 +398,8 @@
     "category": [
       "Dungeons: Voidscar Arena"
     ],
-    "requires": "{HasDungeonPermit(voidscar_arena)}"
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1522,
@@ -317,7 +407,8 @@
     "category": [
       "Dungeons: Voidscar Arena"
     ],
-    "requires": "{HasDungeonPermit(voidscar_arena)}"
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1523,
@@ -325,7 +416,8 @@
     "category": [
       "Dungeons: Voidscar Arena"
     ],
-    "requires": "{HasDungeonPermit(voidscar_arena)}"
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1524,
@@ -334,6 +426,24 @@
       "Dungeons: Voidscar Arena"
     ],
     "requires": "{HasDungeonPermit(voidscar_arena)}"
+  },
+  {
+    "id": 1525,
+    "name": "Voidscar Arena - Keystone Timed",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "keystone_check_set": "result"
+  },
+  {
+    "id": 1526,
+    "name": "Voidscar Arena - Keystone Overtime",
+    "category": [
+      "Dungeons: Voidscar Arena"
+    ],
+    "requires": "{HasDungeonPermit(voidscar_arena)}",
+    "keystone_check_set": "result"
   },
   {
     "id": 1601,
@@ -365,7 +475,8 @@
     "category": [
       "Dungeons: Ruby Life Pools"
     ],
-    "requires": "{HasDungeonPermit(ruby_life_pools)}"
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1621,
@@ -373,7 +484,8 @@
     "category": [
       "Dungeons: Ruby Life Pools"
     ],
-    "requires": "{HasDungeonPermit(ruby_life_pools)}"
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1622,
@@ -381,7 +493,8 @@
     "category": [
       "Dungeons: Ruby Life Pools"
     ],
-    "requires": "{HasDungeonPermit(ruby_life_pools)}"
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1623,
@@ -389,7 +502,8 @@
     "category": [
       "Dungeons: Ruby Life Pools"
     ],
-    "requires": "{HasDungeonPermit(ruby_life_pools)}"
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1624,
@@ -398,6 +512,24 @@
       "Dungeons: Ruby Life Pools"
     ],
     "requires": "{HasDungeonPermit(ruby_life_pools)}"
+  },
+  {
+    "id": 1625,
+    "name": "Ruby Life Pools - Keystone Timed",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "keystone_check_set": "result"
+  },
+  {
+    "id": 1626,
+    "name": "Ruby Life Pools - Keystone Overtime",
+    "category": [
+      "Dungeons: Ruby Life Pools"
+    ],
+    "requires": "{HasDungeonPermit(ruby_life_pools)}",
+    "keystone_check_set": "result"
   },
   {
     "id": 1701,
@@ -437,7 +569,8 @@
     "category": [
       "Dungeons: Kings' Rest"
     ],
-    "requires": "{HasDungeonPermit(kings_rest)}"
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1721,
@@ -445,7 +578,8 @@
     "category": [
       "Dungeons: Kings' Rest"
     ],
-    "requires": "{HasDungeonPermit(kings_rest)}"
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1722,
@@ -453,7 +587,8 @@
     "category": [
       "Dungeons: Kings' Rest"
     ],
-    "requires": "{HasDungeonPermit(kings_rest)}"
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1723,
@@ -461,7 +596,8 @@
     "category": [
       "Dungeons: Kings' Rest"
     ],
-    "requires": "{HasDungeonPermit(kings_rest)}"
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1724,
@@ -470,6 +606,24 @@
       "Dungeons: Kings' Rest"
     ],
     "requires": "{HasDungeonPermit(kings_rest)}"
+  },
+  {
+    "id": 1725,
+    "name": "Kings' Rest - Keystone Timed",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "keystone_check_set": "result"
+  },
+  {
+    "id": 1726,
+    "name": "Kings' Rest - Keystone Overtime",
+    "category": [
+      "Dungeons: Kings' Rest"
+    ],
+    "requires": "{HasDungeonPermit(kings_rest)}",
+    "keystone_check_set": "result"
   },
   {
     "id": 1801,
@@ -509,7 +663,8 @@
     "category": [
       "Dungeons: Temple of Sethraliss"
     ],
-    "requires": "{HasDungeonPermit(temple_of_sethraliss)}"
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1821,
@@ -517,7 +672,8 @@
     "category": [
       "Dungeons: Temple of Sethraliss"
     ],
-    "requires": "{HasDungeonPermit(temple_of_sethraliss)}"
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1822,
@@ -525,7 +681,8 @@
     "category": [
       "Dungeons: Temple of Sethraliss"
     ],
-    "requires": "{HasDungeonPermit(temple_of_sethraliss)}"
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1823,
@@ -533,7 +690,8 @@
     "category": [
       "Dungeons: Temple of Sethraliss"
     ],
-    "requires": "{HasDungeonPermit(temple_of_sethraliss)}"
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "keystone_check_set": "legacy"
   },
   {
     "id": 1824,
@@ -542,6 +700,24 @@
       "Dungeons: Temple of Sethraliss"
     ],
     "requires": "{HasDungeonPermit(temple_of_sethraliss)}"
+  },
+  {
+    "id": 1825,
+    "name": "Temple of Sethraliss - Keystone Timed",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "keystone_check_set": "result"
+  },
+  {
+    "id": 1826,
+    "name": "Temple of Sethraliss - Keystone Overtime",
+    "category": [
+      "Dungeons: Temple of Sethraliss"
+    ],
+    "requires": "{HasDungeonPermit(temple_of_sethraliss)}",
+    "keystone_check_set": "result"
   },
   {
     "id": 10101,

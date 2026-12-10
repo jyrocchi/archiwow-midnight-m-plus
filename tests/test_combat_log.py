@@ -1,5 +1,7 @@
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 
+from logic.combat_checks import CombatLogChecks, key_result
 from logic.combat_log import CombatLogProvider
 
 
@@ -54,6 +56,22 @@ def test_live_v22_metadata_and_local_spec(tmp_path):
     assert events[-1].key_result == "Reset / empty end"
     assert events[3].event_at == stamp
     assert events[3].delay_ms == (events[3].read_at - stamp).total_seconds() * 1000
+    assert key_result(events[-2]) == "timed"
+    assert key_result(replace(events[-2], duration_ms=2040000)) == "timed"
+    assert key_result(replace(events[-2], duration_ms=2040001)) == "overtime"
+    assert key_result(replace(events[-2], build="12.1.5")) == "completed"
+
+    scope = tmp_path / "slot.json"
+    sync = CombatLogChecks()
+    sync.observe_access(scope, {"murder_row"}, {"rogue_subtlety"}, 10, provider.started_at)
+    reports = [report for event in events if (report := sync.consume(event))]
+    assert [(slot, run.result, run.bosses) for slot, run in reports] == [
+        (scope, "partial", {3101}), (scope, "timed", {3101}),
+    ]
+
+    sync.observe_access(scope, set(), set(), 10, provider.started_at)
+    sync.observe_access(scope, {"murder_row"}, {"rogue_subtlety"}, 10, stamp + timedelta(seconds=1))
+    assert not any(sync.consume(event) for event in events)
 
 
 def test_live_tail_skips_history_and_handles_splits_rotation_and_truncation(tmp_path):

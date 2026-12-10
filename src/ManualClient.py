@@ -27,7 +27,7 @@ from .Game import game_name as wow_game_name
 from .logic.catalog import DUNGEONS, PERMITS, SPECIALIZATION_PERMITS
 from .logic.permits import permit_error
 from .logic.run_import import Run, parse_run, suggested_checks
-from .logic.timed_store import load_runs, review_file, save_runs
+from .logic.timed_store import load_runs, review_file, save_entries, save_runs
 from .logic.tracker import build_tracker, dungeon_goal_complete, enabled_specs, spec_label
 
 tracker_loaded = False
@@ -203,6 +203,8 @@ class ManualContext(SuperContext):
         self.wow_timed = set()
         self.wow_timed_path = None
         self.wow_pending_run: Run | None = None
+        self.wow_live_pending = set()
+        self.wow_live_retry_at = 0
         self.game = game
         self.username = player_name
 
@@ -299,7 +301,7 @@ class ManualContext(SuperContext):
         if run.spec not in self.available_specializations():
             raise ValueError(f"{spec_label(run.spec)} is not enabled and unlocked in this slot.")
         checks = []
-        for name in suggested_checks(run):
+        for name in suggested_checks(run, legacy_forces=not self.wow_slot_data.get("keystone_result_checks")):
             address = self.location_names_to_id.get(name)
             if address in self.missing_locations and address not in self.locations_checked:
                 checks.append(address)
@@ -310,7 +312,7 @@ class ManualContext(SuperContext):
         started = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(run.started_at))
         lines = [
             f"{DUNGEONS[run.dungeon]['name']} +{run.level} / {spec_label(run.spec)} / {run.result}",
-            f"{run.forces / 100:.2f}% Enemy Forces / started {started} (local)",
+            f"Started {started} (local)",
         ]
         lines.extend(f"Check: {self.location_names.lookup_in_game(address)}" for address in locations)
         if record_goal:
@@ -318,6 +320,44 @@ class ManualContext(SuperContext):
         if not locations and not record_goal:
             lines.append("No new checks or Goal progress to import for this slot.")
         return lines
+
+    def wow_live_scope(self):
+        if self.server and self.slot is not None and self.game == wow_game_name:
+            if self.wow_slot_data.get("keystone_result_checks"):
+                return self.wow_timed_path
+        return None
+
+    def record_live_run(self, scope, run):
+        if self.wow_live_scope() != scope:
+            raise ValueError("The keystone belongs to another slot.")
+        locations, record_goal = self.wow_import_actions(run)
+        added = set(locations) - self.wow_live_pending
+        if added:
+            pending = self.wow_live_pending | added
+            save_entries(scope.with_suffix(".pending.json"), pending)
+            self.wow_live_pending = pending
+            self.wow_live_retry_at = 0
+        if record_goal:
+            self.save_wow_timed_run(run.dungeon, run.spec, toggle=False)
+            self.ui.request_update_tracker_and_locations_table()
+        return len(added), record_goal
+
+    async def send_live_checks(self):
+        scope = self.wow_live_scope()
+        now = time.monotonic()
+        if scope is None or not self.wow_live_pending or now < self.wow_live_retry_at:
+            return
+        self.wow_live_retry_at = now + 5
+        pending = self.wow_live_pending - self.checked_locations
+        if pending != self.wow_live_pending:
+            try:
+                save_entries(scope.with_suffix(".pending.json"), pending)
+            except OSError:
+                logger.exception("Could not save the Combat Log check acknowledgments.")
+            self.wow_live_pending = pending
+        missing = pending.intersection(self.missing_locations)
+        if missing:
+            await self.send_msgs([{"cmd": "LocationChecks", "locations": sorted(missing)}])
 
     def confirm_wow_import(
         self, run: Run, *, expected_actions: tuple[list[int], bool] | None = None,
@@ -390,6 +430,8 @@ class ManualContext(SuperContext):
         if cmd in {"Connected", "DataPackage"}:
             if cmd == "Connected":
                 self.wow_pending_run = None
+                self.wow_live_pending = set()
+                self.wow_live_retry_at = 0
                 Utils.persistent_store("client", "last_manual_game", self.game)
                 if self.game == wow_game_name:
                     self.wow_slot_data = args.get("slot_data", {})
@@ -404,6 +446,14 @@ class ManualContext(SuperContext):
                     except (OSError, ValueError):
                         self.wow_timed = set()
                         logger.exception("Could not read this slot's timed runs.")
+                    if self.wow_live_scope():
+                        try:
+                            pending_file = self.wow_timed_path.with_suffix(".pending.json")
+                            if pending_file.is_file():
+                                entries = json.loads(pending_file.read_text(encoding="utf-8"))
+                                self.wow_live_pending = {address for address in entries if type(address) is int}
+                        except (OSError, ValueError, TypeError):
+                            logger.exception("Could not read this slot's pending Combat Log checks.")
                 if args.get("slot_data"):
                     goal = args["slot_data"].get("goal")
                     if goal and goal < len(self.victory_names):
@@ -603,7 +653,7 @@ class ManualContext(SuperContext):
 
                 self.build_tracker_and_locations_table()
 
-                combat_log_view = CombatLogView()
+                combat_log_view = CombatLogView(self.ctx)
                 self.add_client_tab("Combat Log", combat_log_view)
                 self.bind(on_stop=combat_log_view.stop)
 
@@ -1460,6 +1510,8 @@ async def game_watcher_manual(ctx: ManualContext):
                 sync_msg.append({"cmd": "LocationChecks", "locations": list(ctx.locations_checked)})
             await ctx.send_msgs(sync_msg)
             ctx.syncing = False
+
+        await ctx.send_live_checks()
 
         if ctx.set_deathlink:
             ctx.set_deathlink = False

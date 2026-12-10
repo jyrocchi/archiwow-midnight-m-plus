@@ -30,8 +30,11 @@ def generate_tables():
         for boss in dungeon["bosses"]:
             add_location(offset + boss["index"], f"{name} - Defeat {boss['name']}", category, requirement)
         for number, threshold in enumerate((25, 50, 75, 100), start=20):
-            add_location(offset + number, f"{name} - Enemy Forces {threshold}%", category, requirement)
+            add_location(offset + number, f"{name} - Enemy Forces {threshold}%", category, requirement,
+                         keystone_check_set="legacy")
         add_location(offset + 24, f"{name} - Keystone Completed", category, requirement)
+        add_location(offset + 25, f"{name} - Keystone Timed", category, requirement, keystone_check_set="result")
+        add_location(offset + 26, f"{name} - Keystone Overtime", category, requirement, keystone_check_set="result")
 
         for spec in specs:
             spec_name = f"{spec['name']} {class_names[spec['class_id']]}"
@@ -62,7 +65,7 @@ def generate_tables():
         unique(entries, "id", label)
         unique(entries, "name", label)
         entries.sort(key=lambda entry: entry["id"])
-    ensure(len(locations) == 469, "Expected 68 base, 360 specialization locations, 40 training locations, and 1 goal.")
+    ensure(len(locations) == 485, "Expected 52 base, 32 legacy, 360 specialization, 40 training, and 1 goal.")
     return {"items": items, "locations": locations, "categories": categories}
 
 

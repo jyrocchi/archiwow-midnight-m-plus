@@ -31,8 +31,10 @@ def test_location_ids_and_requirements():
     assert len({location["id"] for location in locations}) == len(locations)
     assert len({location["name"] for location in locations}) == len(locations)
     assert sum(" - Defeat " in location["name"] for location in base) == 28
-    assert sum(" - Enemy Forces " in location["name"] for location in base) == 32
+    assert sum(location.get("keystone_check_set") == "legacy" for location in base) == 32
     assert sum(" - Keystone Completed" in location["name"] for location in base) == 8
+    assert sum(" - Keystone Timed" in location["name"] for location in base) == 8
+    assert sum(" - Keystone Overtime" in location["name"] for location in base) == 8
     assert sum(location.get("spec_check_mode") == "training" for location in reward_locations) == 40
     for location in reward_locations:
         if location.get("spec_check_mode") in {"short", "training"}:

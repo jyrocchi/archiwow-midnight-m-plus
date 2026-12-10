@@ -76,7 +76,7 @@ def test_lua_exports_observed_progress_and_completed_runs_for_manual():
     lua = load_addon()
     partial = parse_run(lua.eval("exportRun()"))
     assert partial.forces == 7625 and partial.result == "partial"
-    assert "Murder Row - Enemy Forces 75%" in suggested_checks(partial)
+    assert "Murder Row - Enemy Forces 75%" in suggested_checks(partial, legacy_forces=True)
     lua.execute('forces = secret; fire("SCENARIO_CRITERIA_UPDATE")')
     assert parse_run(lua.eval("exportRun()")).forces == 7625
     lua.execute('fire("CHALLENGE_MODE_COMPLETED")')

@@ -4,7 +4,7 @@ import csv
 import os
 import re
 import stat
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -48,6 +48,12 @@ class CombatLogEvent:
     spec_id: int | None = None
     key_result: str | None = None
     detail: str = ""
+    duration_ms: int | None = None
+    difficulty: int | None = None
+    build: str | None = None
+    stream: object = None
+    spec_at: datetime | None = None
+    matched_encounter: bool = False
 
     @property
     def delay_ms(self) -> float:
@@ -57,12 +63,13 @@ class CombatLogEvent:
 class _RetailParser:
     def __init__(self):
         self.version = None
+        self.build = None
         self._clear_context()
 
     def _clear_context(self):
         self.key = None  # instance ID, challenge-mode dungeon ID, keystone level
         self.zone = None
-        self.encounter = None  # encounter ID, difficulty ID
+        self.encounter = None  # encounter ID, difficulty ID, instance ID
         self.local_guid = None
         self.specs = {}
 
@@ -104,6 +111,7 @@ class _RetailParser:
             fields = next(csv.reader([body]))
             header = dict(zip(fields[1::2], fields[2::2]))
             self.version = fields[0] == "22" and header.get("PROJECT_ID") == "1"
+            self.build = header.get("BUILD_VERSION") if self.version else None
             detail = f"V{fields[0]}, build {header.get('BUILD_VERSION', '?')}"
             if not self.version:
                 detail += " (unsupported format; event decoding paused)"
@@ -121,8 +129,8 @@ class _RetailParser:
             if not marker or len(fields) < 25 or not fields[0].startswith("Player-"):
                 raise ValueError("Invalid combatant")
             guid, spec = fields[0], int(fields[-1])
-            self.specs[guid] = spec if spec > 0 else None
-            return self._event(name, event_at, read_at, spec_id=self.specs[guid] if guid == self.local_guid else None,
+            self.specs[guid] = (spec if spec > 0 else None, event_at)
+            return self._event(name, event_at, read_at, spec_id=spec if spec > 0 and guid == self.local_guid else None,
                                detail="Local player" if guid == self.local_guid else "Group or unconfirmed player")
 
         fields = next(csv.reader([body], strict=True))
@@ -140,7 +148,7 @@ class _RetailParser:
                 self.specs.clear()
                 self.key = None
             self.zone = zone
-            return self._event(name, event_at, read_at, instance_id=self.zone,
+            return self._event(name, event_at, read_at, instance_id=self.zone, difficulty=difficulty,
                                detail=f"{fields[1]} (difficulty {difficulty})")
         if name == b"CHALLENGE_MODE_START":
             instance_id, dungeon_id, level = map(int, fields[1:4])
@@ -163,7 +171,7 @@ class _RetailParser:
             event = self._event(
                 name, event_at, read_at, instance_id=instance_id,
                 dungeon_id=matched_key[1] if matched_key else None, key_level=level if level >= 2 else None,
-                encounter_id=None, key_result=result,
+                encounter_id=None, key_result=result, duration_ms=duration_ms,
                 detail=f"Completed flag: {completed}; elapsed: {duration_ms} ms"
                        + ("" if matched_key else "; no matching start in this session"),
             )
@@ -174,14 +182,16 @@ class _RetailParser:
         encounter_id, difficulty, size = int(fields[0]), int(fields[2]), int(fields[3])
         if name == b"ENCOUNTER_START":
             instance_id = int(fields[4])
-            self.encounter = (encounter_id, difficulty)
-            return self._event(name, event_at, read_at, instance_id=instance_id,
+            self.encounter = (encounter_id, difficulty, instance_id)
+            return self._event(name, event_at, read_at, instance_id=instance_id, difficulty=difficulty,
                                detail=f"{fields[1]} (difficulty {difficulty}, group {size})")
         success, duration_ms = int(fields[4]), int(fields[5])
-        matched_encounter = self.encounter == (encounter_id, difficulty)
+        matched_encounter = self.encounter is not None and self.encounter[:2] == (encounter_id, difficulty)
         result = {0: "Wipe", 1: "Kill"}.get(success) if encounter_id > 0 and duration_ms > 0 else None
         event = self._event(
             name, event_at, read_at, encounter_id=encounter_id, encounter_result=result or "Empty / unconfirmed end",
+            instance_id=self.encounter[2] if matched_encounter else (self.key[0] if self.key else self.zone),
+            difficulty=difficulty, duration_ms=duration_ms, matched_encounter=matched_encounter,
             detail=f"{fields[1]}; success flag: {success}; elapsed: {duration_ms} ms"
                    + ("" if matched_encounter else "; no matching start in this session"),
         )
@@ -201,9 +211,10 @@ class _RetailParser:
 
     def _event(self, name, event_at, read_at, **values):
         instance_id, dungeon_id, level = self.key or (self.zone, None, None)
+        spec_id, spec_at = self.specs.get(self.local_guid, (None, None))
         defaults = dict(instance_id=instance_id, dungeon_id=dungeon_id, key_level=level,
                         encounter_id=self.encounter[0] if self.encounter else None,
-                        spec_id=self.specs.get(self.local_guid))
+                        spec_id=spec_id, spec_at=spec_at, build=self.build)
         defaults.update(values)
         return CombatLogEvent(name.decode(), event_at, read_at, **defaults)
 
@@ -214,6 +225,7 @@ class _LogCursor:
     partial: bytes = b""
     dropping_line: bool = False
     parser: _RetailParser = field(default_factory=_RetailParser)
+    stream: object = field(default_factory=object)
 
     def lines(self, chunk):
         parts = (self.partial + chunk).split(b"\n")
@@ -289,6 +301,6 @@ class CombatLogProvider:
             for line in cursor.lines(chunk):
                 event = cursor.parser.parse(line, read_at, self.started_at)
                 if event:
-                    events.append(event)
+                    events.append(replace(event, stream=cursor.stream))
         events.sort(key=lambda event: event.event_at)
         return events, errors

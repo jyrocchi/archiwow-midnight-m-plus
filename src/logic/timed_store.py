@@ -20,10 +20,14 @@ def load_runs(path):
 
 
 def save_runs(path, runs):
+    save_entries(path, runs)
+
+
+def save_entries(path, entries):
     path.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as output:
         temporary = Path(output.name)
-        json.dump(sorted(runs), output)
+        json.dump(sorted(entries), output)
     try:
         os.replace(temporary, path)
     finally:

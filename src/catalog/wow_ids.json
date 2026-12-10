@@ -1,14 +1,16 @@
 {
   "season": 18,
+  "timer_source": "https://wago.tools/db2/MapChallengeMode/csv?build=12.1.7.71401",
+  "timer_patch": "12.1.7",
   "dungeons": {
-    "altar_of_fangs": {"map": 588, "bosses": [3456, 3457, 3458]},
-    "murder_row": {"map": 587, "bosses": [3101, 3102, 3103, 3105]},
-    "den_of_nalorakk": {"map": 586, "bosses": [3207, 3208, 3209]},
-    "the_blinding_vale": {"map": 584, "bosses": [3199, 3200, 3201, 3202]},
-    "voidscar_arena": {"map": 585, "bosses": [3285, 3286, 3287]},
-    "ruby_life_pools": {"map": 399, "bosses": [2609, 2606, 2623]},
-    "kings_rest": {"map": 249, "bosses": [2139, 2142, 2140, 2143]},
-    "temple_of_sethraliss": {"map": 250, "bosses": [2124, 2125, 2126, 2127]}
+    "altar_of_fangs": {"map": 588, "instance": 2993, "timer_seconds": 1800, "bosses": [3456, 3457, 3458]},
+    "murder_row": {"map": 587, "instance": 2813, "timer_seconds": 2040, "bosses": [3101, 3102, 3103, 3105]},
+    "den_of_nalorakk": {"map": 586, "instance": 2825, "timer_seconds": 1920, "bosses": [3207, 3208, 3209]},
+    "the_blinding_vale": {"map": 584, "instance": 2859, "timer_seconds": 1800, "bosses": [3199, 3200, 3201, 3202]},
+    "voidscar_arena": {"map": 585, "instance": 2923, "timer_seconds": 1800, "bosses": [3285, 3286, 3287]},
+    "ruby_life_pools": {"map": 399, "instance": 2521, "timer_seconds": 1680, "bosses": [2609, 2606, 2623]},
+    "kings_rest": {"map": 249, "instance": 1762, "timer_seconds": 1980, "bosses": [2139, 2142, 2140, 2143]},
+    "temple_of_sethraliss": {"map": 250, "instance": 1877, "timer_seconds": 1920, "bosses": [2124, 2125, 2126, 2127]}
   },
   "specializations": {
     "death_knight_blood": 250, "death_knight_frost": 251, "death_knight_unholy": 252,

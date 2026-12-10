@@ -78,6 +78,7 @@ def before_create_regions(world: World, multiworld: MultiWorld, player: int):
     tracker_slot = getattr(multiworld, "re_gen_passthrough", {}).get(world.game)
     if tracker_slot:
         validate_player_options(world)
+    world.keystone_result_checks = tracker_slot is None or bool(tracker_slot.get("keystone_result_checks"))
     world.specialization_permits_enabled = (
         bool(tracker_slot.get("specialization_permits_enabled")) if tracker_slot
         else len(world.options.selected_specializations.value) > 1
@@ -219,6 +220,7 @@ def before_fill_slot_data(slot_data: dict, world: World, multiworld: MultiWorld,
 # This is called after slot data is set and provides the slot data at the time, in case you want to check and modify it after Manual is done with it
 def after_fill_slot_data(slot_data: dict, world: World, multiworld: MultiWorld, player: int) -> dict:
     slot_data["starting_dungeon_ids"] = world.starting_dungeon_ids
+    slot_data["keystone_result_checks"] = world.keystone_result_checks
     slot_data["specialization_permits_enabled"] = world.specialization_permits_enabled
     slot_data["specialization_training_enabled"] = world.legacy_training_enabled
     return slot_data

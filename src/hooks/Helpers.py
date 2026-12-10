@@ -15,10 +15,12 @@ def before_is_item_enabled(multiworld: MultiWorld, player: int, item:  dict[str,
 # Use this if you want to override the default behavior of is_option_enabled
 # Return True to enable the location, False to disable it, or None to use the default behavior
 def before_is_location_enabled(multiworld: MultiWorld, player: int, location:  dict[str, Any]) -> Optional[bool]:
+    world = multiworld.worlds[player]
+    if check_set := location.get("keystone_check_set"):
+        return world.keystone_result_checks == (check_set == "result")
     specialization = location.get("specialization_id")
     if specialization is None:
         return None
-    world = multiworld.worlds[player]
     options = world.options
     if location["spec_check_mode"] == "training":
         # Keep the old addresses usable when reconstructing a seed that already had Training.
