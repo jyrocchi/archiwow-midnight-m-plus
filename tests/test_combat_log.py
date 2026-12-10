@@ -1,5 +1,6 @@
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
+from os import utime
 
 from logic.combat_checks import CombatLogChecks, key_result
 from logic.combat_log import CombatLogProvider
@@ -78,9 +79,15 @@ def test_live_tail_skips_history_and_handles_splits_rotation_and_truncation(tmp_
     logs = tmp_path / "Logs"
     logs.mkdir()
     initial = logs / "WoWCombatLog.txt"
+    archived = logs / "WoWCombatLog-archived.txt"
     future = datetime.now(timezone.utc) + timedelta(seconds=2)
+    archived.write_bytes(line(ZONE, future, "0"))
+    utime(archived, (1, 1))
     initial.write_bytes(line(START, future, "0") + b"unfinished historical")
     provider = CombatLogProvider(str(logs))
+    assert provider.latest_log == initial
+    append(archived, line(ZONE, future, "0"))
+    utime(archived, (1, 1))
     assert provider.poll() == ([], [])
 
     old = provider.started_at - timedelta(seconds=1)
@@ -97,7 +104,9 @@ def test_live_tail_skips_history_and_handles_splits_rotation_and_truncation(tmp_
     initial.rename(rotated)
     initial.write_bytes(line(START, future, "0"))
     append(rotated, line(END, future, "0"))
+    utime(rotated, (2, 2))
     events, _ = provider.poll()
+    assert provider.latest_log == initial
     assert {event.name for event in events} == {"CHALLENGE_MODE_START", "CHALLENGE_MODE_END"}
     assert next(event for event in events if event.name == "CHALLENGE_MODE_END").dungeon_id is None
 

@@ -1,27 +1,85 @@
 """Combat Log tab for JyroPielago MidnightS2."""
 
 import asyncio
+import sys
 from collections import deque
 from datetime import datetime, timezone
-from pathlib import Path
 
+from Utils import open_directory
 from kivy.metrics import dp
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.button import Button
-from kivy.uix.filechooser import FileChooserListView
 from kivy.uix.label import Label
-from kivy.uix.popup import Popup
 from kivy.uix.textinput import TextInput
 from kivy.uix.togglebutton import ToggleButton
 
 from .Game import import_run_label
 from .logic.catalog import PERMITS, WOW_IDS
 from .logic.combat_checks import CombatLogChecks, key_result
-from .logic.combat_log import CombatLogProvider
+from .logic.combat_log import CombatLogProvider, resolve_logs_folder
 from .logic.tracker import spec_label
 
 SPEC_NAMES = {number: spec_label(spec) for spec, number in WOW_IDS["specializations"].items()}
 MAX_ROWS = 1000
+PICKER_TITLE = "Select the World of Warcraft Retail or Logs folder"
+
+
+def _open_windows_logs_folder(directory, owner):
+    import ctypes
+    from ctypes import wintypes
+    from uuid import UUID
+
+    pointer = ctypes.c_void_p
+    pointer_out = ctypes.POINTER(pointer)
+    ole = ctypes.windll.ole32
+
+    def guid(value):
+        return (ctypes.c_ubyte * 16).from_buffer_copy(UUID(value).bytes_le)
+
+    def check(result):
+        if result < 0:
+            raise OSError(f"Windows folder picker error (0x{result & 0xFFFFFFFF:08X}).")
+
+    def call(interface, index, *arguments, result=ctypes.c_long):
+        vtable = ctypes.cast(interface, ctypes.POINTER(ctypes.POINTER(pointer)))[0]
+        method = ctypes.WINFUNCTYPE(result, pointer, *(kind for kind, _ in arguments))(vtable[index])
+        return method(interface, *(value for _, value in arguments))
+
+    dialog = pointer()
+    folder = pointer()
+    chosen_path = pointer()
+    initial_folder = pointer()
+    shell_item_id = guid("43826D1E-E718-42EE-BC55-A1E261C37BFE")
+    check(ole.CoInitializeEx(None, 2))  # Apartment-threaded COM for the native dialog.
+    try:
+        check(ole.CoCreateInstance(
+            ctypes.byref(guid("DC1C5A9C-E88A-4DDE-A5A1-60F82A20AEF7")), None, 1,
+            ctypes.byref(guid("D57C7288-D4AD-4768-BE02-9D969532D960")), ctypes.byref(dialog),
+        ))
+        options = wintypes.DWORD()
+        # IFileDialog: GetOptions, SetOptions (folder picker, filesystem only), SetTitle.
+        check(call(dialog, 10, (ctypes.POINTER(wintypes.DWORD), ctypes.byref(options))))
+        check(call(dialog, 9, (wintypes.DWORD, options.value | 0x20 | 0x40)))
+        check(call(dialog, 17, (wintypes.LPCWSTR, PICKER_TITLE)))
+        if directory and ctypes.windll.shell32.SHCreateItemFromParsingName(
+            ctypes.c_wchar_p(directory), None, ctypes.byref(shell_item_id), ctypes.byref(initial_folder),
+        ) >= 0:
+            check(call(dialog, 12, (pointer, initial_folder)))  # SetFolder
+        shown = call(dialog, 3, (wintypes.HWND, owner))  # Show
+        if shown & 0xFFFFFFFF == 0x800704C7:  # Cancelled
+            return None
+        check(shown)
+        check(call(dialog, 20, (pointer_out, ctypes.byref(folder))))  # GetResult
+        # IShellItem::GetDisplayName with SIGDN_FILESYSPATH.
+        check(call(folder, 5, (wintypes.DWORD, 0x80058000), (pointer_out, ctypes.byref(chosen_path))))
+        return ctypes.wstring_at(chosen_path)
+    finally:
+        if chosen_path:
+            ole.CoTaskMemFree(chosen_path)
+        for interface in (folder, initial_folder, dialog):
+            if interface:
+                call(interface, 2, result=wintypes.ULONG)  # IUnknown::Release
+        ole.CoUninitialize()
 
 
 def _diagnostic_row(event):
@@ -67,26 +125,36 @@ class CombatLogView(BoxLayout):
         self.toggle.bind(on_release=self._toggle)
 
     def _browse(self, *_):
-        current = Path(self.folder.text.strip()).expanduser()
-        chooser = FileChooserListView(path=str(current.resolve() if current.is_dir() else Path.home()),
-                                      dirselect=True, filters=[lambda _, path: Path(path).is_dir()])
-        content = BoxLayout(orientation="vertical")
-        content.add_widget(chooser)
-        buttons = BoxLayout(size_hint_y=None, height=dp(36))
-        cancel = Button(text="Cancel")
-        select = Button(text="Select folder")
-        buttons.add_widget(cancel)
-        buttons.add_widget(select)
-        content.add_widget(buttons)
-        dialog = Popup(title="Select the World of Warcraft Retail folder", content=content, size_hint=(0.9, 0.85))
+        owner = None
+        if sys.platform == "win32":
+            import ctypes
+            from ctypes import wintypes
 
-        def choose(*_):
-            self.folder.text = chooser.selection[0] if chooser.selection else chooser.path
-            dialog.dismiss()
+            active_window = ctypes.windll.user32.GetActiveWindow
+            active_window.restype = wintypes.HWND
+            owner = active_window()
+        self.browse.disabled = self.toggle.disabled = True
+        asyncio.create_task(self._pick_logs_folder(owner))
 
-        cancel.bind(on_release=lambda *_: dialog.dismiss())
-        select.bind(on_release=choose)
-        dialog.open()
+    async def _pick_logs_folder(self, owner):
+        try:
+            try:
+                logs = resolve_logs_folder(self.folder.text)
+            except (OSError, ValueError):
+                logs = None
+            directory = str(logs) if logs and logs.is_dir() else ""
+            if sys.platform == "win32":
+                selected = await asyncio.to_thread(_open_windows_logs_folder, directory, owner)
+            else:
+                selected = await asyncio.to_thread(open_directory, PICKER_TITLE, directory)
+            if selected:
+                self.folder.text = str(resolve_logs_folder(selected))
+                self.status.text = "Ready to find the latest Combat Log. Start before the keystone begins."
+        except Exception as error:
+            self.status.text = f"Combat Log: {error}"
+        finally:
+            self.browse.disabled = self._task is not None
+            self.toggle.disabled = False
 
     def _set_running(self, running):
         self.toggle.text = "Stop" if running else "Start"
@@ -161,8 +229,8 @@ class CombatLogView(BoxLayout):
                     self.output.text = "\n\n".join(self._rows)
                     if follow:
                         self.output.cursor = self.output.get_cursor_from_index(len(self.output.text))
-                activity = (f"{provider.file_count} log file(s); showing {len(self._rows)}/{self._total} rows"
-                            if provider.file_count else "Waiting for WoWCombatLog*.txt")
+                activity = (f"{provider.latest_log.name} · {len(self._rows)}/{self._total} rows"
+                            if provider.latest_log else "Waiting for WoWCombatLog*.txt")
                 self.status.text = f"{provider.folder}\n{activity}"
                 if auto_send:
                     self.status.text += (f" · Auto on ({len(deferred)} waiting)"

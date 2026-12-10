@@ -245,18 +245,20 @@ class CombatLogProvider:
     def __init__(self, selection: str):
         self.folder = resolve_logs_folder(selection)
         self._cursors = {}
-        for _, info in self._files():
+        files = sorted(self._files(), key=self._recency, reverse=True)
+        for _, info in files:
             self._cursors[self._identity(info)] = _LogCursor(info.st_size)
         now = datetime.now(timezone.utc)
         self.started_at = now.replace(microsecond=now.microsecond // 1000 * 1000)
-        self.file_count = len(self._cursors)
+        self.latest_log = files[0][0] if files else None
+        self._followed = {self._identity(files[0][1])} if files else set()
 
     def _files(self):
         try:
             paths = list(self.folder.iterdir())
         except FileNotFoundError:
             return
-        for path in sorted(paths):
+        for path in paths:
             name = path.name.casefold()
             if name.startswith("wowcombatlog") and name.endswith(".txt"):
                 try:
@@ -270,14 +272,24 @@ class CombatLogProvider:
     def _identity(info):
         return info.st_dev, info.st_ino, getattr(info, "st_birthtime", None)
 
+    @staticmethod
+    def _recency(entry):
+        path, info = entry
+        return info.st_mtime_ns, path.name.casefold()
+
     def poll(self) -> tuple[list[CombatLogEvent], list[str]]:
         events, errors = [], []
-        files = list(self._files())
-        self.file_count = len(files)
+        files = sorted(self._files(), key=self._recency, reverse=True)
+        self.latest_log = files[0][0] if files else None
+        if files:
+            self._followed.add(self._identity(files[0][1]))
         visited = set()
         for path, info in files:
             identity = self._identity(info)
-            if identity in visited:
+            # A new file can appear before WoW finishes writing to the previous one.
+            if identity not in self._cursors:
+                self._followed.add(identity)
+            if identity in visited or identity not in self._followed:
                 continue
             visited.add(identity)
             cursor = self._cursors.setdefault(identity, _LogCursor())

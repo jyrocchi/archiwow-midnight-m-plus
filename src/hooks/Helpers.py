@@ -33,8 +33,8 @@ def before_is_location_enabled(multiworld: MultiWorld, player: int, location:  d
             and specialization in options.selected_specializations.value
         )
     return (
-        bool(options.multi_spec.value or options.multi_class.value)
-        and options.spec_check_mode.current_key == location["spec_check_mode"]
+        len(options.selected_specializations.value) > 1
+        and world.spec_check_mode == location["spec_check_mode"]
         and specialization in options.selected_specializations.value
     )
 

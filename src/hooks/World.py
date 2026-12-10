@@ -4,7 +4,7 @@ from worlds.AutoWorld import World
 from BaseClasses import MultiWorld, CollectionState, Item
 from Options import OptionError
 from worlds.generic.Rules import add_rule
-from ..logic.catalog import PERMITS, SPECIALIZATION_PERMITS
+from ..logic.catalog import PERMITS, SPECIALIZATIONS, SPECIALIZATION_PERMITS
 from ..logic.validation import validate_specializations
 
 # Object classes from Manual -- extending AP core -- representing items and locations that are used in generation
@@ -56,13 +56,7 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
 def validate_player_options(world: World) -> None:
     options = world.options
     try:
-        validate_specializations(
-            options.selected_specializations.value,
-            main_class=options.main_class.current_key,
-            multi_spec=bool(options.multi_spec.value),
-            multi_class=bool(options.multi_class.value),
-            role=options.role.current_key,
-        )
+        validate_specializations(options.selected_specializations.value)
         for option_name in ("start_inventory", "start_inventory_from_pool"):
             inventory = getattr(options, option_name).value
             if any(inventory.get(permit, 0) for permit in PROTECTED_PERMITS):
@@ -79,6 +73,8 @@ def before_create_regions(world: World, multiworld: MultiWorld, player: int):
     if tracker_slot:
         validate_player_options(world)
     world.keystone_result_checks = 2 if tracker_slot is None else int(tracker_slot.get("keystone_result_checks", 0))
+    # New seeds always use per-dungeon spec checks; only legacy tracker data can request Short.
+    world.spec_check_mode = "full" if tracker_slot is None or tracker_slot.get("spec_check_mode") else "short"
     world.specialization_permits_enabled = (
         bool(tracker_slot.get("specialization_permits_enabled")) if tracker_slot
         else len(world.options.selected_specializations.value) > 1
@@ -122,12 +118,21 @@ def before_create_items_starting(item_pool: list, world: World, multiworld: Mult
     starting_ids = slot_data.get("starting_dungeon_ids")
     if starting_ids is None:
         ordered_ids = sorted(PERMITS)
-        starting_ids = world.random.sample(ordered_ids, world.options.starting_dungeons.value)
+        starting_ids = world.random.sample(ordered_ids, 2)
     world.starting_dungeon_ids = sorted(starting_ids)
     starting_names = {PERMITS[dungeon] for dungeon in starting_ids}
+    selected = world.options.selected_specializations.value
+    starting_spec = selected[0]
     if world.specialization_permits_enabled:
-        starting_spec = world.options.selected_specializations.value[0]
+        if not slot_data:
+            starting_spec = world.random.choice(sorted(selected))
+        elif "starting_specialization_id" in slot_data:
+            starting_spec = slot_data["starting_specialization_id"]
+        elif legacy_index := slot_data.get("starting_specialization"):
+            # Older slots used a numeric override, or the first selected spec by default.
+            starting_spec = next(spec for spec in selected if SPECIALIZATIONS[spec]["index"] == legacy_index)
         starting_names.add(SPECIALIZATION_PERMITS[starting_spec])
+    world.starting_specialization_id = starting_spec
     remaining = []
     for item in item_pool:
         if item.name in starting_names:
@@ -220,6 +225,9 @@ def before_fill_slot_data(slot_data: dict, world: World, multiworld: MultiWorld,
 # This is called after slot data is set and provides the slot data at the time, in case you want to check and modify it after Manual is done with it
 def after_fill_slot_data(slot_data: dict, world: World, multiworld: MultiWorld, player: int) -> dict:
     slot_data["starting_dungeon_ids"] = world.starting_dungeon_ids
+    slot_data["starting_specialization_id"] = world.starting_specialization_id
+    slot_data["starting_dungeons"] = len(world.starting_dungeon_ids)
+    slot_data["spec_check_mode"] = int(world.spec_check_mode == "full")
     slot_data["keystone_result_checks"] = world.keystone_result_checks
     slot_data["specialization_permits_enabled"] = world.specialization_permits_enabled
     slot_data["specialization_training_enabled"] = world.legacy_training_enabled

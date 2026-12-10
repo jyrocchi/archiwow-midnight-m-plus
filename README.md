@@ -2,10 +2,10 @@
 
 APWorld de [Archipelago](https://archipelago.gg/) para **World of Warcraft Retail: Midnight, Mythic+ Season 2**. Se juega en WoW y los checks se envían desde **JyroPielago MidnightS2**. Recibir un `Dungeon Permit` desbloquea esa mazmorra según las reglas de la sesión.
 
-- [Descargas de la versión v0.4.0](https://github.com/jyrocchi/archiwow-midnight-m-plus/releases/tag/v0.4.0)
+- [Descargas de la versión v0.5.0](https://github.com/jyrocchi/archiwow-midnight-m-plus/releases/tag/v0.5.0)
 - APWorld y cliente JyroPielago MidnightS2: [`dist/wowmidnights2.apworld`](dist/wowmidnights2.apworld)
 - Game ID: `WoWMidnightS2`
-- YAML de prueba: [`examples/warlock_short.yaml`](examples/warlock_short.yaml)
+- YAML de prueba: [`examples/warlock_any_spec.yaml`](examples/warlock_any_spec.yaml)
 - Registro de keys: [`tracker.md`](tracker.md)
 - Addon de registro manual v0.2.0: [`dist/APWoW.zip`](dist/APWoW.zip) · [guía y diseño](docs/addon-midnight.md)
 
@@ -24,7 +24,7 @@ $ap = 'C:\ProgramData\Archipelago'
 Copy-Item .\dist\wowmidnights2.apworld "$ap\custom_worlds\"
 
 New-Item -ItemType Directory -Force .\local\Players, .\local\output | Out-Null
-Copy-Item .\examples\warlock_short.yaml .\local\Players\
+Copy-Item .\examples\warlock_any_spec.yaml .\local\Players\
 $players = (Resolve-Path .\local\Players).Path
 $output = (Resolve-Path .\local\output).Path
 
@@ -33,9 +33,9 @@ Push-Location $ap
 Pop-Location
 ```
 
-Para crear otros YAML, copia un [ejemplo](examples/) y ajusta `name` y las opciones individuales. También puedes reiniciar el Launcher tras instalar el APWorld, elegir **Generate Template Options** y editar el YAML del Game ID anterior. Para varios jugadores, usa nombres distintos y pon sus YAML en el mismo directorio, incluidos los de juegos oficiales.
+Para crear un YAML sin editarlo a mano, abre **Archipelago Launcher → Options Creator** y elige `WoWMidnightS2`. En **Goal**, configura **Progression Balance**, **Minimum Keystone Level** y **Victory Requirement**. En **Character**, pasa el cursor sobre **List your Class/Spec** para ver la lista completa, con una línea por clase. Pulsa **Edit** y escribe al menos tres letras de la clase o de la spec para ver sugerencias. Exporta el YAML a `Players`. También puedes copiar un [ejemplo](examples/). Para varios jugadores, usa nombres distintos y pon sus YAML en el mismo directorio.
 
-Con la configuración de ejemplo, la seed `30319` tiene 44 checks base y 3 de especialización. Empiezas con 2 permisos de mazmorra y Affliction Warlock. El pool contiene 6 permisos de mazmorra, 2 permisos de especialización y 39 `Headpat!`. La meta requiere 8 keys distintas +10 o superiores en tiempo.
+Con la configuración de ejemplo, la seed `30319` tiene 44 checks base y 24 de especialización. Empiezas con 2 permisos de mazmorra y una de las tres specs de Warlock. El pool contiene 6 permisos de mazmorra, 2 permisos de especialización y 60 `Headpat!`. La meta requiere 8 keys distintas +10 o superiores en tiempo.
 
 1. En una segunda ventana de PowerShell, desde la raíz del proyecto, inicia el servidor con el ZIP **sin extraer**. Mantén la ventana abierta:
 
@@ -65,28 +65,19 @@ $manual = (Resolve-Path -LiteralPath '.\local\warlock-client\AP_2545113703426712
 
 **Dificultad.** `goal_difficulty` fija el mínimo para todos los checks y para la victoria: `chill` (+10, predeterminado), `express` (+12), `normal` (+15), `hard` (+18) o `insano` (+20). No cuentan Mythic 0, Heroic ni Normal. Puedes empezar directamente en el nivel elegido o superior.
 
-**Permisos.** `starting_dungeons` toma un valor de 1 a 8 (2 por defecto). La seed entrega ese número de permisos aleatorios de inicio y reparte los demás en el Multiworld. Solo cuentan las keys iniciadas durante esta sesión, después de recibir el permiso correspondiente y con una especialización habilitada. `Headpat!` es relleno sin efecto en WoW. Para conservar un único permiso por mazmorra, usa `starting_dungeons` en lugar de los inventarios iniciales avanzados de Archipelago; los permisos tampoco se pueden compartir mediante `item_links`.
+**Permisos.** Toda seed nueva entrega dos permisos de mazmorra elegidos al azar y reparte los seis restantes en el Multiworld. Solo cuentan las keys iniciadas durante esta sesión, después de recibir el permiso correspondiente y con una especialización habilitada. Los permisos no se pueden añadir mediante inventarios iniciales ni compartir mediante `item_links`. `Headpat!` es relleno sin efecto en WoW.
 
 El nombre `Headpat!` se usa en las seeds nuevas. Las ya generadas mantienen el nombre de relleno guardado en su paquete de datos.
 
-**Especializaciones.** Los IDs válidos están en [`src/catalog/specializations.json`](src/catalog/specializations.json). `role` limita la selección cuando `multi_class` está activado; `main_class` la limita cuando está desactivado.
+**Especializaciones.** Incluye al menos un ID en `selected_specializations`. Puedes elegir varias specs de una misma clase o mezclar clases y roles. Los IDs válidos están en [`src/catalog/specializations.json`](src/catalog/specializations.json).
 
-| `multi_spec` | `multi_class` | `selected_specializations` |
-| --- | --- | --- |
-| `false` | `false` | Una sola spec de `main_class`. |
-| `true` | `false` | Al menos dos specs de `main_class`; pueden mezclar roles. |
-| `false` | `true` | Una spec por clase, al menos dos clases, todas de `role`. |
-| `true` | `true` | Al menos dos clases, varias specs por clase permitidas, todas de `role`. |
-
-**Permisos de especialización.** Si seleccionas varias specs, empiezas con la primera de `selected_specializations`; cada otra spec seleccionada se desbloquea al recibir su `Specialization Permit` del Multiworld. Una clase queda disponible al recibir el permiso de cualquiera de sus specs seleccionadas. Los permisos se reparten en los checks con recompensa que ya existen, incluidos los de completar una mazmorra con una spec en Full. Las seeds nuevas no tienen checks de Training; las que ya se generaron conservan sus checks y recompensas originales.
+**Permisos de especialización.** La seed elige al azar tu spec inicial entre las seleccionadas. Si solo eliges una, empiezas con esa. Cada otra spec requiere su `Specialization Permit` del Multiworld. Las seeds antiguas conservan sus checks y recompensas originales.
 
 **Checks base.** En las seeds nuevas son 28 encuentros y, por cada mazmorra, `Keystone Completed` y `Keystone Timed`. Una finalización fuera de tiempo da solo `Completed`; una finalización a tiempo puede dar ambos. Los bosses derrotados cuentan aunque se abandone la key. Las seeds anteriores conservan la lista de checks con la que se generaron.
 
-**`spec_check_mode`.** Solo añade checks cuando `multi_spec` o `multi_class` están activos. `short` añade un check por spec por completar cualquier mazmorra permitida. `full` añade ocho por spec, uno por cada mazmorra; es una modalidad para sesiones largas.
+**Checks de especialización.** Si eliges más de una spec, se añade automáticamente un check de completado por mazmorra y spec seleccionada. Con las tres specs de Warlock tienes **68 checks** (44 base y 24 de spec). Una key fuera de tiempo puede dar el check de completado de su spec.
 
-Para jugar con checks por mazmorra y spec sin aumentar el requisito de victoria, usa [`examples/warlock_full_any_spec.yaml`](examples/warlock_full_any_spec.yaml): `spec_check_mode: full` con `victory_requirement: any_spec`. Con las tres specs de Warlock tendrás **68 checks** (44 base y 24 de spec). Tras desbloquear Destruction, puedes marcar su check de Murder Row incluso con una key fuera de tiempo; los de Affliction y Demonology se mantienen separados. Si la key fue en tiempo y la marcas en Goal, Murder Row ya cuenta para la victoria.
-
-**`victory_requirement`.** Es independiente de Short/Full. `any_spec` requiere las ocho mazmorras en tiempo usando cualquier combinación de specs desbloqueadas; se puede ganar solo con la spec inicial. `all_specs` requiere desbloquear todas las specs seleccionadas y hacer las ocho en tiempo con cada una (24 keys con tres specs; 40 con cinco). Las keys fuera del tiempo o anteriores a la sesión no cuentan. No es necesario vaciar todos los checks para ganar.
+**`victory_requirement`.** `any_spec` requiere las ocho mazmorras en tiempo usando cualquier combinación de specs desbloqueadas. **Alerta:** `all_specs` exige hacer las ocho en tiempo con cada spec seleccionada (24 keys con tres specs; 40 con cinco) y está pensado para sesiones largas. Las keys fuera del tiempo o anteriores a la sesión no cuentan. Los checks de especialización son recompensas separadas de la meta.
 
 Al confirmar la victoria, el servidor libera las recompensas pendientes con `release_mode: auto`. Con `goal` o `enabled`, el cliente solicita la liberación automáticamente. Si el anfitrión la desactivó, la victoria se registra y los checks restantes siguen pendientes.
 
@@ -105,7 +96,7 @@ En seeds nuevas, importar una key parcial solo propone bosses observados; una ke
 
 ## Combat Log en vivo
 
-1. Abre **JyroPielago MidnightS2 → Combat Log**. Para enviar checks, conecta tu slot y selecciona **Auto: on**; **Auto: off** solo muestra el diagnóstico.
+1. Abre **JyroPielago MidnightS2 → Combat Log**. Con **Browse…**, elige la carpeta de WoW, `_retail_` o `Logs`. El cliente detecta el `WoWCombatLog*.txt` más reciente y cambia automáticamente si WoW crea otro. Para enviar checks, conecta tu slot y selecciona **Auto: on**; **Auto: off** solo muestra el diagnóstico.
 2. Pulsa **Browse…** o escribe la ruta de WoW Retail (`World of Warcraft`, `_retail_` o `_retail_/Logs`). Pulsa **Start** antes de entrar en la mazmorra para captar la cabecera. Habilita **Advanced Combat Logging** en WoW; si Raider.IO no registra automáticamente, activa `/combatlog` manualmente.
 3. El diagnóstico muestra los eventos, la hora de lectura y el retraso. Pulsa **Stop** para detener el lector.
 

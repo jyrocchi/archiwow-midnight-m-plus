@@ -13,7 +13,7 @@ import yaml
 
 from build_apworld import pack_world
 from generate_catalog import generate_tables
-from logic.catalog import CLASSES, KEYSTONE_LEVELS, PERMITS, SPECIALIZATIONS, SPECIALIZATION_PERMITS
+from logic.catalog import KEYSTONE_LEVELS, PERMITS, SPECIALIZATIONS, SPECIALIZATION_PERMITS
 from validate_project import AP_VERSION, GAME_ID, ROOT, WORLD_PACKAGE
 
 GOAL = "Time the Midnight Season 2 Dungeons"
@@ -60,7 +60,7 @@ def example(filename):
     return yaml.safe_load((ROOT / "examples" / f"{filename}.yaml").read_text(encoding="utf-8"))
 
 
-def generate(ap, folder, players):
+def generate(ap, folder, players, seed=30319):
     inputs = folder / "Players"
     inputs.mkdir(parents=True)
     output = folder / "output"
@@ -69,15 +69,15 @@ def generate(ap, folder, players):
         (inputs / f"{player['name']}.yaml").write_text(yaml.safe_dump(player), encoding="utf-8")
     result = subprocess.run(
         [str(ap / "ArchipelagoGenerate.exe"), "--player_files_path", str(inputs),
-         "--outputpath", str(output), "--seed", "30319", "--spoiler", "3"],
+         "--outputpath", str(output), "--seed", str(seed), "--spoiler", "3"],
         cwd=ap, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60,
         input="", env={**os.environ, "PYTHONUTF8": "1"},
     )
     return result, list(output.glob("AP_*.zip"))
 
 
-def read_seed(ap, folder, players):
-    result, archives = generate(ap, folder, players)
+def read_seed(ap, folder, players, seed=30319):
+    result, archives = generate(ap, folder, players, seed)
     assert result.returncode == 0 and len(archives) == 1, result.stdout + result.stderr
     with ZipFile(archives[0]) as archive:
         raw = archive.read(next(name for name in archive.namelist() if name.endswith(".archipelago")))
@@ -97,7 +97,7 @@ def read_seed(ap, folder, players):
 def check_slot(data, slots, player, expected_checks):
     slot = slots[player["name"]]
     options = player[GAME_ID]
-    started = options["starting_dungeons"]
+    started = 2
     selected = options["selected_specializations"]
     spec_permits = len(selected) > 1
     package = data["datapackage"][GAME_ID]
@@ -107,8 +107,7 @@ def check_slot(data, slots, player, expected_checks):
         and location.get("keystone_check_set") not in {"legacy", "overtime"}
         and (
             "specialization_id" not in location or (
-                (options["multi_spec"] or options["multi_class"])
-                 and location["spec_check_mode"] == options["spec_check_mode"]
+                 spec_permits and location["spec_check_mode"] == "full"
                  and location["specialization_id"] in selected
             )
         )
@@ -136,53 +135,46 @@ def check_slot(data, slots, player, expected_checks):
     slot_data = data["slot_data"][slot]
     assert slot_data["keystone_result_checks"] == 2
     assert slot_data["goal_difficulty"] == KEYSTONE_LEVELS[options["goal_difficulty"]]
-    assert slot_data["main_class"] == CLASSES[options["main_class"]]["index"]
-    assert slot_data["role"] == ["any", "tank", "healer", "dps"].index(options["role"])
-    assert slot_data["multi_class"] == options["multi_class"]
-    assert slot_data["multi_spec"] == options["multi_spec"]
-    assert slot_data["spec_check_mode"] == (options["spec_check_mode"] == "full")
+    assert {"main_class", "multi_spec", "multi_class", "role"}.isdisjoint(slot_data)
+    assert slot_data["spec_check_mode"] == 1
     assert slot_data["victory_requirement"] == (options["victory_requirement"] == "all_specs")
     assert slot_data["selected_specializations"] == tuple(options["selected_specializations"])
     assert slot_data["starting_dungeons"] == started
     assert slot_data["specialization_permits_enabled"] is spec_permits
     assert slot_data["specialization_training_enabled"] is False
     starting_items = {item_name_to_id[PERMITS[dungeon]] for dungeon in slot_data["starting_dungeon_ids"]}
+    starter = slot_data["starting_specialization_id"]
+    assert starter in selected
     if spec_permits:
-        starting_items.add(item_name_to_id[SPECIALIZATION_PERMITS[selected[0]]])
+        starting_items.add(item_name_to_id[SPECIALIZATION_PERMITS[starter]])
     assert starting_items == set(starter_ids)
 
 
 def test_all_modalities_and_mixed_multiworld(installation, tmp_path):
     single = example("single_spec")
-    single[GAME_ID]["starting_dungeons"] = 1
-    short = example("warlock_short")
-    full = example("warlock_full")
-    full[GAME_ID]["starting_dungeons"] = 8
+    any_spec = example("warlock_any_spec")
+    all_specs = example("warlock_all_specs")
     healer = example("multiclass_healer")
-    cases = [(single, 44), (short, 47), (full, 68), (healer, 49)]
-    for mode, count in (("short", 48), ("full", 76)):
-        druid = example("warlock_short")
-        druid["name"] = f"Druid{mode}"
-        druid[GAME_ID].update(
-            main_class="druid", spec_check_mode=mode,
-            selected_specializations=[key for key, spec in SPECIALIZATIONS.items() if spec["class_id"] == "druid"],
-        )
-        cases.append((druid, count))
-    healer_full = example("multiclass_healer")
-    healer_full["name"] = "HealersFull"
-    healer_full[GAME_ID]["spec_check_mode"] = "full"
-    cases.append((healer_full, 84))
+    druid = example("warlock_any_spec")
+    druid["name"] = "DruidMultiSpec"
+    druid[GAME_ID]["selected_specializations"] = [
+        key for key, spec in SPECIALIZATIONS.items() if spec["class_id"] == "druid"
+    ]
+    mixed_roles = example("warlock_any_spec")
+    mixed_roles["name"] = "MixedRoles"
+    mixed_roles[GAME_ID]["selected_specializations"] = ["warlock_affliction", "druid_guardian", "priest_holy"]
+    cases = [(single, 44), (any_spec, 68), (all_specs, 68), (healer, 84),
+             (druid, 76), (example("multiclass_dps"), 84), (mixed_roles, 68)]
     for role, count in (("tank", 92), ("healer", 100), ("dps", 260)):
         player = example("multiclass_dps")
         player["name"] = f"All{role}"
-        player[GAME_ID].update(
-            role=role, multi_spec=role != "tank", spec_check_mode="full",
-            selected_specializations=[key for key, spec in SPECIALIZATIONS.items() if spec["role"] == role],
-        )
+        player[GAME_ID]["selected_specializations"] = [
+            key for key, spec in SPECIALIZATIONS.items() if spec["role"] == role
+        ]
         cases.append((player, count))
     official = {"name": "OfficialTest", "game": "ChecksFinder", "ChecksFinder": {}}
     data, spoiler, slots = read_seed(installation, tmp_path, [player for player, _ in cases] + [official])
-    assert len(slots) == 10
+    assert len(slots) == len(cases)
     official_slot = data["connect_names"]["OfficialTest"][1]
     assert data["slot_info"][official_slot].game == "ChecksFinder"
     assert len(data["locations"][official_slot]) > 0
@@ -194,10 +186,13 @@ def test_all_modalities_and_mixed_multiworld(installation, tmp_path):
 
 
 def test_warlock_seed_is_reproducible_and_permits_unlock_in_order(installation, tmp_path):
-    player = example("warlock_short")
+    player = example("warlock_any_spec")
     first, spoiler, slots = read_seed(installation, tmp_path / "first", [player])
+    player[GAME_ID].update(starting_dungeons=8, spec_check_mode="short", accessibility="minimal",
+                           starting_specialization="warlock_destruction",
+                           main_class="mage", multi_spec=False, multi_class=True, role="healer")
     second, _, _ = read_seed(installation, tmp_path / "second", [player])
-    check_slot(first, slots, player, 47)
+    check_slot(first, slots, player, 68)
     for key in ("locations", "precollected_items", "slot_data", "spheres"):
         assert first[key] == second[key]
     package = first["datapackage"][GAME_ID]
@@ -224,15 +219,18 @@ def test_warlock_seed_is_reproducible_and_permits_unlock_in_order(installation, 
 
 
 def test_invalid_yaml_fails_before_fill(installation, tmp_path):
-    player = example("warlock_short")
+    player = example("warlock_any_spec")
     player[GAME_ID]["selected_specializations"] = ["warlock_affliction"] * 2
     result, archives = generate(installation, tmp_path, [player])
     assert not archives
     assert "selected_specializations contains duplicate IDs" in result.stdout + result.stderr
 
 
-def test_full_specialization_checks_with_any_spec_victory(installation, tmp_path):
-    player = example("warlock_full_any_spec")
-    data, spoiler, slots = read_seed(installation, tmp_path, [player])
-    check_slot(data, slots, player, 68)
-    assert f"{GOAL}: __Victory__" in spoiler.split("Playthrough:", 1)[1]
+def test_starting_specialization_varies_with_seed(installation, tmp_path):
+    player = example("warlock_any_spec")
+    starters = set()
+    for seed in (30319, 30320):
+        data, _, slots = read_seed(installation, tmp_path / str(seed), [player], seed)
+        check_slot(data, slots, player, 68)
+        starters.add(data["slot_data"][slots[player["name"]]]["starting_specialization_id"])
+    assert len(starters) == 2

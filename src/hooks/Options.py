@@ -1,12 +1,30 @@
-from Options import Choice, OptionList, Range, Toggle
+from Options import Accessibility, Choice, OptionList, ProgressionBalancing, Visibility
 
-from ..logic.catalog import CLASSES, DUNGEONS, KEYSTONE_LEVELS
+from ..logic.catalog import CLASSES, KEYSTONE_LEVELS, SPECIALIZATIONS
+
+
+class ProgressionBalance(ProgressionBalancing):
+    """Move progression items earlier to reduce the chance of waiting for checks in a multiworld."""
+
+    display_name = "Progression Balance"
+
+
+class FullAccessibility(Accessibility):
+    default = Accessibility.option_full
+    visibility = Visibility.none
+
+    @classmethod
+    def from_any(cls, data):
+        return cls(cls.default)
 
 
 class GoalDifficulty(Choice):
-    """Minimum Mythic+ level for every check and for victory: Chill +10, Express +12, Normal +15, Hard +18, Insano +20."""
+    """Minimum Mythic+ level for every check and for victory. Higher keys count too.
 
-    display_name = "Goal Difficulty"
+    Every seed starts with two random Dungeon Permits. The other six are placed in the multiworld.
+    """
+
+    display_name = "Minimum Keystone Level"
     option_chill = KEYSTONE_LEVELS["chill"]
     option_express = KEYSTONE_LEVELS["express"]
     option_normal = KEYSTONE_LEVELS["normal"]
@@ -14,68 +32,39 @@ class GoalDifficulty(Choice):
     option_insano = KEYSTONE_LEVELS["insano"]
     default = option_chill
 
-
-MainClass = type("MainClass", (Choice,), {
-    "__module__": __name__,
-    "__doc__": "Your class when Multi-Class is disabled.",
-    "display_name": "Main Class",
-    "default": CLASSES["warlock"]["index"],
-    **{f"option_{class_id}": entry["index"] for class_id, entry in CLASSES.items()},
-})
+    @classmethod
+    def get_option_name(cls, value):
+        return f"{super().get_option_name(value)} (+{value})"
 
 
-class MultiSpec(Toggle):
-    """Enable at least two specializations and allow more than one per class."""
-
-    display_name = "Multi-Spec"
-
-
-class MultiClass(Toggle):
-    """Enable at least two classes. All enabled specializations must match your selected role."""
-
-    display_name = "Multi-Class"
-
-
-class Role(Choice):
-    """The shared role when Multi-Class is enabled. Any is only allowed without Multi-Class."""
-
-    display_name = "Role"
-    option_any = 0
-    option_tank = 1
-    option_healer = 2
-    option_dps = 3
-    default = option_any
+def _specialization_reference() -> str:
+    specs_by_class = {class_id: [] for class_id in CLASSES}
+    for spec in SPECIALIZATIONS.values():
+        specs_by_class[spec["class_id"]].append(spec["name"])
+    return "\n".join(
+        f"{entry['name']}: {', '.join(specs_by_class[class_id])}"
+        for class_id, entry in CLASSES.items()
+    )
 
 
 class SelectedSpecializations(OptionList):
-    """List of enabled class_spec IDs, such as warlock_affliction or druid_restoration."""
+    __doc__ = (
+        f"[size=13sp]Class / Spec Reference — Type 3+ letters in Edit\n{_specialization_reference()}[/size]"
+    )
 
-    display_name = "Selected Specializations"
+    display_name = "List your Class/Spec ('warlock_affliction' for example)"
     # OptionList preserves duplicates so generation can report them as errors.
+    valid_keys = frozenset(SPECIALIZATIONS)
     default = ("warlock_affliction",)
 
 
-class SpecCheckMode(Choice):
-    """
-    Short: Complete any Mythic+ dungeon at the selected difficulty with each enabled specialization.
-    Recommended for shorter Archipelago sessions.
-
-    Full: Complete all eight Mythic+ dungeons at the selected difficulty with every enabled specialization.
-    These are reward checks only. Full can be combined with Any Spec victory.
-    WARNING: This is a very time-consuming challenge, especially when multiple classes and
-    specializations are selected. Recommended for long-term Archipelago sessions.
-    """
-
-    display_name = "Specialization Check Mode"
-    option_short = 0
-    option_full = 1
-    default = option_short
-
-
 class VictoryRequirement(Choice):
-    """
-    Any Spec: Complete all eight Mythic+ dungeons in time at the selected difficulty using any enabled specialization.
-    All Specs: Complete all eight Mythic+ dungeons in time at the selected difficulty with every enabled specialization.
+    """Any Spec: Time each of the eight dungeons once, using any mix of unlocked specs.
+
+    All Specs: Time all eight dungeons with every selected spec. With three specs, that is 24 timed keys.
+
+    WARNING: All Specs is a very time-consuming victory requirement, especially with multiple classes or specs.
+    Recommended for long-term Archipelago sessions. Specialization reward checks are separate from victory.
     """
 
     display_name = "Victory Requirement"
@@ -84,26 +73,13 @@ class VictoryRequirement(Choice):
     default = option_any_spec
 
 
-class StartingDungeons(Range):
-    """Number of randomly selected Dungeon Permits you start with."""
-
-    display_name = "Starting Dungeons"
-    range_start = 1
-    range_end = len(DUNGEONS)
-    default = 2
-
-
 def before_options_defined(options):
     options.update({
-        "goal_difficulty": GoalDifficulty,
-        "main_class": MainClass,
-        "multi_spec": MultiSpec,
-        "multi_class": MultiClass,
-        "role": Role,
+        "progression_balancing": ProgressionBalance,
+        "accessibility": FullAccessibility,
         "selected_specializations": SelectedSpecializations,
-        "spec_check_mode": SpecCheckMode,
+        "goal_difficulty": GoalDifficulty,
         "victory_requirement": VictoryRequirement,
-        "starting_dungeons": StartingDungeons,
     })
     return options
 
@@ -113,7 +89,11 @@ def after_options_defined(options):
 
 
 def before_option_groups_created(groups):
-    return groups
+    return {
+        "Goal": [ProgressionBalance, GoalDifficulty, VictoryRequirement],
+        "Character": [SelectedSpecializations],
+        **groups,
+    }
 
 
 def after_option_groups_created(groups):

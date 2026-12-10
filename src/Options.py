@@ -64,7 +64,10 @@ def addOptionToGroup(option_name: str, group: str):
 ######################
 
 manual_options: dict[str, Type[Option[Any]]] = before_options_defined({})
-manual_options["start_inventory_from_pool"] = StartInventoryPool
+for name, option in {**PerGameCommonOptions.type_hints, "start_inventory_from_pool": StartInventoryPool}.items():
+    if option in item_and_loc_options:
+        # Hide these from this world's creator and template without affecting other worlds.
+        manual_options[name] = type(name, (option,), {"__module__": __name__, "visibility": Visibility.none})
 manual_options["generate_region_diagram"] = GenerateRegionDiagram
 
 if len(victory_names) > 1:
@@ -231,27 +234,12 @@ if starting_items:
 ######################
 
 def make_options_group() -> list[OptionGroup]:
-    global manual_option_groups
-    manual_option_groups = before_option_groups_created(manual_option_groups)
-    option_groups: List[OptionGroup] = []
-
-    # For some reason, unless they are added manually, the base item and loc option don't get grouped as they should
-    base_item_loc_group = item_and_loc_options
-
-    if manual_option_groups:
-        if 'Item & Location Options' in manual_option_groups.keys():
-            base_item_loc_group = manual_option_groups.pop('Item & Location Options') #Put the custom options before the base AP options
-            base_item_loc_group.extend(item_and_loc_options)
-
-        if 'Game Options' in manual_option_groups.keys():
-            # Archipelago automatically assign ungrouped options to this group unless its defined so by deleting it here we let AP recreate it later
-            manual_option_groups.pop('Game Options')
-
-        for group, options in manual_option_groups.items():
-            option_groups.append(OptionGroup(group, options))
-
-    option_groups.append(OptionGroup('Item & Location Options', base_item_loc_group, True))
-
+    groups = before_option_groups_created(manual_option_groups)
+    option_groups = [
+        OptionGroup(group, options)
+        for group, options in groups.items()
+        if group not in {"Game Options", "Item & Location Options"}
+    ]
     return after_option_groups_created(option_groups)
 
 manual_options_data = make_dataclass('ManualOptionsClass', manual_options.items(), bases=(PerGameCommonOptions,))

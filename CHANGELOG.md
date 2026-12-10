@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0
+
+- Options Creator nativo de Archipelago 0.6.8 con dos secciones: **Goal** reúne Progression Balance, Minimum Keystone Level y Victory Requirement; **Character** usa una sola lista de especializaciones, con autocompletado y una referencia de las 13 clases y 40 specs.
+- Las seeds nuevas empiezan con dos permisos de mazmorra aleatorios y una spec elegida al azar de la lista. Puedes mezclar clases y roles; al elegir varias specs se añade automáticamente un check de completado por mazmorra y spec. Accessibility queda fijada en Full.
+- **Combat Log → Browse…** abre el selector de carpetas de Windows. El cliente detecta el log más reciente y sigue leyendo cuando WoW rota el archivo.
+- Verificado en una sala de archipelago.gg: conexión desde JyroPielago, envío de checks, victoria y liberación automática de los checks pendientes.
+
+Descarga `wowmidnights2.apworld` para instalar el mundo y el cliente. `APWoW.zip` contiene el addon opcional para la importación manual.
+
 ## 0.4.0
 
 - APWorld `WoWMidnightS2` con el cliente **JyroPielago MidnightS2** incluido. Se abre desde el Launcher de Archipelago 0.6.8 o desde el `.apmanual` del slot.
