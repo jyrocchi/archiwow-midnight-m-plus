@@ -1,11 +1,10 @@
-"""Local-only Combat Log tab for the WoW Manual Client."""
+"""Combat Log tab for JyroPielago MidnightS2."""
 
 import asyncio
 from collections import deque
 from datetime import datetime, timezone
 from pathlib import Path
 
-from kivy.core.clipboard import Clipboard
 from kivy.metrics import dp
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.button import Button
@@ -15,6 +14,7 @@ from kivy.uix.popup import Popup
 from kivy.uix.textinput import TextInput
 from kivy.uix.togglebutton import ToggleButton
 
+from .Game import import_run_label
 from .logic.catalog import PERMITS, WOW_IDS
 from .logic.combat_checks import CombatLogChecks, key_result
 from .logic.combat_log import CombatLogProvider
@@ -53,8 +53,7 @@ class CombatLogView(BoxLayout):
         self.browse = Button(text="Browse…", size_hint_x=None, width=dp(90))
         self.auto = ToggleButton(text="Auto: off", size_hint_x=None, width=dp(92))
         self.toggle = Button(text="Start", size_hint_x=None, width=dp(80))
-        copy = Button(text="Copy", size_hint_x=None, width=dp(75))
-        for widget in (self.folder, self.browse, self.auto, self.toggle, copy):
+        for widget in (self.folder, self.browse, self.auto, self.toggle):
             controls.add_widget(widget)
         self.add_widget(controls)
         self.status = Label(text="Local diagnostics only. Start before the keystone begins.",
@@ -66,7 +65,6 @@ class CombatLogView(BoxLayout):
         self.browse.bind(on_release=self._browse)
         self.auto.bind(state=lambda button, state: setattr(button, "text", "Auto: on" if state == "down" else "Auto: off"))
         self.toggle.bind(on_release=self._toggle)
-        copy.bind(on_release=lambda *_: Clipboard.copy(self.output.text))
 
     def _browse(self, *_):
         current = Path(self.folder.text.strip()).expanduser()
@@ -142,20 +140,20 @@ class CombatLogView(BoxLayout):
                         if report := checks.consume(event):
                             deferred[report] = None
                         elif key_result(event) in {"timed", "overtime"}:
-                            rows.append("Auto: could not validate this run for the slot. Use Import from clipboard.")
+                            rows.append(f"Auto: could not validate this run for the slot. Use {import_run_label}.")
                     scope = self.ctx.wow_live_scope() if scope else None
                     for report in [report for report in deferred if report[0] == scope]:
                         del deferred[report]
                         try:
                             queued, timed = self.ctx.record_live_run(*report)
                         except (OSError, ValueError) as error:
-                            rows.append(f"Auto: {error} Use Import from clipboard if needed.")
+                            rows.append(f"Auto: {error} Use {import_run_label} if needed.")
                         else:
                             if queued or timed:
                                 rows.append(f"Auto: {queued} new checks queued for Archipelago."
                                             + (" Timed run recorded in Goal." if timed else ""))
                     if any(key_result(event) == "completed" for event in events):
-                        rows.append("Auto: timer unavailable. Import from clipboard to record the time result.")
+                        rows.append(f"Auto: timer unavailable. Use {import_run_label} to record the time result.")
                 self._rows.extend(rows)
                 self._total += len(rows)
                 if rows:

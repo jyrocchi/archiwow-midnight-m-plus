@@ -5,8 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
-WORLD_PACKAGE = "manual_wowmidnight_riceware"
-GAME_ID = "Manual_WoWMidnight_Riceware"
+WORLD_PACKAGE = "wowmidnights2"
+GAME_ID = "WoWMidnightS2"
 AP_VERSION = (0, 6, 8)
 VERSION = "0.3.0"
 
@@ -64,7 +64,7 @@ def validate_structure():
         "Items.py", "Locations.py", "ManualClient.py", "ChecksView.py", "Meta.py", "Options.py", "Regions.py", "Rules.py",
         "hooks/__init__.py", "hooks/Data.py", "hooks/Helpers.py", "hooks/Options.py", "hooks/Rules.py",
         "hooks/World.py", "test/__init__.py", "test/manual_test.py", "docs/setup_en.md",
-        "docs/en_Manual_WoWMidnight_Riceware.md",
+        "docs/en_WoWMidnightS2.md",
         "data/game.json", "data/items.json", "data/locations.json", "data/regions.json",
         "data/categories.json", "data/events.json", "data/options.json", "data/meta.json",
         "catalog/__init__.py", "logic/__init__.py", "logic/catalog.py", "logic/permits.py",
@@ -74,7 +74,7 @@ def validate_structure():
     for relative in required_paths:
         ensure((SRC / relative).is_file(), f"APWorld package is missing {relative}.")
     game = json.loads((SRC / "data/game.json").read_text(encoding="utf-8"))
-    ensure(f"Manual_{game['game']}_{game['creator']}" == GAME_ID, "Manual game ID does not match.")
+    ensure(game["game"] == GAME_ID, "Game ID does not match.")
     manifest = json.loads((SRC / "archipelago.json").read_text(encoding="utf-8"))
     ensure(manifest["game"] == GAME_ID and manifest["world_version"] == VERSION, "APWorld manifest identity does not match.")
     ensure(manifest["minimum_ap_version"] == ".".join(map(str, AP_VERSION)), "APWorld manifest minimum AP version does not match.")

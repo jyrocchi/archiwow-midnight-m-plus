@@ -2,7 +2,7 @@
 
 **Base verificada (9 de diciembre de 2026):** Retail está en [Midnight 12.1.7](https://us.forums.blizzard.com/en/wow/t/midnight-1217-known-issues-and-information-updated-december-7/2435304), con [hotfixes del 8 de diciembre](https://worldofwarcraft.blizzard.com/en-us/news/24315749/hotfixes-december-8-2026). Blizzard documenta [12.2 Eclipse y Season 3 como PTR](https://us.forums.blizzard.com/en/wow/t/midnight-eclipse-ptr-development-notes/2437748). El primer prototipo apunta a las ocho mazmorras de Season 2; la rotación de Season 3 necesita su propio catálogo.
 
-La primera versión está en [`addon/APWoW/`](../addon/APWoW/) y se distribuye como [`APWoW.zip`](../dist/APWoW.zip). Es un addon Lua de solo lectura: muestra el personaje, la spec, el nivel de la key, los bosses pendientes y las fuerzas enemigas. El jugador copia un resumen con `/apwow` → **Prepare copy** y lo revisa en Manual Client antes de enviarlo con `/wow_confirm`.
+La primera versión está en [`addon/APWoW/`](../addon/APWoW/) y se distribuye como [`APWoW.zip`](../dist/APWoW.zip). Es un addon Lua de solo lectura: muestra el personaje, la spec, el nivel de la key, los bosses pendientes y las fuerzas enemigas. El jugador copia un resumen con `/apwow` → **Prepare copy** y lo revisa en **Journey → Import Run from Clipboard** antes de enviarlo.
 
 ## Qué lee el addon
 
@@ -23,7 +23,7 @@ Los umbrales de **25%, 50%, 75% y 100%** salen del máximo confirmado del intent
 
 ## Qué se comparte con Archipelago
 
-El formato `WOWMPLUS1` contiene temporada, mapa, spec, nivel, hora de inicio, fuerzas en centésimas de porcentaje, encuentros observados y resultado (`partial`, `timed` u `overtime`). Desde APWoW 0.1.2 los campos se separan con `:` porque la interfaz de WoW interpreta `|t` como marcado y puede quitarlo de `|timed`. Manual Client sigue aceptando los códigos antiguos con `|` si están completos.
+El formato `WOWMPLUS1` contiene temporada, mapa, spec, nivel, hora de inicio, fuerzas en centésimas de porcentaje, encuentros observados y resultado (`partial`, `timed` u `overtime`). Desde APWoW 0.1.2 los campos se separan con `:` porque la interfaz de WoW interpreta `|t` como marcado y puede quitarlo de `|timed`. El cliente sigue aceptando los códigos antiguos con `|` si están completos.
 
 El cliente normaliza los IDs con [`wow_ids.json`](../src/catalog/wow_ids.json), descarta checks ya enviados o ausentes de la seed y comprueba nivel y permisos actuales. Una key acabada fuera de tiempo puede otorgar checks de recompensa sin contar para la meta. Una key en tiempo se añade al registro local de Goal al confirmar, sin declarar Victory.
 

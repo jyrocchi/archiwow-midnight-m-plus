@@ -1,8 +1,8 @@
 name: HealerTest
-game: Manual_WoWMidnight_Riceware
+game: WoWMidnightS2
 description: Midnight M+ v0.3 Multi-Class Healer
 
-Manual_WoWMidnight_Riceware:
+WoWMidnightS2:
   goal_difficulty: chill
   main_class: shaman
   multi_spec: false

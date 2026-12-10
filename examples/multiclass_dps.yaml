@@ -1,8 +1,8 @@
 name: DPSTest
-game: Manual_WoWMidnight_Riceware
+game: WoWMidnightS2
 description: Midnight M+ v0.3 Multi-Class and Multi-Spec DPS
 
-Manual_WoWMidnight_Riceware:
+WoWMidnightS2:
   goal_difficulty: express
   main_class: mage
   multi_spec: true

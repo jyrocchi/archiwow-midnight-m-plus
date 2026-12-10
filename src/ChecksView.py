@@ -1,4 +1,4 @@
-"""The collapsible dungeon and goal panels in the WoW Manual tab."""
+"""The collapsible dungeon and goal panels in Journey."""
 
 from functools import partial
 

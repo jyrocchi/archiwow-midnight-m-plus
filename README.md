@@ -1,9 +1,9 @@
 # Archiwow Midnight m+
 
-APWorld de [Archipelago](https://archipelago.gg/) para **World of Warcraft Retail: Midnight, Mythic+ Season 2**. Se juega en WoW y se envían los checks desde **Manual Client**. Recibir un `Dungeon Permit` desbloquea esa mazmorra según las reglas de la sesión.
+APWorld de [Archipelago](https://archipelago.gg/) para **World of Warcraft Retail: Midnight, Mythic+ Season 2**. Se juega en WoW y los checks se envían desde **JyroPielago MidnightS2**. Recibir un `Dungeon Permit` desbloquea esa mazmorra según las reglas de la sesión.
 
-- APWorld: [`dist/manual_wowmidnight_riceware.apworld`](dist/manual_wowmidnight_riceware.apworld)
-- Game ID: `Manual_WoWMidnight_Riceware`
+- APWorld: [`dist/wowmidnights2.apworld`](dist/wowmidnights2.apworld)
+- Game ID: `WoWMidnightS2`
 - YAML de prueba: [`examples/warlock_short.yaml`](examples/warlock_short.yaml)
 - Registro de keys: [`tracker.md`](tracker.md)
 - Addon de registro manual: [`dist/APWoW.zip`](dist/APWoW.zip) · [guía y diseño](docs/addon-midnight.md)
@@ -20,7 +20,7 @@ Desde la raíz del proyecto en PowerShell. Cambia `$ap` si Archipelago se instal
 
 ```powershell
 $ap = 'C:\ProgramData\Archipelago'
-Copy-Item .\dist\manual_wowmidnight_riceware.apworld "$ap\custom_worlds\"
+Copy-Item .\dist\wowmidnights2.apworld "$ap\custom_worlds\"
 
 New-Item -ItemType Directory -Force .\local\Players, .\local\output | Out-Null
 Copy-Item .\examples\warlock_short.yaml .\local\Players\
@@ -47,10 +47,10 @@ Con la configuración de ejemplo, la seed `30319` tiene 44 checks base y 3 de es
    ```
 
    Para otra seed, sustituye el nombre del ZIP por el que imprimió el generador. Conserva el guardado del servidor para reanudar la sesión. `--release_mode auto` hace que Archipelago envíe a sus destinatarios todas las recompensas pendientes del slot que ganó; `--collect_mode disabled` evita que también se recojan sus objetos en mundos de otros jugadores. Si reanudas un guardado que tenía release desactivado, escribe `/option release_mode auto` en la consola del servidor. `127.0.0.1` solo acepta clientes del mismo equipo; para una LAN, inicia con `--host 0.0.0.0` y conecta los clientes a la IP privada del anfitrión.
-2. Abre **Archipelago Launcher → Manual Client**. En **Server** escribe `127.0.0.1:38230`; en **Manual Game ID**, selecciona `Manual_WoWMidnight_Riceware`. Pulsa **Connect**. Cuando aparezca `Enter slot name:`, escribe `WarlockTest` en **Command** y pulsa Enter. También puedes abrir el `.apmanual` extraído del ZIP con el Launcher para precargar el Game ID.
-3. En **Manual**, despliega las mazmorras a la izquierda para ver sus checks y specs. Una mazmorra o clase está en verde mientras tenga algún check disponible, en rojo si los pendientes requieren permisos, y en gris cuando se completan todos. Pulsa **Check** solo cuando hayas cumplido el objetivo en WoW. A la derecha puedes desplegar el objetivo y la lista de clases. En **Goal**, registra cada key válida con **Mark timed** en la fila de su spec; **Undo** corrige una entrada. Cuando se cumpla la meta y tengas los ocho permisos, pulsa **Victory** para que el servidor libere las recompensas pendientes a sus destinatarios.
+2. Abre **Archipelago Launcher → JyroPielago MidnightS2**. En **Server** escribe `127.0.0.1:38230` y selecciona `WoWMidnightS2` en **Game ID**. Pulsa **Connect**. Cuando aparezca `Enter slot name:`, escribe `WarlockTest` en **Command** y pulsa Enter. También puedes abrir el `.apmanual` extraído del ZIP con el Launcher para precargar el Game ID.
+3. En **Journey**, despliega las mazmorras para ver sus checks y specs. El verde indica checks disponibles, el rojo indica que faltan permisos y el gris indica que todos están completos. Los checks se registran con **Combat Log** o **Import Run from Clipboard**. En **Goal** puedes corregir el registro de keys en tiempo con **Mark timed** o **Undo**. Cuando se cumpla la meta y tengas los ocho permisos, pulsa **Victory**.
 
-También puedes conectar directamente con el `.apmanual` **generado para tu slot dentro del ZIP**. El `.apworld` de `dist/` es el instalador del mundo; abrirlo con el Launcher inicia la instalación, no Manual Client. Con el servidor ya abierto, ejecuta desde la raíz del proyecto:
+También puedes conectar directamente con el `.apmanual` **generado para tu slot dentro del ZIP**. El `.apworld` de `dist/` instala el mundo. Con el servidor ya abierto, ejecuta desde la raíz del proyecto:
 
 ```powershell
 $ap = 'C:\ProgramData\Archipelago'
@@ -87,32 +87,32 @@ Para jugar con checks por mazmorra y spec sin aumentar el requisito de victoria,
 
 **`victory_requirement`.** Es independiente de Short/Full. `any_spec` requiere las ocho mazmorras en tiempo usando cualquier combinación de specs desbloqueadas; se puede ganar solo con la spec inicial. `all_specs` requiere desbloquear todas las specs seleccionadas y hacer las ocho en tiempo con cada una (24 keys con tres specs; 40 con cinco). Las keys fuera del tiempo o anteriores a la sesión no cuentan. No es necesario vaciar todos los checks; la lógica de Archipelago requiere los ocho permisos de mazmorra y el jugador confirma las keys en tiempo antes de pulsar la meta.
 
-Al pulsar **Victory**, se liberan las recompensas sin reclamar de tu mundo con `release_mode: auto`. Si el anfitrión usa `goal` o `enabled`, el Manual Client solicita esa liberación tras enviar Victory. Si el servidor la desactiva, el anfitrión puede habilitarla o ejecutarla. Liberar recompensas no registra keys en tiempo para el Goal.
+Al pulsar **Victory**, se liberan las recompensas sin reclamar de tu mundo con `release_mode: auto`. Si el anfitrión usa `goal` o `enabled`, el cliente solicita esa liberación tras enviar Victory. Si el servidor la desactiva, el anfitrión puede habilitarla o ejecutarla. Liberar recompensas no registra keys en tiempo para el Goal.
 
 El panel **Goal** guarda los marcados manuales en este equipo, por dirección del servidor, seed y slot. No envía checks de recompensa al pulsar **Mark timed**. Para una partida nueva de la misma seed con un registro independiente, usa otra dirección o puerto.
 
-**Checks manuales.** Manual Client comprueba los permisos de mazmorra y los de los checks específicos de spec; esta restricción también se aplica a `/send`. Si marcas checks directamente, verifica que la key era de esta sesión, al nivel requerido y que ya tenías la mazmorra y la spec desbloqueadas al empezar.
+El cliente comprueba los permisos de mazmorra y especialización al registrar checks; esta restricción también se aplica a `/send`.
 
 ## Importar una key desde WoW
 
-1. Instala el [APWorld actualizado](dist/manual_wowmidnight_riceware.apworld) y vuelve a abrir Manual Client para que aparezcan los comandos de importación. Extrae [`dist/APWoW.zip`](dist/APWoW.zip) en `World of Warcraft/_retail_/Interface/AddOns`. Al entrar a Retail **12.1.7**, ejecuta `/apwow` para abrir el panel. El addon registra la spec, los bosses y las fuerzas en las Mythic+ de Midnight Season 2.
+1. Extrae [`dist/APWoW.zip`](dist/APWoW.zip) en `World of Warcraft/_retail_/Interface/AddOns`. Al entrar a Retail **12.1.7**, ejecuta `/apwow` para abrir el panel. El addon registra la spec, los bosses y las fuerzas en las Mythic+ de Midnight Season 2.
 2. Durante o después de la key, pulsa **Prepare copy** y copia el texto `WOWMPLUS1:…` con Ctrl+C.
-3. En la pestaña **Manual**, pulsa **Import from clipboard** y revisa los checks pendientes. La vista previa todavía no envía nada.
+3. En **Journey**, pulsa **Import Run from Clipboard** y revisa los checks pendientes. La vista previa todavía no envía nada.
 4. Si la key pertenece a esta sesión y ya tenías los permisos al iniciarla, pulsa **Send checks**. Una key válida en tiempo también se añade al panel **Goal**; el botón **Victory** sigue siendo manual. También puedes usar `/wow_import <código>` y `/wow_confirm` desde **Command**.
 
 En seeds nuevas, importar una key parcial solo propone bosses observados; una key terminada fuera de tiempo puede añadir los checks de completado sin avanzar Goal. El addon no se conecta al servidor ni puede comprobar cuándo recibiste los permisos.
 
 ## Combat Log en vivo
 
-1. Instala el APWorld y abre **Manual Client → Combat Log**. Para enviar checks, conecta una seed nueva y selecciona **Auto: on**; **Auto: off** solo muestra el diagnóstico.
-2. Pulsa **Browse…** o escribe la ruta de WoW Retail (`World of Warcraft`, `_retail_` o `_retail_/Logs`). Pulsa **Start** antes de insertar la piedra. Habilita **Advanced Combat Logging** en WoW y activa `/combatlog` manualmente después de pulsar **Start**, para que el lector vea la versión del log.
-3. Juega una Mítica+ y compara el inicio, nivel, especialización, wipes, bosses derrotados y cierre con lo que muestra el juego. El diagnóstico muestra la hora del evento, la hora de lectura y su diferencia. Usa **Copy** para copiar las últimas 1.000 filas y **Stop** para terminar la sesión.
+1. Abre **JyroPielago MidnightS2 → Combat Log**. Para enviar checks, conecta tu slot y selecciona **Auto: on**; **Auto: off** solo muestra el diagnóstico.
+2. Pulsa **Browse…** o escribe la ruta de WoW Retail (`World of Warcraft`, `_retail_` o `_retail_/Logs`). Pulsa **Start** antes de entrar en la mazmorra para captar la cabecera. Habilita **Advanced Combat Logging** en WoW; si Raider.IO no registra automáticamente, activa `/combatlog` manualmente.
+3. El diagnóstico muestra los eventos, la hora de lectura y el retraso. Pulsa **Stop** para detener el lector.
 
-Para abrir el cliente con el lector ya activo y el envío automático habilitado, puedes pasar `--combat-log-auto-folder "C:\ruta\World of Warcraft\_retail_"` entre los argumentos del Manual Client, después del `--` del Launcher.
+Para abrir el cliente con el lector ya activo y el envío automático habilitado, puedes pasar `--combat-log-auto-folder "C:\ruta\World of Warcraft\_retail_"` entre sus argumentos, después del `--` del Launcher.
 
 `Dungeon ID` es el ID de modo desafío (por ejemplo, Murder Row `587`); `Instance ID` identifica el mapa (`2813`). La spec solo se atribuye al jugador local. Auto requiere haber observado los permisos de mazmorra y spec antes de empezar la key. Los checks pendientes de confirmación se reintentan en el mismo slot al reconectar. `Reset / empty end` identifica el cierre con ceros.
 
-**Timed** y **Overtime** comparan la duración oficial del cierre con la tabla `MapChallengeMode` de Blizzard, [verificada para Retail 12.1.7](https://wago.tools/db2/MapChallengeMode/csv?build=12.1.7.71401). Si el lector no vio la cabecera, el parche no coincide o faltan datos para validar la run, usa **Manual → Import from clipboard** con el código del addon. El lector trabaja en solo lectura y solo envía a Archipelago los IDs de los checks en modo Auto.
+**Timed** y **Overtime** comparan la duración oficial del cierre con la tabla `MapChallengeMode` de Blizzard, [verificada para Retail 12.1.7](https://wago.tools/db2/MapChallengeMode/csv?build=12.1.7.71401). Si falta la cabecera o no se puede validar la run, usa **Journey → Import Run from Clipboard** con el código del addon. El lector trabaja en solo lectura y solo envía a Archipelago los IDs de los checks en modo Auto.
 
 Se contrastó el formato con [WowCoach V22](https://wowcoach.gg/docs/combat-log), [wow-mplus-logs](https://github.com/cody-young/wow-mplus-logs) y logs reales de Retail 12.1.5 y 12.1.7. El retraso incluye lo que tarda WoW en escribir al disco; [Archon describe que Midnight puede tardar varios minutos después del combate](https://www.archon.gg/wow/articles/help/archon-app-help-and-faq).
 
@@ -126,7 +126,7 @@ $env:ARCHIPELAGO_DIR = 'C:\ProgramData\Archipelago'
 .\.venv\Scripts\python.exe .\scripts\build_apworld.py
 ```
 
-El build valida los catálogos, regenera los datos de Manual, verifica la estructura, ejecuta Pytest y empaqueta `dist/manual_wowmidnight_riceware.apworld`. La integración usa un APWorld temporal en `custom_worlds` y no sobrescribe una versión distinta ya instalada. Si tienes allí un build anterior, muévelo temporalmente fuera de `custom_worlds` antes de ejecutar la integración. Sin `ARCHIPELAGO_DIR`, se ejecutan las pruebas que no requieren Archipelago. Para solo comprobar catálogos y estructura: `python scripts/validate_project.py`.
+El build valida los catálogos, regenera los datos de Manual, verifica la estructura, ejecuta Pytest y empaqueta `dist/wowmidnights2.apworld`. La integración usa un APWorld temporal en `custom_worlds` y no sobrescribe una versión distinta ya instalada. Si tienes allí un build anterior con el mismo nombre, muévelo temporalmente fuera de `custom_worlds` antes de ejecutar la integración. Sin `ARCHIPELAGO_DIR`, se ejecutan las pruebas que no requieren Archipelago. Para solo comprobar catálogos y estructura: `python scripts/validate_project.py`.
 
 Los catálogos editables están en `src/catalog/`; el generador crea `items.json`, `locations.json` y `categories.json` en `src/data/`. Los índices explícitos de dungeon, boss y spec mantienen los IDs estables al reordenar el JSON o al elegir otras specs o dificultad. Conserva esos índices al modificar una temporada publicada. `src/hooks/` integra las opciones, el filtrado por slot, los permisos iniciales y las reglas. `src/logic/` contiene la lógica independiente; `tests/` cubre datos, opciones, victoria y generación. `examples/` incluye configuraciones listas para editar.
 

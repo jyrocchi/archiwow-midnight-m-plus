@@ -1,14 +1,13 @@
 import logging
 import os
-from typing import Callable, Optional, ClassVar, Counter, Any
-import webbrowser
+from typing import Optional, ClassVar, Counter, Any
 
 import Utils
 from worlds.generic.Rules import forbid_items_for_player
 from worlds.LauncherComponents import Component, SuffixIdentifier, components, Type, launch_subprocess, icon_paths
 
 from .Data import item_table, location_table, event_table, region_table, category_table
-from .Game import game_name, filler_item_name, starting_items
+from .Game import client_name, game_name, filler_item_name, starting_items
 from .Meta import world_description, world_webworld
 from .Locations import location_id_to_name, location_name_to_id, location_name_to_location, location_name_groups, victory_names, event_name_to_event
 from .Items import item_id_to_name, item_name_to_id, item_name_to_item, item_name_groups
@@ -19,7 +18,7 @@ from .Items import ManualItem
 from .Rules import set_rules
 from .Options import manual_options_data
 from .Helpers import is_item_enabled, get_option_value, remove_specific_item, resolve_yaml_option, format_state_prog_items_key, convert_string_to_itemclassification, ProgItemsCat
-from .container import APManualFile
+from .container import APManualFile, is_wow_slot_file
 
 from BaseClasses import CollectionState, ItemClassification, Item
 from Options import PerGameCommonOptions
@@ -554,36 +553,22 @@ def launch_client(*args):
     from .ManualClient import launch as Main
 
     if CommonClient.gui_enabled:
-        launch_subprocess(Main, name="Manual client", args=(args,))
+        launch_subprocess(Main, name=client_name, args=(args,))
     else:
         Main(args)
 
-class VersionedComponent(Component):
-    def __init__(self, display_name: str, script_name: Optional[str] = None, func: Optional[Callable] = None, version: int = 0, file_identifier: Optional[Callable[[str], bool]] = None, icon: Optional[str] = None):
-        super().__init__(display_name=display_name, script_name=script_name, func=func, component_type=Type.CLIENT, file_identifier=file_identifier, icon=icon)
-        self.version = version
+class WoWSlotIdentifier(SuffixIdentifier):
+    def __call__(self, path: str) -> bool:
+        return super().__call__(path) and is_wow_slot_file(path)
 
 def add_client_to_launcher() -> None:
-    version = 2026_01_02 # YYYYMMDD
-    found = False
-
     if "manual" not in icon_paths:
         icon_paths["manual"] = Utils.user_path('data', 'manual.png')
 
-    discord_component = None
-    for c in components:
-        if c.display_name == "Manual Client":
-            found = True
-            if getattr(c, "version", 0) < version:  # We have a newer version of the Manual Client than the one the last apworld added
-                c.version = version
-                c.func = launch_client
-                c.icon = "manual"
-        elif c.display_name == "Manual Discord Server":
-            discord_component = c
-
-    if not found:
-        components.append(VersionedComponent("Manual Client", "ManualClient", func=launch_client, version=version, file_identifier=SuffixIdentifier('.apmanual'), icon="manual"))
-    if not discord_component:
-        components.append(Component("Manual Discord Server", "ManualDiscord", func=lambda: webbrowser.open("https://discord.gg/hm4rQnTzQ5"), icon="discord", component_type=Type.ADJUSTER))
+    # Prefer the game-specific handler over the generic Manual .apmanual handler.
+    components.insert(0, Component(
+        client_name, "JyroPielagoMidnightS2", func=launch_client, component_type=Type.CLIENT,
+        file_identifier=WoWSlotIdentifier(".apmanual"), icon="manual", game_name=game_name,
+    ))
 
 add_client_to_launcher()

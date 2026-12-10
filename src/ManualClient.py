@@ -23,7 +23,7 @@ import Utils
 from NetUtils import ClientStatus
 from CommonClient import gui_enabled, logger, get_base_parser, ClientCommandProcessor, server_loop
 from MultiServer import mark_raw
-from .Game import game_name as wow_game_name
+from .Game import client_name, game_name as wow_game_name, import_run_label, wow_game_names
 from .logic.catalog import DUNGEONS, PERMITS, SPECIALIZATION_PERMITS
 from .logic.permits import permit_error
 from .logic.run_import import Run, parse_run, suggested_checks
@@ -81,6 +81,11 @@ def strip_articles(title: str) -> str:
     elif lower.startswith("an "):
         title = title[3:]
     return title
+
+
+def supports_game(game: str) -> bool:
+    return game in wow_game_names or game.startswith("Manual_")
+
 
 class ManualClientCommandProcessor(ClientCommandProcessor):
     @mark_raw
@@ -213,10 +218,10 @@ class ManualContext(SuperContext):
         if password_requested and not self.password:
             await super(ManualContext, self).server_auth(password_requested)
 
-        if "Manual_" not in self.ui.game_bar_text.text:
-            raise Exception("The Manual client can only be used for Manual games.")
-
-        self.game = self.ui.game_bar_text.text
+        game = self.ui.game_bar_text.text if self.ui else self.suggested_game
+        if not supports_game(game):
+            raise ValueError(f"{client_name} cannot connect to {game}.")
+        self.game = game
 
         world = AutoWorldRegister.world_types.get(self.game)
         if not self.location_table and not self.item_table and world is None:
@@ -243,10 +248,7 @@ class ManualContext(SuperContext):
 
     @property
     def suggested_game(self) -> str:
-        if self.game:
-            return self.game
-        from .Game import game_name  # This will at least give us the name of a manual they've installed
-        return Utils.persistent_load().get("client", {}).get("last_manual_game", game_name)
+        return self.game or wow_game_name
 
     def get_location_by_name(self, name) -> dict[str, Any]:
         location = self.location_table.get(name)
@@ -271,12 +273,12 @@ class ManualContext(SuperContext):
         return {spec for spec in selected if self.item_names_to_id.get(SPECIALIZATION_PERMITS[spec], -1) in received_ids}
 
     def location_permit_error(self, location: dict, received_permits: set[str]) -> str | None:
-        if self.game == wow_game_name:
+        if self.game in wow_game_names:
             return permit_error(location.get("requires", ""), received_permits)
         return None
 
     def queue_location_check(self, location_id: int) -> str | None:
-        if self.game == wow_game_name:
+        if self.game in wow_game_names:
             if location_id not in self.missing_locations:
                 return "This check is already complete or is not active in this slot."
             location = self.get_location_by_id(location_id)
@@ -290,7 +292,7 @@ class ManualContext(SuperContext):
         return None
 
     def wow_import_actions(self, run: Run) -> tuple[list[int], bool]:
-        if self.game != wow_game_name or not self.server or self.slot is None or not self.wow_slot_data:
+        if self.game not in wow_game_names or not self.server or self.slot is None or not self.wow_slot_data:
             raise ValueError("Connect to your Midnight slot before importing an addon export.")
         if run.started_at > time.time() + 300:
             raise ValueError("The exported start time is in the future. Check the client clock.")
@@ -324,7 +326,7 @@ class ManualContext(SuperContext):
         return lines
 
     def wow_live_scope(self):
-        if self.server and self.slot is not None and self.game == wow_game_name:
+        if self.server and self.slot is not None and self.game in wow_game_names:
             if self.wow_slot_data.get("keystone_result_checks"):
                 return self.wow_timed_path
         return None
@@ -435,7 +437,7 @@ class ManualContext(SuperContext):
                 self.wow_live_pending = set()
                 self.wow_live_retry_at = 0
                 Utils.persistent_store("client", "last_manual_game", self.game)
-                if self.game == wow_game_name:
+                if self.game in wow_game_names:
                     self.wow_slot_data = args.get("slot_data", {})
                     status_key = f"_read_client_status_{self.team}_{self.slot}"
                     Utils.async_start(self.send_msgs([{"cmd": "Get", "keys": [status_key]}]), name="Read WoW goal status")
@@ -473,7 +475,7 @@ class ManualContext(SuperContext):
             self.ui.request_update_tracker_and_locations_table(update_highlights=True)
         elif cmd in {"RoomUpdate"}:
             self.ui.request_update_tracker_and_locations_table(update_highlights=False)
-        elif cmd == "Retrieved" and self.game == wow_game_name:
+        elif cmd == "Retrieved" and self.game in wow_game_names:
             status_key = f"_read_client_status_{self.team}_{self.slot}"
             if args["keys"].get(status_key) == ClientStatus.CLIENT_GOAL:
                 self.finished_game = True
@@ -608,7 +610,7 @@ class ManualContext(SuperContext):
             background_color = ColorProperty()
 
         class ManualManager(ui):
-            base_title = "Archipelago Manual Client"
+            base_title = client_name
             listed_items = {"(No Category)": []}
             item_categories = ["(No Category)"]
             listed_locations = {"(No Category)": []}
@@ -629,6 +631,9 @@ class ManualContext(SuperContext):
 
             def build(self) -> Layout:
                 super().build()
+                hint_tab = next((tab for tab in self.tabs.children if getattr(tab, "text", None) == "Hints"), None)
+                if hint_tab is not None:
+                    self.remove_client_tab(hint_tab)
 
                 self.ctx.items_sorting = self.config.get('manual', 'items_sorting_order')
                 self.ctx.locations_sorting = self.config.get('manual', 'locations_sorting_order')
@@ -636,9 +641,8 @@ class ManualContext(SuperContext):
 
                 self.manual_game_layout = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(30))
 
-                game_bar_label = Label(text="Manual Game ID", size=(dp(150), dp(30)), size_hint_y=None, size_hint_x=None)
-                manuals = [w for w in AutoWorldRegister.world_types.keys() if "Manual_" in w]
-                manuals.sort()  # Sort by alphabetical order, not load order
+                game_bar_label = Label(text="Game ID", size=(dp(150), dp(30)), size_hint_y=None, size_hint_x=None)
+                manuals = sorted(game for game in AutoWorldRegister.world_types if supports_game(game))
                 self.manual_game_layout.add_widget(game_bar_label)
                 self.game_bar_text = Spinner(text=self.ctx.suggested_game, size_hint_y=None, height=dp(30), sync_height=True,
                                              values=manuals, option_cls=GameSelectOption, dropdown_cls=GameSelectDropDown)
@@ -646,7 +650,7 @@ class ManualContext(SuperContext):
 
                 self.grid.add_widget(self.manual_game_layout, 3)
 
-                panel = self.add_client_tab("Manual", ManualTabLayout(orientation="vertical"))
+                panel = self.add_client_tab("Journey", ManualTabLayout(orientation="vertical"))
 
                 self.controls_panel = ManualControlsLayout(orientation="horizontal", size_hint_y=None, height=dp(40))
                 self.tracker_and_locations_panel = TrackerAndLocationsLayout(orientation="horizontal")
@@ -686,7 +690,7 @@ class ManualContext(SuperContext):
                 json_data = [
                         {
                             "type": "title",
-                            "title": "Manual Client"
+                            "title": client_name
                         },
 
                         {
@@ -722,7 +726,7 @@ class ManualContext(SuperContext):
                         },
                     ])
 
-                settings.add_json_panel("Manual Client Settings", self.config, data=json.dumps(json_data))
+                settings.add_json_panel(f"{client_name} Settings", self.config, data=json.dumps(json_data))
             def on_config_change(self, config, section, key, value):
                 super().on_config_change(config, section, key, value)
                 if section == "manual":
@@ -784,7 +788,7 @@ class ManualContext(SuperContext):
 
             def update_hints(self):
                 super().update_hints()
-                if self.ctx.game == wow_game_name:
+                if self.ctx.game in wow_game_names:
                     return
                 rebuild = False
                 for hint in self.ctx.stored_data.get(f"_read_hints_{self.ctx.team}_{self.ctx.slot}", []):
@@ -931,30 +935,20 @@ class ManualContext(SuperContext):
                     self.request_update_tracker_and_locations_table()
                     return True
 
-                dungeon_id = args[-1] if kind == "check" else args[0]
+                if kind != "timed":
+                    return False
+                dungeon_id, spec = args
                 if PERMITS[dungeon_id] not in permits:
                     logger.info(f"Required item: {PERMITS[dungeon_id]}.")
                     return False
-                if kind == "timed":
-                    spec = args[1]
-                    if spec not in unlocked_specs:
-                        return False
-                    try:
-                        self.ctx.save_wow_timed_run(dungeon_id, spec, toggle=True)
-                    except (OSError, ValueError):
-                        logger.exception("Could not save this slot's timed runs.")
-                        return False
-                    self.request_update_tracker_and_locations_table()
-                    return True
-
-                location_id = args[0]
-                name = self.ctx.location_names.lookup_in_game(location_id)
-                if tracker_loaded and self.ctx.block_unreachable_location_press and name not in self.ctx.tracker_reachable_locations:
-                    logger.info(f"This check is not reachable in Universal Tracker: {name}")
+                if spec not in unlocked_specs:
                     return False
-                if reason := self.ctx.queue_location_check(location_id):
-                    logger.info(reason)
+                try:
+                    self.ctx.save_wow_timed_run(dungeon_id, spec, toggle=True)
+                except (OSError, ValueError):
+                    logger.exception("Could not save this slot's timed runs.")
                     return False
+                self.request_update_tracker_and_locations_table()
                 return True
 
             def build_tracker_and_locations_table(self):
@@ -986,8 +980,8 @@ class ManualContext(SuperContext):
                 search_layout.add_widget(search_button)
                 self.controls_panel.add_widget(controls_styled_layout)
 
-                if self.ctx.game == wow_game_name:
-                    import_button = Button(text="Import from clipboard", size_hint_x=None, width=dp(172))
+                if self.ctx.game in wow_game_names:
+                    import_button = Button(text=import_run_label, size_hint_x=None, width=dp(210))
                     import_button.bind(on_release=self.preview_wow_clipboard)
                     controls_styled_layout.add_widget(import_button)
                     self.wow_checks = ChecksView(self.submit_wow_action)
@@ -1533,7 +1527,7 @@ async def game_watcher_manual(ctx: ManualContext):
         ctx.locations_checked = []
         if not ctx.finished_game and victory:
             messages = [{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}]
-            if ctx.game == wow_game_name:
+            if ctx.game in wow_game_names:
                 release_mode = ctx.permissions["release"]
                 if release_mode in {"goal", "enabled"}:
                     # With server-side auto release, the goal packet already releases the slot.
@@ -1594,15 +1588,15 @@ async def main(args):
 def launch(argv: typing.Sequence[str] | None = None) -> None:
     import colorama
 
-    parser = get_base_parser(description="Manual Client, for operating a Manual game in Archipelago.")
+    parser = get_base_parser(description=f"{client_name}, the Archipelago client for {wow_game_name}.")
     parser.add_argument('apmanual_file', default="", type=str, nargs="?",
                         help='Path to an APMANUAL file')
     parser.add_argument("--combat-log-auto-folder",
                         help="Start sending eligible Combat Log checks from this WoW Retail folder")
 
     args = list(argv) if argv is not None else sys.argv[1:]
-    if "Manual Client" in args:
-        args.remove("Manual Client")
+    if args and args[0] in {client_name, "Manual Client"}:
+        args.pop(0)
     args, rest = parser.parse_known_args(args=args)
     colorama.init()
     asyncio.run(main(args))

@@ -5,7 +5,7 @@ from typing import Any
 from worlds import Files
 
 from .Data import region_table, category_table
-from .Game import game_name
+from .Game import game_name, wow_game_names
 from .Locations import location_name_to_location
 from .Items import item_name_to_item
 
@@ -51,3 +51,11 @@ class APManualFile(APPlayerContainer):
         data["regions"] = self.regions
         data["categories"] = self.categories
         return data
+
+
+def is_wow_slot_file(path: str) -> bool:
+    try:
+        with zipfile.ZipFile(path) as archive:
+            return json.loads(archive.read("archipelago.json"))["game"] in wow_game_names
+    except (OSError, KeyError, TypeError, ValueError, zipfile.BadZipFile):
+        return False

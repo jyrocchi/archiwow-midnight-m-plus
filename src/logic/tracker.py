@@ -74,8 +74,7 @@ def build_tracker(slot_data, locations, checked, permits, timed, victory_sent=Fa
 
     def check_row(location_id, name, dungeon_id, unlocked):
         status = DONE if location_id in checked else AVAILABLE if unlocked else LOCKED
-        return Row(f"{dungeon_id}:check:{location_id}", name, status,
-                   action=("check", location_id, dungeon_id) if status == AVAILABLE else None, action_label="Check")
+        return Row(f"{dungeon_id}:check:{location_id}", name, status)
 
     dungeon_rows = []
     goal_rows = []

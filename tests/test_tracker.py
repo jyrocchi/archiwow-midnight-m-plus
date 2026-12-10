@@ -23,6 +23,7 @@ def test_dungeon_and_spec_lists_follow_permits_and_shared_short_checks():
     warlock = dungeons["murder_row"].children[1]
     assert warlock.label == "Warlock"
     assert [row.status for row in warlock.children] == [DONE, AVAILABLE, AVAILABLE]
+    assert all(row.action is None for group in dungeons["murder_row"].children for row in group.children)
     assert all(row.action is None for row in dungeons["altar_of_fangs"].children[1].children)
     assert right[0].label == "Goal: Any Spec +10 (0/8)"
     assert next(row for row in right if row.key == "goal:murder_row").label == "Murder Row (any Warlock spec)"
@@ -98,7 +99,7 @@ def test_spec_permits_unlock_existing_full_checks_and_the_class():
     left, right, _ = build_tracker(options, locations, set(), permits, set(), unlocked_specs=set(enabled))
     murder = next(row for row in left if row.key == "murder_row")
     mage = next(row for row in murder.children if row.label == "Mage")
-    assert mage.status == AVAILABLE and any(row.action for row in mage.children)
+    assert mage.status == AVAILABLE and all(row.action is None for row in mage.children)
     assert next(row for row in right if row.key == "class:mage").status == AVAILABLE
 
 
