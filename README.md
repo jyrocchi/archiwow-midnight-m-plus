@@ -2,7 +2,7 @@
 
 APWorld de [Archipelago](https://archipelago.gg/) para **World of Warcraft Retail: Midnight, Mythic+ Season 2**. Se juega en WoW y los checks se envían desde **JyroPielago MidnightS2**. Recibir un `Dungeon Permit` desbloquea esa mazmorra según las reglas de la sesión.
 
-- [Descargas de la versión v0.5.1](https://github.com/jyrocchi/archiwow-midnight-m-plus/releases/tag/v0.5.1)
+- [Descargas de la versión v0.5.2](https://github.com/jyrocchi/archiwow-midnight-m-plus/releases/tag/v0.5.2)
 - APWorld y cliente JyroPielago MidnightS2: [`dist/wowmidnights2.apworld`](dist/wowmidnights2.apworld)
 - Game ID: `WoWMidnightS2`
 - YAML de prueba: [`examples/warlock_any_spec.yaml`](examples/warlock_any_spec.yaml)
@@ -63,7 +63,7 @@ $manual = (Resolve-Path -LiteralPath '.\local\warlock-client\AP_2545113703426712
 
 ## Reglas y opciones
 
-**Dificultad.** `goal_difficulty` fija el mínimo para todos los checks y para la victoria: `chill` (+10, predeterminado), `express` (+12), `normal` (+15), `hard` (+18) o `insano` (+20). No cuentan Mythic 0, Heroic ni Normal. Puedes empezar directamente en el nivel elegido o superior.
+**Dificultad.** `goal_difficulty` fija el mínimo para todos los checks y para la victoria: `prueba` (+2), `chill` (+10, predeterminado), `express` (+12), `normal` (+15), `hard` (+18) o `insano` (+20). No cuentan Mythic 0, Heroic ni Normal. Puedes empezar directamente en el nivel elegido o superior.
 
 **Permisos.** Toda seed nueva entrega dos permisos de mazmorra elegidos al azar y reparte los seis restantes en el Multiworld. Solo cuentan las keys iniciadas durante esta sesión, después de recibir el permiso correspondiente y con una especialización habilitada. Los permisos no se pueden añadir mediante inventarios iniciales ni compartir mediante `item_links`. `Headpat!` es relleno sin efecto en WoW.
 

@@ -25,6 +25,7 @@ class GoalDifficulty(Choice):
     """
 
     display_name = "Minimum Keystone Level"
+    option_prueba = KEYSTONE_LEVELS["prueba"]
     option_chill = KEYSTONE_LEVELS["chill"]
     option_express = KEYSTONE_LEVELS["express"]
     option_normal = KEYSTONE_LEVELS["normal"]

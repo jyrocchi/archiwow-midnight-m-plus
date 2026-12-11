@@ -152,6 +152,7 @@ def check_slot(data, slots, player, expected_checks):
 
 def test_all_modalities_and_mixed_multiworld(installation, tmp_path):
     single = example("single_spec")
+    single[GAME_ID]["goal_difficulty"] = "prueba"
     any_spec = example("warlock_any_spec")
     all_specs = example("warlock_all_specs")
     healer = example("multiclass_healer")

@@ -21,4 +21,4 @@ SPECIALIZATION_PERMITS = {
     spec_id: f"Specialization Permit: {spec['name']} {CLASSES[spec['class_id']]['name']}"
     for spec_id, spec in SPECIALIZATIONS.items()
 }
-KEYSTONE_LEVELS = {"chill": 10, "express": 12, "normal": 15, "hard": 18, "insano": 20}
+KEYSTONE_LEVELS = {"prueba": 2, "chill": 10, "express": 12, "normal": 15, "hard": 18, "insano": 20}

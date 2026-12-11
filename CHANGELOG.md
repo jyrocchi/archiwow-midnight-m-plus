@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.2
+
+- **Goal → Minimum Keystone Level** incluye **Prueba (+2)** (`goal_difficulty: prueba`) para seeds nuevas. Las keys +2 o superiores cuentan para los checks; la meta sigue requiriendo completarlas en tiempo. **Chill (+10)** sigue siendo el valor predeterminado.
+
 ## 0.5.1
 
 - **APWoW 0.3.0** recupera el progreso de una key al reconectar, incluidos los bosses y las fuerzas que Blizzard todavía muestra en la instancia.

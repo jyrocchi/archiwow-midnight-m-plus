@@ -13,6 +13,7 @@ def completion_set(level, specs=(SPECS[0],)):
 
 
 @pytest.mark.parametrize("difficulty,level,expected", [
+    ("prueba", 2, True), ("prueba", 3, True), ("prueba", 1, False),
     ("chill", 10, True), ("chill", 9, False),
     ("express", 13, True), ("express", 11, False),
     ("normal", 15, True), ("normal", 14, False),
