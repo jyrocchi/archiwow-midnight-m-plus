@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.3
+
+- **Combat Log** empieza a leer al seleccionar la carpeta. El cliente guarda la ruta y el modo **Auto**, y los restaura al abrirse. **Auto: off** permite seguir viendo los eventos sin enviar checks nuevos.
+- Las cabeceras repetidas de WoW ya no hacen que el lector pierda la key activa. Si abres el cliente en mitad de una run, puede recuperar el ID de mazmorra y el nivel para el diagnóstico. Si Auto no observó el inicio, importa el reporte de `/apwow` desde **Journey**.
+- Verificado con logs reales de Den of Nalorakk +10 y Voidscar Arena +9: el cliente restauró Auto y un servidor de prueba confirmó los 10 checks.
+
+Para actualizar, reemplaza `wowmidnights2.apworld` y vuelve a abrir el cliente. No hace falta regenerar la seed ni actualizar el addon de WoW.
+
 ## 0.5.2
 
 - **Goal → Minimum Keystone Level** incluye **Prueba (+2)** (`goal_difficulty: prueba`) para seeds nuevas. Las keys +2 o superiores cuentan para los checks; la meta sigue requiriendo completarlas en tiempo. **Chill (+10)** sigue siendo el valor predeterminado.

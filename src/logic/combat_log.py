@@ -20,6 +20,7 @@ TIMESTAMP = re.compile(
 )
 CHUNK_SIZE = 2 * 1024 * 1024
 MAX_LINE_SIZE = 256 * 1024
+CONTEXT_BYTES = 64 * 1024 * 1024
 
 
 def resolve_logs_folder(selection: str) -> Path:
@@ -73,7 +74,7 @@ class _RetailParser:
         self.local_guid = None
         self.specs = {}
 
-    def parse(self, line: bytes, read_at: datetime, started_at: datetime) -> CombatLogEvent | None:
+    def parse(self, line: bytes, read_at: datetime, started_at: datetime | None) -> CombatLogEvent | None:
         if line.startswith(b"\xef\xbb\xbf"):
             line = line[3:]
         match = TIMESTAMP.match(line)
@@ -95,7 +96,7 @@ class _RetailParser:
                 event_at = event_at.astimezone()
         except ValueError:
             return None
-        if event_at < started_at:
+        if started_at is not None and event_at < started_at:
             return None
         try:
             return self._payload(name, body.decode("utf-8"), event_at, read_at)
@@ -106,18 +107,22 @@ class _RetailParser:
 
     def _payload(self, name, body, event_at, read_at):
         if name == b"COMBAT_LOG_VERSION":
-            self._clear_context()
-            self.version = False
             fields = next(csv.reader([body]))
             header = dict(zip(fields[1::2], fields[2::2]))
-            self.version = fields[0] == "22" and header.get("PROJECT_ID") == "1"
-            self.build = header.get("BUILD_VERSION") if self.version else None
-            detail = f"V{fields[0]}, build {header.get('BUILD_VERSION', '?')}"
+            version = fields[0] if fields else "?"
+            build = header.get("BUILD_VERSION")
+            self.version = version == "22" and header.get("PROJECT_ID") == "1"
+            # Retail can write another header just after CHALLENGE_MODE_START,
+            # even when the client began tailing the file after the first header.
+            if not self.version or (self.build is not None and build != self.build):
+                self._clear_context()
+            self.build = build if self.version else None
+            detail = f"V{version}, build {build or '?'}"
             if not self.version:
                 detail += " (unsupported format; event decoding paused)"
             if header.get("ADVANCED_LOG_ENABLED") == "0":
                 detail += " (advanced logging off)"
-            return CombatLogEvent(name.decode(), event_at, read_at, detail=detail)
+            return self._event(name, event_at, read_at, detail=detail)
         if self.version is False:
             return None
 
@@ -252,6 +257,32 @@ class CombatLogProvider:
         self.started_at = now.replace(microsecond=now.microsecond // 1000 * 1000)
         self.latest_log = files[0][0] if files else None
         self._followed = {self._identity(files[0][1])} if files else set()
+        self.recovered_key = self._recover_context(*files[0]) if files else None
+
+    def _recover_context(self, path, info):
+        """Restore parser context without delivering historical events to Auto."""
+        identity = self._identity(info)
+        offset = max(0, info.st_size - CONTEXT_BYTES)
+        cursor = _LogCursor(offset)
+        try:
+            with path.open("rb") as log:
+                opened = os.fstat(log.fileno())
+                if self._identity(opened) != identity or opened.st_size < info.st_size:
+                    return None
+                if offset:
+                    log.seek(offset - 1)
+                    cursor.dropping_line = log.read(1) != b"\n"
+                while cursor.offset < info.st_size:
+                    chunk = log.read(min(CHUNK_SIZE, info.st_size - cursor.offset))
+                    if not chunk:  # Truncated during recovery; the next poll will reopen it.
+                        return None
+                    cursor.offset += len(chunk)
+                    for line in cursor.lines(chunk):
+                        cursor.parser.parse(line, self.started_at, None)
+        except OSError:
+            return None
+        self._cursors[identity] = cursor
+        return cursor.parser.key
 
     def _files(self):
         try:

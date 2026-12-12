@@ -2,7 +2,7 @@
 
 APWorld de [Archipelago](https://archipelago.gg/) para **World of Warcraft Retail: Midnight, Mythic+ Season 2**. Se juega en WoW y los checks se envían desde **JyroPielago MidnightS2**. Recibir un `Dungeon Permit` desbloquea esa mazmorra según las reglas de la sesión.
 
-- [Descargas de la versión v0.5.2](https://github.com/jyrocchi/archiwow-midnight-m-plus/releases/tag/v0.5.2)
+- [Descargas de la versión v0.5.3](https://github.com/jyrocchi/archiwow-midnight-m-plus/releases/tag/v0.5.3)
 - APWorld y cliente JyroPielago MidnightS2: [`dist/wowmidnights2.apworld`](dist/wowmidnights2.apworld)
 - Game ID: `WoWMidnightS2`
 - YAML de prueba: [`examples/warlock_any_spec.yaml`](examples/warlock_any_spec.yaml)
@@ -98,9 +98,11 @@ Si te reconectas en mitad de una key, `/apwow` recupera los bosses y las fuerzas
 
 ## Combat Log en vivo
 
-1. Abre **JyroPielago MidnightS2 → Combat Log**. Con **Browse…**, elige la carpeta de WoW, `_retail_` o `Logs`. El cliente detecta el `WoWCombatLog*.txt` más reciente y cambia automáticamente si WoW crea otro. Para enviar checks, conecta tu slot y selecciona **Auto: on**; **Auto: off** solo muestra el diagnóstico.
-2. Pulsa **Browse…** o escribe la ruta de WoW Retail (`World of Warcraft`, `_retail_` o `_retail_/Logs`). Pulsa **Start** antes de entrar en la mazmorra para captar la cabecera. Habilita **Advanced Combat Logging** en WoW; si Raider.IO no registra automáticamente, activa `/combatlog` manualmente.
-3. El diagnóstico muestra los eventos, la hora de lectura y el retraso. Pulsa **Stop** para detener el lector.
+1. Abre **JyroPielago MidnightS2 → Combat Log**. Con **Browse…**, elige la carpeta de WoW, `_retail_` o `Logs`. También puedes escribir la ruta y pulsar Enter. El lector empieza al seleccionar la carpeta, sigue el `WoWCombatLog*.txt` más reciente y vuelve a iniciarse al abrir el cliente.
+2. Habilita **Advanced Combat Logging** en WoW; si Raider.IO no registra automáticamente, activa `/combatlog` manualmente. Conecta tu slot y activa **Auto: on** para enviar checks. La preferencia queda guardada. El cliente debe estar abierto y conectado al slot antes de iniciar cada key.
+3. Cambia a **Auto: off** para seguir leyendo el log sin enviar checks nuevos. La pestaña muestra los eventos, la hora de lectura, el retraso y por qué no se pudo enviar un check en modo Auto.
+
+Si abres el lector con una key en curso, puede recuperar el ID y el nivel de los últimos 64 MiB del log actual. Ese historial solo aporta contexto al diagnóstico: para enviar checks de esa run, importa el reporte de `/apwow` desde **Journey**.
 
 Para abrir el cliente con el lector ya activo y el envío automático habilitado, puedes pasar `--combat-log-auto-folder "C:\ruta\World of Warcraft\_retail_"` entre sus argumentos, después del `--` del Launcher.
 

@@ -1,6 +1,7 @@
 """Combat Log tab for JyroPielago MidnightS2."""
 
 import asyncio
+import logging
 import sys
 from collections import deque
 from datetime import datetime, timezone
@@ -22,6 +23,7 @@ from .logic.tracker import spec_label
 SPEC_NAMES = {number: spec_label(spec) for spec, number in WOW_IDS["specializations"].items()}
 MAX_ROWS = 1000
 PICKER_TITLE = "Select the World of Warcraft Retail or Logs folder"
+logger = logging.getLogger(__name__)
 
 
 def _open_windows_logs_folder(directory, owner):
@@ -99,30 +101,32 @@ def _diagnostic_row(event):
 
 
 class CombatLogView(BoxLayout):
-    def __init__(self, ctx):
+    def __init__(self, ctx, config):
         super().__init__(orientation="vertical", spacing=dp(6), padding=dp(8))
         self.ctx = ctx
+        self.config = config
         self._task = None
         self._rows = deque(maxlen=MAX_ROWS)
         self._total = 0
 
         controls = BoxLayout(size_hint_y=None, height=dp(38), spacing=dp(6))
-        self.folder = TextInput(hint_text="World of Warcraft Retail folder", multiline=False)
+        self.folder = TextInput(text=config.get("combat-log", "folder"),
+                                hint_text="World of Warcraft Retail folder", multiline=False)
         self.browse = Button(text="Browse…", size_hint_x=None, width=dp(90))
         self.auto = ToggleButton(text="Auto: off", size_hint_x=None, width=dp(92))
-        self.toggle = Button(text="Start", size_hint_x=None, width=dp(80))
-        for widget in (self.folder, self.browse, self.auto, self.toggle):
+        for widget in (self.folder, self.browse, self.auto):
             controls.add_widget(widget)
         self.add_widget(controls)
-        self.status = Label(text="Local diagnostics only. Start before the keystone begins.",
+        self.status = Label(text="Choose your WoW folder. Enable Auto to send eligible checks.",
                             size_hint_y=None, height=dp(62), halign="left", valign="middle")
         self.status.bind(size=lambda widget, size: setattr(widget, "text_size", size))
         self.add_widget(self.status)
         self.output = TextInput(readonly=True)
         self.add_widget(self.output)
         self.browse.bind(on_release=self._browse)
+        self.folder.bind(on_text_validate=self._use_selected_folder)
         self.auto.bind(state=lambda button, state: setattr(button, "text", "Auto: on" if state == "down" else "Auto: off"))
-        self.toggle.bind(on_release=self._toggle)
+        self.auto.bind(on_release=self._change_mode)
 
     def _browse(self, *_):
         owner = None
@@ -133,7 +137,7 @@ class CombatLogView(BoxLayout):
             active_window = ctypes.windll.user32.GetActiveWindow
             active_window.restype = wintypes.HWND
             owner = active_window()
-        self.browse.disabled = self.toggle.disabled = True
+        self.browse.disabled = self.folder.disabled = self.auto.disabled = True
         asyncio.create_task(self._pick_logs_folder(owner))
 
     async def _pick_logs_folder(self, owner):
@@ -149,36 +153,43 @@ class CombatLogView(BoxLayout):
                 selected = await asyncio.to_thread(open_directory, PICKER_TITLE, directory)
             if selected:
                 self.folder.text = str(resolve_logs_folder(selected))
-                self.status.text = "Ready to find the latest Combat Log. Start before the keystone begins."
+                self._use_selected_folder()
         except Exception as error:
             self.status.text = f"Combat Log: {error}"
         finally:
-            self.browse.disabled = self._task is not None
-            self.toggle.disabled = False
+            self.browse.disabled = self.folder.disabled = self._task is not None and self.auto.state == "down"
+            self.auto.disabled = False
 
-    def _set_running(self, running):
-        self.toggle.text = "Stop" if running else "Start"
-        self.folder.disabled = self.browse.disabled = self.auto.disabled = running
+    def _use_selected_folder(self, *_):
+        self.start(self.folder.text, auto_send=self.auto.state == "down", remember=True)
 
-    def _toggle(self, *_):
-        if self._task is not None:
-            self.stop()
-        else:
-            self.start(self.folder.text, auto_send=self.auto.state == "down")
+    def _change_mode(self, *_):
+        if not self.folder.text.strip():
+            self.auto.state = "normal"
+            self.status.text = "Choose your WoW folder before enabling Auto."
+            return
+        if self.auto.state == "normal":
+            self._save_preferences(self.config.get("combat-log", "folder"), auto_send=False)
+        self._use_selected_folder()
 
-    def start(self, selection, *, auto_send):
+    def _save_preferences(self, folder, *, auto_send):
+        self.config.set("combat-log", "folder", folder)
+        self.config.set("combat-log", "auto_start", "1" if auto_send else "0")
+        if not self.config.write():
+            logger.warning("Could not save the Combat Log startup preferences.")
+
+    def start(self, selection, *, auto_send, remember=False):
+        self.stop()
         self.folder.text = selection
         self.auto.state = "down" if auto_send else "normal"
-        self._set_running(True)
-        self.status.text = "Opening diagnostic session…"
-        self._task = asyncio.create_task(self._watch(selection, auto_send))
+        self.folder.disabled = self.browse.disabled = auto_send
+        self.status.text = "Opening Combat Log…"
+        self._task = asyncio.create_task(self._watch(selection, auto_send, remember))
 
     def stop(self, *_):
         if self._task is not None:
             self._task.cancel()
             self._task = None
-            self._set_running(False)
-            self.status.text = f"Stopped. Showing {len(self._rows)}/{self._total} diagnostic rows."
 
     def _observe_access(self, checks):
         scope = self.ctx.wow_live_scope()
@@ -189,16 +200,28 @@ class CombatLogView(BoxLayout):
                               datetime.now(timezone.utc))
         return scope
 
-    async def _watch(self, selection, auto_send):
+    async def _watch(self, selection, auto_send, remember):
         try:
             checks = CombatLogChecks()
             deferred = {}
             if auto_send:
                 self._observe_access(checks)
             provider = await asyncio.to_thread(CombatLogProvider, selection)
+            if remember:
+                self.folder.text = str(provider.folder)
+                self._save_preferences(self.folder.text, auto_send=auto_send)
             self._rows.clear()
             self._total = 0
             self.output.text = ""
+            if provider.recovered_key:
+                instance, dungeon, level = provider.recovered_key
+                message = f"Key already in progress: Dungeon ID {dungeon} · Instance ID {instance} · +{level}."
+                if auto_send:
+                    message += f"\nAuto did not observe the key start. Use {import_run_label} for this run."
+                self._rows.append(message)
+                self._total = 1
+                self.output.text = message
+                self.output.cursor = self.output.get_cursor_from_index(len(message))
             while True:
                 scope = self._observe_access(checks) if auto_send else None
                 events, errors = await asyncio.to_thread(provider.poll)
@@ -207,6 +230,8 @@ class CombatLogView(BoxLayout):
                     for event in events:
                         if report := checks.consume(event):
                             deferred[report] = None
+                        elif checks.diagnostic:
+                            rows.append(f"Auto: {checks.diagnostic}")
                         elif key_result(event) in {"timed", "overtime"}:
                             rows.append(f"Auto: could not validate this run for the slot. Use {import_run_label}.")
                     scope = self.ctx.wow_live_scope() if scope else None
@@ -235,6 +260,8 @@ class CombatLogView(BoxLayout):
                 if auto_send:
                     self.status.text += (f" · Auto on ({len(deferred)} waiting)"
                                          if scope else " · Auto waiting for an eligible slot")
+                else:
+                    self.status.text += " · Auto off: diagnostics only"
                 if errors:
                     self.status.text += f"\nRead error (retrying): {errors[0]}"
                 await asyncio.sleep(0.5)
@@ -243,4 +270,4 @@ class CombatLogView(BoxLayout):
         finally:
             if self._task is asyncio.current_task():
                 self._task = None
-                self._set_running(False)
+                self.folder.disabled = self.browse.disabled = False

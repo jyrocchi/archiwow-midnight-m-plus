@@ -2,8 +2,11 @@ from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from os import utime
 
+import pytest
+
 from logic.combat_checks import CombatLogChecks, key_result
 from logic.combat_log import CombatLogProvider
+from logic.run_import import suggested_checks
 
 
 HEADER = "COMBAT_LOG_VERSION,22,ADVANCED_LOG_ENABLED,1,BUILD_VERSION,12.1.7,PROJECT_ID,1"
@@ -83,7 +86,7 @@ def test_live_tail_skips_history_and_handles_splits_rotation_and_truncation(tmp_
     future = datetime.now(timezone.utc) + timedelta(seconds=2)
     archived.write_bytes(line(ZONE, future, "0"))
     utime(archived, (1, 1))
-    initial.write_bytes(line(START, future, "0") + b"unfinished historical")
+    initial.write_bytes(line(ZONE, future, "0") + b"unfinished historical")
     provider = CombatLogProvider(str(logs))
     assert provider.latest_log == initial
     append(archived, line(ZONE, future, "0"))
@@ -116,6 +119,69 @@ def test_live_tail_skips_history_and_handles_splits_rotation_and_truncation(tmp_
     events, _ = provider.poll()
     assert len(events) == 1 and events[0].dungeon_id is None
     assert "no matching start" in events[0].detail
+
+
+@pytest.mark.parametrize("initial_header", [True, False])
+def test_nalorakk_blood_dk_survives_repeated_or_late_header(tmp_path, initial_header):
+    logs = tmp_path / "Logs"
+    logs.mkdir()
+    provider = CombatLogProvider(str(logs))
+    stamp = provider.started_at + timedelta(seconds=2)
+    stats = "1,265,622,44483,3402,0,0,0,0,861,861,861,24,0,682,682,682,111,920,685,685,685,1179"
+    payloads = (
+        'CHALLENGE_MODE_START,"Den of Nalorakk",2825,586,9,[162,10,9]',
+        f"COMBATANT_INFO,Player-1234-ABBCCD,{stats},250,[(1,2,3)],()",
+        HEADER,
+        'ZONE_CHANGE,2825,"Den of Nalorakk",8',
+        'SPELL_HEAL,Player-1234-ABBCCD,"Local",0x511,0x0,Player-1234-ABBCCD,"Local",0x511,0x0,42,"Heal",0x2',
+        'ENCOUNTER_START,3207,"The Hoardmonger",8,5,2825',
+        'ENCOUNTER_END,3207,"The Hoardmonger",8,5,1,218163',
+        "CHALLENGE_MODE_END,2825,1,9,1342231,331.284546,3677.304199",
+    )
+    data = line(HEADER, stamp - timedelta(seconds=1), "0") if initial_header else b""
+    data += b"".join(line(payload, stamp, "0") for payload in payloads)
+    append(logs / "WoWCombatLog.txt", data)
+    events, errors = provider.poll()
+    assert not errors
+
+    scope = tmp_path / "slot.json"
+    checks = CombatLogChecks()
+    checks.observe_access(scope, {"den_of_nalorakk"}, {"death_knight_blood"}, 2, provider.started_at)
+    reports = [report for event in events if (report := checks.consume(event))]
+    [(reported_scope, run), (completed_scope, completed_run)] = reports
+    assert reported_scope == completed_scope == scope
+    assert run.level == 9 and run.result == "partial"
+    assert suggested_checks(run) == ["Den of Nalorakk - Defeat The Hoardmonger"]
+    assert completed_run.result == "timed"
+
+    checks.observe_access(scope, {"den_of_nalorakk"}, {"death_knight_blood"}, 10, provider.started_at)
+    start = next(event for event in events if event.name == "CHALLENGE_MODE_START")
+    assert checks.consume(start) is None
+    assert checks.diagnostic == "This slot requires a keystone of +10 or higher."
+
+
+def test_starting_reader_mid_boss_recovers_ids_without_arming_auto(tmp_path):
+    logs = tmp_path / "Logs"
+    logs.mkdir()
+    path = logs / "WoWCombatLog.txt"
+    earlier = datetime.now(timezone.utc) - timedelta(minutes=2)
+    path.write_bytes(b"".join(line(payload, earlier, "0") for payload in (
+        'CHALLENGE_MODE_START,"Den of Nalorakk",2825,586,10,[162,10,9]',
+        HEADER,
+        'ENCOUNTER_START,3207,"The Hoardmonger",8,5,2825',
+    )))
+    provider = CombatLogProvider(str(logs))
+    assert provider.recovered_key == (2825, 586, 10)
+    assert provider.poll() == ([], [])
+
+    append(path, line('ENCOUNTER_END,3207,"The Hoardmonger",8,5,1,139472', provider.started_at, "0"))
+    [kill], errors = provider.poll()
+    assert not errors
+    assert (kill.dungeon_id, kill.key_level, kill.matched_encounter) == (586, 10, True)
+    checks = CombatLogChecks()
+    checks.observe_access(tmp_path / "slot.json", {"den_of_nalorakk"}, {"death_knight_blood"}, 2, provider.started_at)
+    assert checks.consume(kill) is None
+    assert checks.diagnostic == "Boss kill seen, but no eligible keystone start was recorded."
 
 
 def test_unsupported_version_and_empty_end(tmp_path):

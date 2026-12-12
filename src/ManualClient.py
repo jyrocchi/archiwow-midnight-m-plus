@@ -652,7 +652,7 @@ class ManualContext(SuperContext):
 
                 self.build_tracker_and_locations_table()
 
-                combat_log_view = CombatLogView(self.ctx)
+                combat_log_view = CombatLogView(self.ctx, self.config)
                 combat_log_tab = self.add_client_tab("Combat Log", combat_log_view)
                 self.bind(on_stop=combat_log_view.stop)
                 if self.ctx.combat_log_auto_folder:
@@ -660,6 +660,9 @@ class ManualContext(SuperContext):
                         combat_log_tab.on_release()
                         combat_log_view.start(self.ctx.combat_log_auto_folder, auto_send=True)
                     Clock.schedule_once(start_combat_log)
+                elif combat_log_view.folder.text:
+                    auto_start = self.config.get("combat-log", "auto_start") == "1"
+                    Clock.schedule_once(lambda _: combat_log_view.start(combat_log_view.folder.text, auto_send=auto_start))
 
                 return self.container
 
@@ -676,6 +679,7 @@ class ManualContext(SuperContext):
                 config.setdefaults("universal-tracker", {
                     "block_unreachable_location_press": "Yes"
                 })
+                config.setdefaults("combat-log", {"folder": "", "auto_start": "0"})
 
             def build_settings(self, settings: Settings):
                 super().build_settings(settings)
