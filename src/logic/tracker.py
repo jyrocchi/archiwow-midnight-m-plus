@@ -27,19 +27,29 @@ def spec_label(spec_id):
     return f"{spec['name']} {CLASSES[spec['class_id']]['name']}"
 
 
-def dungeon_goal_complete(dungeon_id, specs, timed, all_specs):
+def checked_timed_dungeons(location_ids, checked):
+    return {
+        dungeon_id for dungeon_id, dungeon in DUNGEONS.items()
+        if location_ids.get(f"{dungeon['name']} - Keystone Timed") in checked
+    }
+
+
+def dungeon_goal_complete(dungeon_id, specs, timed, all_specs, *, checked_timed=False):
+    if checked_timed and (not all_specs or len(specs) == 1):
+        return bool(specs)
     recorded = ((dungeon_id, spec) in timed for spec in specs)
     return bool(specs) and (all(recorded) if all_specs else any(recorded))
 
 
-def goal_ready(slot_data, permits, timed, unlocked_specs):
+def goal_ready(slot_data, permits, timed, unlocked_specs, *, server_timed=()):
     selected = enabled_specs(slot_data)
     usable = tuple(spec for spec in selected if spec in unlocked_specs)
     all_specs = bool(slot_data.get("victory_requirement"))
     if all_specs and usable != selected:
         return False
     return set(PERMITS.values()) <= permits and all(
-        dungeon_goal_complete(dungeon, usable, timed, all_specs) for dungeon in DUNGEONS
+        dungeon_goal_complete(dungeon, usable, timed, all_specs, checked_timed=dungeon in server_timed)
+        for dungeon in DUNGEONS
     )
 
 
@@ -60,6 +70,7 @@ def build_tracker(slot_data, locations, checked, permits, timed, victory_sent=Fa
     unlocked_classes = {SPECIALIZATIONS[spec]["class_id"] for spec in unlocked_specs}
     all_specs = bool(slot_data.get("victory_requirement"))
     level = slot_data.get("goal_difficulty", 10)
+    server_timed = checked_timed_dungeons({location["name"]: address for address, location in locations.items()}, checked)
     if all_specs:
         goal_text = "all selected specs"
     elif len(specs) == 1:
@@ -125,15 +136,18 @@ def build_tracker(slot_data, locations, checked, permits, timed, victory_sent=Fa
             *class_rows,
         ]))
 
-        complete = dungeon_goal_complete(dungeon_id, specs, timed, all_specs)
+        checked_timed = dungeon_id in server_timed
+        complete = dungeon_goal_complete(dungeon_id, specs, timed, all_specs, checked_timed=checked_timed)
         completed_goals += complete
         spec_rows = []
         for spec in specs:
-            recorded = (dungeon_id, spec) in timed
+            recorded = (dungeon_id, spec) in timed or (checked_timed and len(specs) == 1)
             can_use = unlocked and spec in unlocked_specs
             spec_rows.append(Row(
                 f"timed:{dungeon_id}:{spec}", spec_label(spec), DONE if recorded else AVAILABLE if can_use else LOCKED,
             ))
+        if complete and checked_timed and not any(row.status == DONE for row in spec_rows):
+            spec_rows.insert(0, Row(f"timed:{dungeon_id}:server", "Keystone Timed (spec not recorded)", DONE))
         goal_rows.append(Row(f"goal:{dungeon_id}", f"{name} ({goal_text})", DONE if complete else status, spec_rows))
 
     classes = []
@@ -146,7 +160,7 @@ def build_tracker(slot_data, locations, checked, permits, timed, victory_sent=Fa
         ]
         classes.append(Row(f"class:{class_id}", entry["name"], class_status, children))
 
-    victory_ready = not victory_sent and goal_ready(slot_data, permits, timed, unlocked_specs)
+    victory_ready = not victory_sent and goal_ready(slot_data, permits, timed, unlocked_specs, server_timed=server_timed)
     goal_label = f"Goal: {'All Specs' if all_specs else 'Any Spec'} +{level} ({completed_goals}/{len(DUNGEONS)})"
     if victory_sent:
         goal_label += " — Complete"

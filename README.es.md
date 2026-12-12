@@ -75,7 +75,7 @@ El nombre `Headpat!` se usa en las seeds nuevas. Las ya generadas mantienen el n
 
 Al confirmar la victoria, el servidor libera las recompensas pendientes con `release_mode: auto`. Con `goal` o `enabled`, el cliente solicita la liberación automáticamente. Si el anfitrión la desactivó, la victoria se registra y los checks restantes siguen pendientes.
 
-El panel **Goal** muestra las keys terminadas a tiempo. El cliente guarda ese progreso en este equipo, por dirección del servidor, seed y slot. Para una partida nueva de la misma seed con un registro independiente, usa otra dirección o puerto.
+El panel **Goal** muestra las keys terminadas a tiempo. **Any Spec** también cuenta los checks `Keystone Timed` ya confirmados por Archipelago. El cliente guarda localmente las keys con su especialización, por dirección del servidor, seed y slot. Para una partida nueva de la misma seed con un registro independiente, usa otra dirección o puerto.
 
 El cliente comprueba los permisos de mazmorra y especialización al registrar checks; esta restricción también se aplica a `/send`.
 

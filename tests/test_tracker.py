@@ -1,7 +1,7 @@
 from generate_catalog import generate_tables
 from logic.catalog import DUNGEONS, PERMITS
 from logic.timed_store import load_runs, review_file, save_runs
-from logic.tracker import AVAILABLE, DONE, LOCKED, build_tracker, goal_ready
+from logic.tracker import AVAILABLE, DONE, LOCKED, build_tracker, checked_timed_dungeons, goal_ready
 
 SPECS = ["warlock_affliction", "warlock_demonology", "warlock_destruction"]
 
@@ -54,6 +54,39 @@ def test_goal_is_reportable_only_with_all_permits_and_qualifying_specs():
     assert not ready
     assert right[0].label.endswith("(8/8) — Complete")
     assert all(row.key != "victory" for row in right)
+
+
+def test_goal_recovers_server_timed_checks_without_guessing_specializations():
+    locations = {
+        location["id"]: location for location in generate_tables()["locations"]
+        if location["name"].endswith((" - Keystone Timed", " - Keystone Completed"))
+    }
+    location_ids = {entry["name"]: address for address, entry in locations.items()}
+    checked = {location_ids["Murder Row - Keystone Timed"], location_ids["Ruby Life Pools - Keystone Completed"]}
+    server_timed = checked_timed_dungeons(location_ids, checked)
+    assert server_timed == {"murder_row"}
+    permits = set(PERMITS.values())
+    timed = {(dungeon, SPECS[0]) for dungeon in DUNGEONS if dungeon != "murder_row"}
+    options = {"selected_specializations": [SPECS[0]], "goal_difficulty": 2}
+    _, right, ready = build_tracker(options, locations, checked, permits, set())
+    goals = {row.key: row for row in right}
+    assert goals["goal-heading"].label == "Goal: Any Spec +2 (1/8)"
+    assert goals["goal:murder_row"].children[0].status == DONE
+    assert goals["goal:ruby_life_pools"].status == AVAILABLE
+    assert not ready
+    assert goal_ready(options, permits, timed, {SPECS[0]}, server_timed=server_timed)
+
+    options["selected_specializations"] = SPECS
+    _, right, ready = build_tracker(options, locations, checked, permits, timed)
+    assert ready
+    murder = next(row for row in right if row.key == "goal:murder_row")
+    assert murder.children[0].label == "Keystone Timed (spec not recorded)"
+    assert all(row.status == AVAILABLE for row in murder.children[1:])
+
+    options["victory_requirement"] = 1
+    _, _, ready = build_tracker(options, locations, checked, permits, timed)
+    assert not ready
+    assert not goal_ready(options, permits, timed, set(SPECS), server_timed=server_timed)
 
 
 def test_timed_runs_are_persisted_separately_for_each_session(tmp_path):

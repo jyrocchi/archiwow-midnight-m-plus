@@ -29,7 +29,7 @@ from .logic.catalog import (
 from .logic.permits import permit_error
 from .logic.run_import import Run, parse_run, suggested_checks
 from .logic.timed_store import load_runs, review_file, save_entries, save_runs
-from .logic.tracker import build_tracker, enabled_specs, goal_ready, spec_label
+from .logic.tracker import build_tracker, checked_timed_dungeons, enabled_specs, goal_ready, spec_label
 
 tracker_loaded = False
 try:
@@ -340,6 +340,7 @@ class ManualContext(SuperContext):
             status_key = f"_read_client_status_{self.team}_{self.slot}"
             if self.stored_data.get(status_key) is None or not goal_ready(
                 self.wow_slot_data, self.received_dungeon_permits(), self.wow_timed, self.available_specializations(),
+                server_timed=checked_timed_dungeons(self.location_names_to_id, self.checked_locations),
             ):
                 return
             message = {"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}
