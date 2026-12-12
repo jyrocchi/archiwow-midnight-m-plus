@@ -16,6 +16,9 @@ An [Archipelago](https://archipelago.gg/) world for **World of Warcraft Retail: 
 ### Automatic tracking with Combat Log
 
 1. In WoW, enable **Advanced Combat Logging**. Use `/combatlog` to start logging if another addon is not already doing so.
+
+   **Note:** You can skip this step if you have an addon such as Raider.IO that runs `/combatlog` automatically.
+
 2. In **JyroPielago → Combat Log**, click **Browse…** and select the WoW installation, `_retail_`, or `Logs` folder. You can also paste the path and press Enter. The reader follows the latest `WoWCombatLog*.txt` and remembers the folder when you reopen the client.
 3. While connected to your slot, switch to **Auto: on** before the keystone starts. The client remembers this setting. **Auto: off** still shows log events without sending new checks.
 

@@ -62,8 +62,12 @@ Si te reconectas en mitad de una key, `/apwow` recupera los bosses y las fuerzas
 ## Combat Log en vivo
 
 1. Abre **JyroPielago MidnightS2 → Combat Log**. Con **Browse…**, elige la carpeta de WoW, `_retail_` o `Logs`. También puedes escribir la ruta y pulsar Enter. El lector empieza al seleccionar la carpeta, sigue el `WoWCombatLog*.txt` más reciente y vuelve a iniciarse al abrir el cliente.
-2. Habilita **Advanced Combat Logging** en WoW; si Raider.IO no registra automáticamente, activa `/combatlog` manualmente. Conecta tu slot y activa **Auto: on** para enviar checks. La preferencia queda guardada. El cliente debe estar abierto y conectado al slot antes de iniciar cada key.
-3. Cambia a **Auto: off** para seguir leyendo el log sin enviar checks nuevos. La pestaña muestra los eventos, la hora de lectura, el retraso y por qué no se pudo enviar un check en modo Auto.
+2. Habilita **Advanced Combat Logging** en WoW. Usa `/combatlog` para iniciar el registro si ningún addon lo está haciendo.
+
+   **Nota:** Puedes ignorar este paso si tienes instalado un addon que activa `/combatlog` automáticamente, como Raider.IO.
+
+3. Conecta tu slot y activa **Auto: on** para enviar checks. La preferencia queda guardada. El cliente debe estar abierto y conectado al slot antes de iniciar cada key.
+4. Cambia a **Auto: off** para seguir leyendo el log sin enviar checks nuevos. La pestaña muestra los eventos, la hora de lectura, el retraso y por qué no se pudo enviar un check en modo Auto.
 
 Si abres el lector con una key en curso, puede recuperar el ID y el nivel de los últimos 64 MiB del log actual. Ese historial solo aporta contexto al diagnóstico: para enviar checks de esa run, importa el reporte de `/apwow` desde **Journey**.
 
