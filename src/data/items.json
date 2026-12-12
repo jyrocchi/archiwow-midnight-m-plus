@@ -360,6 +360,846 @@
     "count": 1
   },
   {
+    "id": 200,
+    "name": "Spell Permit: Mind Freeze",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 201,
+    "name": "Spell Permit: Disrupt",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 202,
+    "name": "Spell Permit: Sigil of Silence",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 203,
+    "name": "Spell Permit: Skull Bash",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 204,
+    "name": "Spell Permit: Solar Beam",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 205,
+    "name": "Spell Permit: Quell",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 206,
+    "name": "Spell Permit: Counter Shot",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 207,
+    "name": "Spell Permit: Muzzle",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 208,
+    "name": "Spell Permit: Wailing Arrow",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 209,
+    "name": "Spell Permit: Counterspell",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 210,
+    "name": "Spell Permit: Spear Hand Strike",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 211,
+    "name": "Spell Permit: Rebuke",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 212,
+    "name": "Spell Permit: Avenger's Shield / Divine Toll",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 213,
+    "name": "Spell Permit: Silence",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 214,
+    "name": "Spell Permit: Kick",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 215,
+    "name": "Spell Permit: Wind Shear",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 216,
+    "name": "Spell Permit: Spell Lock",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 217,
+    "name": "Spell Permit: Axe Toss",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 218,
+    "name": "Spell Permit: Pummel",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 219,
+    "name": "Spell Permit: Disrupting Shout",
+    "category": [
+      "Spell Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 220,
+    "name": "Spell Permit: Death's Advance / Death Charge",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 221,
+    "name": "Spell Permit: Wraith Walk",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 222,
+    "name": "Spell Permit: Fel Rush",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 223,
+    "name": "Spell Permit: Infernal Strike",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 224,
+    "name": "Spell Permit: Shift",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 225,
+    "name": "Spell Permit: Vengeful Retreat",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 226,
+    "name": "Spell Permit: Dash / Tiger Dash",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 227,
+    "name": "Spell Permit: Wild Charge",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 228,
+    "name": "Spell Permit: Stampeding Roar",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 229,
+    "name": "Spell Permit: Hover / Warp",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 230,
+    "name": "Spell Permit: Rescue",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 231,
+    "name": "Spell Permit: Zephyr",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 232,
+    "name": "Spell Permit: Disengage",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 233,
+    "name": "Spell Permit: Aspect of the Cheetah",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 234,
+    "name": "Spell Permit: Harpoon",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 235,
+    "name": "Spell Permit: Blink / Shimmer",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 236,
+    "name": "Spell Permit: Alter Time",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 237,
+    "name": "Spell Permit: Roll / Chi Torpedo",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 238,
+    "name": "Spell Permit: Tiger's Lust",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 239,
+    "name": "Spell Permit: Transcendence: Transfer",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 240,
+    "name": "Spell Permit: Flying Serpent Kick",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 241,
+    "name": "Spell Permit: Divine Steed",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 242,
+    "name": "Spell Permit: Blessing of Freedom",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 243,
+    "name": "Spell Permit: Angelic Feather",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 244,
+    "name": "Spell Permit: Sprint",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 245,
+    "name": "Spell Permit: Shadowstep",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 246,
+    "name": "Spell Permit: Grappling Hook",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 247,
+    "name": "Spell Permit: Gust of Wind / Spirit Walk",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 248,
+    "name": "Spell Permit: Wind Rush Totem",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 249,
+    "name": "Spell Permit: Feral Lunge",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 250,
+    "name": "Spell Permit: Burning Rush",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 251,
+    "name": "Spell Permit: Demonic Circle: Teleport",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 252,
+    "name": "Spell Permit: Demonic Gateway",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 253,
+    "name": "Spell Permit: Charge",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 254,
+    "name": "Spell Permit: Heroic Leap",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 255,
+    "name": "Spell Permit: Intervene",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 256,
+    "name": "Spell Permit: Piercing Howl",
+    "category": [
+      "Movement Permits"
+    ],
+    "count": 1
+  },
+  {
+    "id": 257,
+    "name": "Spell Permit: Asphyxiate",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 258,
+    "name": "Spell Permit: Blinding Sleet",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 259,
+    "name": "Spell Permit: Chaos Nova / Void Nova",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 260,
+    "name": "Spell Permit: Imprison",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 261,
+    "name": "Spell Permit: Sigil of Misery",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 262,
+    "name": "Spell Permit: Mighty Bash",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 263,
+    "name": "Spell Permit: Maim",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 264,
+    "name": "Spell Permit: Incapacitating Roar",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 265,
+    "name": "Spell Permit: Hibernate",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 266,
+    "name": "Spell Permit: Cyclone",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 268,
+    "name": "Spell Permit: Sleep Walk",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 269,
+    "name": "Spell Permit: Intimidation",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 270,
+    "name": "Spell Permit: Binding Shot",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 271,
+    "name": "Spell Permit: Freezing Trap",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 272,
+    "name": "Spell Permit: Polymorph",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 273,
+    "name": "Spell Permit: Mass Polymorph",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 274,
+    "name": "Spell Permit: Ring of Frost",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 275,
+    "name": "Spell Permit: Dragon's Breath",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 276,
+    "name": "Spell Permit: Supernova",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 277,
+    "name": "Spell Permit: Leg Sweep",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 278,
+    "name": "Spell Permit: Paralysis",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 279,
+    "name": "Spell Permit: Song of Chi-Ji",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 280,
+    "name": "Spell Permit: Hammer of Justice",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 281,
+    "name": "Spell Permit: Blinding Light",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 282,
+    "name": "Spell Permit: Holy Word: Chastise",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 283,
+    "name": "Spell Permit: Shackle Horror",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 284,
+    "name": "Spell Permit: Psychic Scream",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 285,
+    "name": "Spell Permit: Cheap Shot",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 286,
+    "name": "Spell Permit: Kidney Shot",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 288,
+    "name": "Spell Permit: Gouge",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 289,
+    "name": "Spell Permit: Blind",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 290,
+    "name": "Spell Permit: Capacitor Totem",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 291,
+    "name": "Spell Permit: Hex",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 292,
+    "name": "Spell Permit: Thunderstorm",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 293,
+    "name": "Spell Permit: Shadowfury",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 294,
+    "name": "Spell Permit: Mortal Coil",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 295,
+    "name": "Spell Permit: Seduction / Mesmerize",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 296,
+    "name": "Spell Permit: Fear",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 297,
+    "name": "Spell Permit: Howl of Terror",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 298,
+    "name": "Spell Permit: Storm Bolt",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 299,
+    "name": "Spell Permit: Shockwave",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 300,
+    "name": "Spell Permit: Intimidating Shout",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 301,
+    "name": "Spell Permit: Death Grip",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 302,
+    "name": "Spell Permit: Gorefiend's Grasp",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 303,
+    "name": "Spell Permit: Abomination Limb",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 304,
+    "name": "Spell Permit: Ring of Peace",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 305,
+    "name": "Spell Permit: Ursol's Vortex",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
+    "id": 306,
+    "name": "Spell Permit: Typhoon",
+    "category": [
+      "CC"
+    ],
+    "count": 1
+  },
+  {
     "id": 1001,
     "name": "Dungeon Permit: Altar of Fangs",
     "category": [

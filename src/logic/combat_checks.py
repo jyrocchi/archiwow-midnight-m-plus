@@ -1,10 +1,11 @@
 """Validate live keystone evidence before offering it to the existing check engine."""
 
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from .catalog import WOW_IDS
+from .catalog import SPELL_PERMITS, SPELL_PERMIT_SPECS, WOW_IDS
 from .run_import import MAP_IDS, SPEC_IDS, Run
 
 
@@ -23,9 +24,11 @@ class ActiveKey:
     dungeon: str
     scope: Path
     allowed_specs: set[str]
+    spell_unlocked_at: dict[str, datetime | None]
     spec: str | None = None
     bosses: set[int] = field(default_factory=set)
     reported_bosses: frozenset[int] = frozenset()
+    spell_failures: dict[str, str] = field(default_factory=dict)
 
 
 class CombatLogChecks:
@@ -34,18 +37,77 @@ class CombatLogChecks:
         self.active = {}
         self.permit_times = {}
         self.spec_times = {}
+        self.spell_receipts = {}
+        self.spell_notices = []
         self.diagnostic = None
 
-    def observe_access(self, scope, dungeons, specs, level, observed_at):
+    def observe_access(self, scope, dungeons, specs, level, observed_at, *, spell_receipts=None):
         if self.scope != scope:
             self.permit_times.clear()
             self.spec_times.clear()
+            if scope is not None:
+                self.active = {stream: key for stream, key in self.active.items() if key.scope == scope}
+        if scope is not None:
+            self.spell_receipts = dict(spell_receipts or {})
         self.scope = scope
         self.level = level
         self.permit_times = {key: self.permit_times.get(key, observed_at) for key in dungeons}
         self.spec_times = {key: self.spec_times.get(key, observed_at) for key in specs}
 
+    def spell_status(self):
+        if not self.spell_receipts or self.scope is None:
+            return None
+        active = max(self.active.values(), key=lambda key: key.start.event_at, default=None)
+        states = {}
+        for key, received_at in self.spell_receipts.items():
+            if active and active.spec is not None and active.spec not in SPELL_PERMIT_SPECS[key]:
+                continue
+            if received_at is None:
+                state = "locked"
+            elif active is None:
+                state = "unlocked for next key"
+            elif active.spell_unlocked_at.get(key) is None:
+                state = "pending next boss kill or key completion"
+            else:
+                state = "unlocked"
+            states[key] = state
+        if len(states) == 1:
+            key, state = next(iter(states.items()))
+            return f"{SPELL_PERMITS[key]['name']}: {state}"
+        if states:
+            return "Spell permits: " + ", ".join(f"{count} {state}" for state, count in Counter(states.values()).items())
+
+    def pending_spell_unlocks(self, scope, receipts):
+        if scope is None or scope != self.scope:
+            return frozenset()
+        active = max(self.active.values(), key=lambda key: key.start.event_at, default=None)
+        if active is None:
+            return frozenset()
+        return frozenset(
+            key for key, unlocked_at in active.spell_unlocked_at.items()
+            if unlocked_at is None and receipts.get(key) is not None
+            and (active.spec is None or active.spec in SPELL_PERMIT_SPECS[key])
+        )
+
+    def _observe_cast(self, active, event):
+        cast_at = event.event_at if event.timestamp_verified else active.start.event_at
+        for key in event.spell_permits:
+            if key not in active.spell_unlocked_at or key in active.spell_failures:
+                continue
+            unlocked_at = active.spell_unlocked_at[key]
+            if unlocked_at is not None and cast_at >= unlocked_at:
+                continue
+            name = SPELL_PERMITS[key]["name"]
+            if event.name == "SPELL_CAST_UNVERIFIED":
+                reason = f"A possible {name} cast could not be verified"
+            else:
+                reason = f"{name} used while locked"
+            active.spell_failures[key] = reason
+            if active.spec in SPELL_PERMIT_SPECS[key]:
+                self.diagnostic = f"{reason}. Remaining checks and Goal will not count for this key."
+
     def consume(self, event) -> tuple[Path, Run] | None:
+        self.spell_notices.clear()
         self.diagnostic = None
         stream = event.stream
         if event.name == "CHALLENGE_MODE_START":
@@ -64,7 +126,12 @@ class CombatLogChecks:
             elif not specs:
                 self.diagnostic = "No unlocked specialization was observed before key start."
             else:
-                self.active[stream] = ActiveKey(event, dungeon, self.scope, specs)
+                unlocked_at = {
+                    key: event.event_at if received_at is not None and received_at <= event.event_at else None
+                    for key, received_at in self.spell_receipts.items()
+                    if specs.intersection(SPELL_PERMIT_SPECS[key])
+                }
+                self.active[stream] = ActiveKey(event, dungeon, self.scope, specs, unlocked_at)
             return None
 
         active = self.active.get(stream)
@@ -88,6 +155,7 @@ class CombatLogChecks:
         if event.dungeon_id != start.dungeon_id or event.instance_id != start.instance_id:
             return None
 
+        previous_spec = active.spec
         if event.spec_id is not None and event.spec_at is not None:
             spec = SPEC_IDS.get(event.spec_id)
             if active.spec is None and start.event_at <= event.spec_at <= start.event_at + timedelta(seconds=1):
@@ -101,15 +169,31 @@ class CombatLogChecks:
                 self.diagnostic = "The local specialization no longer matches the one recorded at key start."
                 return None
 
+        self._observe_cast(active, event)
+        if killed_boss and (
+            not event.matched_encounter or event.encounter_id not in WOW_IDS["dungeons"][active.dungeon]["bosses"]
+        ):
+            self.diagnostic = "Boss kill could not be matched to a supported encounter in this key."
+            return None
+        result = key_result(event) if event.name == "CHALLENGE_MODE_END" and event.key_level == start.key_level else None
+        if killed_boss or result:
+            for key, unlocked_at in active.spell_unlocked_at.items():
+                received_at = self.spell_receipts.get(key)
+                if unlocked_at is None and received_at is not None and received_at <= event.event_at:
+                    active.spell_unlocked_at[key] = event.event_at
+                    if active.spec in SPELL_PERMIT_SPECS[key]:
+                        when = "you can now use it in this key" if killed_boss else "you can use it in your next key"
+                        self.spell_notices.append(f"{SPELL_PERMITS[key]['name']} unlocked: {when}.")
+        failure = next((reason for key, reason in active.spell_failures.items() if active.spec in SPELL_PERMIT_SPECS[key]), None)
+        if failure:
+            if self.diagnostic is None and (result or active.spec != previous_spec):
+                self.diagnostic = f"{failure}. No further checks or Goal count for this key."
+            return None
         if killed_boss:
-            if not event.matched_encounter or event.encounter_id not in WOW_IDS["dungeons"][active.dungeon]["bosses"]:
-                self.diagnostic = "Boss kill could not be matched to a supported encounter in this key."
-                return None
             active.bosses.add(event.encounter_id)
-            if active.spec is None:
+            if active.spec is None and self.diagnostic is None:
                 self.diagnostic = "Boss kill seen, but the local specialization at key start could not be verified."
 
-        result = key_result(event) if event.name == "CHALLENGE_MODE_END" and event.key_level == start.key_level else None
         bosses = frozenset(active.bosses)
         if active.spec is None or (result is None and bosses == active.reported_bosses):
             return None

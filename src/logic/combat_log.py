@@ -8,12 +8,19 @@ from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from .catalog import SPELL_PERMITS
+
 
 EVENTS = {
     b"CHALLENGE_MODE_START", b"CHALLENGE_MODE_END", b"ENCOUNTER_START", b"ENCOUNTER_END",
     b"COMBATANT_INFO", b"UNIT_DIED", b"ZONE_CHANGE", b"COMBAT_LOG_VERSION",
 }
 ACTOR_PREFIXES = (b"SPELL_", b"SWING_", b"RANGE_", b"ENVIRONMENTAL_", b"DAMAGE_")
+PERMIT_BY_SPELL_ID = {spell_id: key for key, permit in SPELL_PERMITS.items() for spell_id in permit["spell_ids"]}
+PET_SPELL_IDS = {spell_id for permit in SPELL_PERMITS.values() for spell_id in permit.get("pet_spell_ids", ())}
+TRACKED_SPELL_FIELD = re.compile(rb",(" + b"|".join(str(spell_id).encode() for spell_id in PERMIT_BY_SPELL_ID) + rb")(?=,|$)")
+PLAYER_GUID = re.compile(r"Player-[0-9]+-[0-9a-fA-F]+")
+CAST_WITH_UNREADABLE_TIME = re.compile(rb"^[^,]{0,64}(?: {2,}|\t)SPELL_CAST_SUCCESS,")
 TIMESTAMP = re.compile(
     rb"(\d{1,2})/(\d{1,2})/(\d{4}) (\d{1,2}):(\d{2}):(\d{2})\.(\d{3})([+-]?\d{1,2})?"
     rb"(?: {2,}|[ \t]*\t)"
@@ -55,6 +62,9 @@ class CombatLogEvent:
     stream: object = None
     spec_at: datetime | None = None
     matched_encounter: bool = False
+    spell_id: int | None = None
+    timestamp_verified: bool = True
+    spell_permits: tuple[str, ...] = ()
 
     @property
     def delay_ms(self) -> float:
@@ -73,18 +83,23 @@ class _RetailParser:
         self.encounter = None  # encounter ID, difficulty ID, instance ID
         self.local_guid = None
         self.specs = {}
+        self.last_key_event_at = None
 
     def parse(self, line: bytes, read_at: datetime, started_at: datetime | None) -> CombatLogEvent | None:
         if line.startswith(b"\xef\xbb\xbf"):
             line = line[3:]
         match = TIMESTAMP.match(line)
         if not match:
+            if self.key and (cast := CAST_WITH_UNREADABLE_TIME.match(line)):
+                body = line[cast.end():].rstrip(b"\r")
+                if candidates := TRACKED_SPELL_FIELD.findall(body):
+                    return self._tracked_cast(body, candidates, self.last_key_event_at, read_at, timestamp_verified=False)
             return None
         payload = line[match.end():].rstrip(b"\r")
         name, _, body = payload.partition(b",")
-        if name not in EVENTS and not (
-            self.local_guid is None and name.startswith(ACTOR_PREFIXES) and b"Player-" in body
-        ):
+        candidates = TRACKED_SPELL_FIELD.findall(body) if self.key and name == b"SPELL_CAST_SUCCESS" else ()
+        actor_candidate = self.local_guid is None and name.startswith(ACTOR_PREFIXES) and b"Player-" in body
+        if name not in EVENTS and not (candidates or actor_candidate):
             return None
         try:
             month, day, year, hour, minute, second, ms = map(int, match.groups()[:7])
@@ -95,15 +110,57 @@ class _RetailParser:
                 # A missing offset uses the host's local offset for the event date.
                 event_at = event_at.astimezone()
         except ValueError:
+            if candidates:
+                return self._tracked_cast(body, candidates, self.last_key_event_at, read_at, timestamp_verified=False)
             return None
         if started_at is not None and event_at < started_at:
             return None
         try:
-            return self._payload(name, body.decode("utf-8"), event_at, read_at)
+            if candidates:
+                event = self._tracked_cast(body, candidates, event_at, read_at)
+            else:
+                event = self._payload(name, body.decode("utf-8"), event_at, read_at)
         except (ValueError, IndexError, csv.Error):
             if name in EVENTS:
                 return CombatLogEvent(name.decode(), event_at, read_at, detail="Unrecognized or incomplete layout")
             return None
+        if event is not None and self.key:
+            self.last_key_event_at = event_at
+        return event
+
+    def _tracked_cast(self, body, candidates, event_at, read_at, *, timestamp_verified=True):
+        # The previous event anchors an unreadable timestamp in file order only.
+        if event_at is None:
+            return None
+        possible = tuple(dict.fromkeys(PERMIT_BY_SPELL_ID[int(candidate)] for candidate in candidates))
+        try:
+            fields = next(csv.reader([body.decode("utf-8", errors="replace")], strict=True))
+            identity_found = self._identify_local(fields)
+            guid = fields[0]
+            is_player = PLAYER_GUID.fullmatch(guid) is not None
+            known_local_player = is_player and guid == self.local_guid
+            flags = int(fields[2], 16) if not known_local_player else 1
+            affiliation = flags & 0xF
+            other_player = is_player and self.local_guid is not None and not known_local_player
+            spell_id = int(fields[8])
+            permit = PERMIT_BY_SPELL_ID.get(spell_id)
+            if (permit is None or other_player or affiliation in {0x2, 0x4, 0x8}
+                    or (guid.startswith(("Pet-", "Creature-", "Vehicle-")) and spell_id not in PET_SPELL_IDS)):
+                if identity_found and timestamp_verified:
+                    return self._event(b"LOCAL_PLAYER_IDENTIFIED", event_at, read_at, detail="Player GUID with Mine flag")
+                return None
+            possible = (permit,)
+            own_pet = (spell_id in PET_SPELL_IDS and guid.startswith(("Pet-", "Creature-"))
+                       and affiliation == 1 and bool(flags & 0x3000))
+            if timestamp_verified and (known_local_player or own_pet):
+                caster = "local player" if known_local_player else "local pet"
+                return self._event(b"SPELL_CAST_SUCCESS", event_at, read_at, spell_id=spell_id,
+                                   spell_permits=possible, detail=f"{SPELL_PERMITS[permit]['name']} ({caster})")
+        except (ValueError, IndexError, csv.Error):
+            pass
+        names = ", ".join(SPELL_PERMITS[key]["name"] for key in possible)
+        return self._event(b"SPELL_CAST_UNVERIFIED", event_at, read_at, timestamp_verified=timestamp_verified,
+                           spell_permits=possible, detail=f"Possible cast ({names}): unreadable layout, source or timestamp")
 
     def _payload(self, name, body, event_at, read_at):
         if name == b"COMBAT_LOG_VERSION":
@@ -208,8 +265,12 @@ class _RetailParser:
         if self.local_guid is not None:
             return False
         for guid_index, flags_index in ((0, 2), (4, 6)):
-            if len(fields) > flags_index and fields[guid_index].startswith("Player-"):
-                if (int(fields[flags_index], 16) & 0xF) == 0x1:
+            if len(fields) > flags_index and PLAYER_GUID.fullmatch(fields[guid_index]):
+                try:
+                    affiliation = int(fields[flags_index], 16) & 0xF
+                except ValueError:
+                    continue
+                if affiliation == 0x1:
                     self.local_guid = fields[guid_index]
                     return True
         return False

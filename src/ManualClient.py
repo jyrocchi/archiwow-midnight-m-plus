@@ -1,5 +1,6 @@
 from __future__ import annotations
 import asyncio
+from datetime import datetime, timezone
 from functools import cache
 import re
 import sys
@@ -22,7 +23,9 @@ from NetUtils import ClientStatus
 from CommonClient import gui_enabled, logger, get_base_parser, ClientCommandProcessor, server_loop
 from MultiServer import mark_raw
 from .Game import client_icon_path, client_name, game_name as wow_game_name, import_run_label, wow_game_names
-from .logic.catalog import DUNGEONS, PERMITS, SPECIALIZATION_PERMITS
+from .logic.catalog import (
+    DUNGEONS, PERMITS, SPECIALIZATION_PERMITS, SPELL_PERMITS, slot_spell_permits,
+)
 from .logic.permits import permit_error
 from .logic.run_import import Run, parse_run, suggested_checks
 from .logic.timed_store import load_runs, review_file, save_entries, save_runs
@@ -203,6 +206,7 @@ class ManualContext(SuperContext):
         self.wow_pending_run: Run | None = None
         self.wow_live_pending = set()
         self.wow_live_retry_at = 0
+        self.wow_spell_receipts = {}
         self.combat_log_auto_folder = None
         self.game = game or wow_game_name
         self.username = player_name
@@ -264,17 +268,19 @@ class ManualContext(SuperContext):
             return permit_error(location.get("requires", ""), received_permits)
         return None
 
-    def queue_location_check(self, location_id: int) -> str | None:
+    def queue_location_check(self, location_id: int, *, imported_spec: str | None = None) -> str | None:
         if self.game in wow_game_names:
             if location_id not in self.missing_locations:
                 return "This check is already complete or is not active in this slot."
             location = self.get_location_by_id(location_id)
+            if self.wow_spell_receipts and imported_spec is None:
+                return f"Use Combat Log Auto or {import_run_label} to submit this check."
             if reason := self.location_permit_error(location, self.received_dungeon_permits()):
                 return reason
             spec = location.get("specialization_id")
             if spec and self.wow_slot_data.get("specialization_permits_enabled") and spec not in self.available_specializations():
                 return f"Required item: {SPECIALIZATION_PERMITS[spec]}."
-        self.locations_checked.append(location_id)
+        self.locations_checked.add(location_id)
         self.syncing = True
         return None
 
@@ -305,6 +311,7 @@ class ManualContext(SuperContext):
         lines = [
             f"{DUNGEONS[run.dungeon]['name']} +{run.level} / {spec_label(run.spec)} / {result}",
             f"Started {started} (local)",
+            "Emergency addon import: spell usage is not verified.",
         ]
         lines.extend(f"Check: {self.location_names.lookup_in_game(address)}" for address in locations)
         if record_goal:
@@ -384,7 +391,7 @@ class ManualContext(SuperContext):
             self.save_wow_timed_run(run.dungeon, run.spec)
         queued = 0
         for address in locations:
-            if reason := self.queue_location_check(address):
+            if reason := self.queue_location_check(address, imported_spec=run.spec):
                 logger.info(reason)
             else:
                 queued += 1
@@ -448,10 +455,13 @@ class ManualContext(SuperContext):
                     self.wow_slot_data = args.get("slot_data", {})
                     status_key = f"_read_client_status_{self.team}_{self.slot}"
                     self.set_notify(status_key)
+                    previous_path = self.wow_timed_path
                     self.wow_timed_path = review_file(
                         Utils.user_path("wow_midnight_timed"),
                         self.server_address, self.server_seed_name, self.team, self.slot,
                     )
+                    previous_receipts = self.wow_spell_receipts if previous_path == self.wow_timed_path else {}
+                    self.wow_spell_receipts = {key: previous_receipts.get(key) for key in slot_spell_permits(self.wow_slot_data)}
                     try:
                         self.wow_timed = load_runs(self.wow_timed_path)
                     except (OSError, ValueError):
@@ -479,6 +489,12 @@ class ManualContext(SuperContext):
             self.ui.build_tracker_and_locations_table()
             self.ui.request_update_tracker_and_locations_table(update_highlights=True)
         elif cmd in {"ReceivedItems"}:
+            if self.wow_live_scope() and None in self.wow_spell_receipts.values():
+                received_ids = {getattr(item, "item", None) for item in self.items_received}
+                observed_at = datetime.now(timezone.utc)
+                for key, received_at in self.wow_spell_receipts.items():
+                    if received_at is None and SPELL_PERMITS[key]["item_id"] in received_ids:
+                        self.wow_spell_receipts[key] = observed_at
             self.ui.request_update_tracker_and_locations_table(update_highlights=True)
         elif cmd in {"RoomUpdate"}:
             self.ui.request_update_tracker_and_locations_table(update_highlights=False)
@@ -572,6 +588,7 @@ class ManualContext(SuperContext):
         from kivy.config import ConfigParser
         from .ChecksView import ChecksView
         from .CombatLogView import CombatLogView
+        from .SpellUnlocksView import SpellUnlocksView
 
         class ManualTabLayout(BoxLayout):
             pass
@@ -653,6 +670,12 @@ class ManualContext(SuperContext):
                 self.build_tracker_and_locations_table()
 
                 combat_log_view = CombatLogView(self.ctx, self.config)
+                spell_unlocks = SpellUnlocksView(self.ctx, combat_log_view.pending_spell_unlocks)
+                self.add_client_tab("Spell Unlocks", spell_unlocks)
+                self.screens.get_screen("Spell Unlocks").bind(
+                    on_pre_enter=spell_unlocks.start, on_pre_leave=spell_unlocks.stop,
+                )
+                self.bind(on_stop=spell_unlocks.stop)
                 combat_log_tab = self.add_client_tab("Combat Log", combat_log_view)
                 self.bind(on_stop=combat_log_view.stop)
                 if self.ctx.combat_log_auto_folder:
@@ -1456,12 +1479,15 @@ async def game_watcher_manual(ctx: ManualContext):
         if ctx.ui:
             ctx.ui.check_for_requested_update()
 
-        if ctx.syncing == True:
+        if ctx.syncing:
             sync_msg = [{'cmd': 'Sync'}]
-            if ctx.locations_checked:
-                sync_msg.append({"cmd": "LocationChecks", "locations": list(ctx.locations_checked)})
-            await ctx.send_msgs(sync_msg)
+            queue = ctx.locations_checked
+            sent_checks = sorted(queue)
+            if sent_checks:
+                sync_msg.append({"cmd": "LocationChecks", "locations": sent_checks})
             ctx.syncing = False
+            await ctx.send_msgs(sync_msg)
+            queue.difference_update(sent_checks)
 
         await ctx.send_live_checks()
 
@@ -1473,7 +1499,6 @@ async def game_watcher_manual(ctx: ManualContext):
             ctx.deathlink_out = False
             await ctx.send_death()
 
-        ctx.locations_checked = []
         if ctx.game in wow_game_names:
             await ctx.update_wow_goal()
         elif not ctx.finished_game and "__Victory__" in ctx.items_received:

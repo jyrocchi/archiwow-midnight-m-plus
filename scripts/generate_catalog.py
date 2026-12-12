@@ -8,8 +8,13 @@ def generate_tables():
     class_names = {entry["id"]: entry["name"] for entry in classes}
     categories = {f"Dungeons: {dungeon['name']}": {} for dungeon in dungeons}
     categories.update({"Dungeon Permits": {}, "Specializations": {}, "Specialization Permits": {},
-                       "Specialization Training": {}, "Victory": {}})
-    items = []
+                       "Specialization Training": {}, "Spell Permits": {}, "Movement Permits": {}, "CC": {}, "Victory": {}})
+    spell_permits = json.loads((SRC / "catalog" / "spell_permits.json").read_text(encoding="utf-8"))
+    items = [
+        {"id": permit["item_id"], "name": f"Spell Permit: {permit['name']}",
+         "category": [permit.get("category", "Spell Permits")], "count": 1}
+        for permit in spell_permits.values()
+    ]
     locations = []
 
     def add_location(address, name, category, requirement, **metadata):

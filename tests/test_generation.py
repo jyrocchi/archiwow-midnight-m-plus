@@ -13,7 +13,7 @@ import yaml
 
 from build_apworld import pack_world
 from generate_catalog import generate_tables
-from logic.catalog import KEYSTONE_LEVELS, PERMITS, SPECIALIZATIONS, SPECIALIZATION_PERMITS
+from logic.catalog import KEYSTONE_LEVELS, PERMITS, SPECIALIZATIONS, SPECIALIZATION_PERMITS, SPELL_PERMITS, SPELL_PERMIT_SPECS
 from validate_project import AP_VERSION, GAME_ID, ROOT, WORLD_PACKAGE
 
 GOAL = "Time the Midnight Season 2 Dungeons"
@@ -99,6 +99,7 @@ def check_slot(data, slots, player, expected_checks):
     options = player[GAME_ID]
     started = 2
     selected = options["selected_specializations"]
+    spell_permits = {key for key, specs in SPELL_PERMIT_SPECS.items() if specs.intersection(selected)}
     spec_permits = len(selected) > 1
     package = data["datapackage"][GAME_ID]
     assert data["slot_info"][slot].game == GAME_ID
@@ -124,6 +125,13 @@ def check_slot(data, slots, player, expected_checks):
         expected_pool.update(item_name_to_id[SPECIALIZATION_PERMITS[spec]] for spec in selected)
     assert set(starter_ids) <= expected_pool.keys()
     expected_pool.subtract(starter_ids)
+    spell_ids = {item_name_to_id[f"Spell Permit: {SPELL_PERMITS[key]['name']}"] for key in spell_permits}
+    expected_pool.update(spell_ids)
+    assert all(
+        flags == 0 for checks in data["locations"].values()
+        for item, recipient, flags in checks.values()
+        if recipient == slot and item in spell_ids
+    )
     assert item_name_to_id["Headpat!"] == 1009
     expected_pool[item_name_to_id["Headpat!"]] = expected_checks - sum(expected_pool.values())
     actual_pool = Counter(
@@ -142,6 +150,7 @@ def check_slot(data, slots, player, expected_checks):
     assert slot_data["starting_dungeons"] == started
     assert slot_data["specialization_permits_enabled"] is spec_permits
     assert slot_data["specialization_training_enabled"] is False
+    assert set(slot_data["spell_permits"]) == spell_permits
     starting_items = {item_name_to_id[PERMITS[dungeon]] for dungeon in slot_data["starting_dungeon_ids"]}
     starter = slot_data["starting_specialization_id"]
     assert starter in selected
@@ -164,8 +173,18 @@ def test_all_modalities_and_mixed_multiworld(installation, tmp_path):
     mixed_roles = example("warlock_any_spec")
     mixed_roles["name"] = "MixedRoles"
     mixed_roles[GAME_ID]["selected_specializations"] = ["warlock_affliction", "druid_guardian", "priest_holy"]
+    death_knight = example("single_spec")
+    death_knight["name"] = "BloodDeathKnight"
+    death_knight[GAME_ID]["selected_specializations"] = ["death_knight_blood"]
+    vengeance = example("single_spec")
+    vengeance["name"] = "VengeanceDH"
+    vengeance[GAME_ID]["selected_specializations"] = ["demon_hunter_vengeance"]
+    no_interrupt = example("single_spec")
+    no_interrupt["name"] = "PreservEvoker"
+    no_interrupt[GAME_ID]["selected_specializations"] = ["evoker_preservation"]
     cases = [(single, 44), (any_spec, 68), (all_specs, 68), (healer, 84),
-             (druid, 76), (example("multiclass_dps"), 84), (mixed_roles, 68)]
+             (druid, 76), (example("multiclass_dps"), 84), (mixed_roles, 68), (death_knight, 44),
+             (vengeance, 44), (no_interrupt, 44)]
     for role, count in (("tank", 92), ("healer", 100), ("dps", 260)):
         player = example("multiclass_dps")
         player["name"] = f"All{role}"

@@ -4,7 +4,7 @@ from worlds.AutoWorld import World
 from BaseClasses import MultiWorld, CollectionState, Item
 from Options import OptionError
 from worlds.generic.Rules import add_rule
-from ..logic.catalog import PERMITS, SPECIALIZATIONS, SPECIALIZATION_PERMITS
+from ..logic.catalog import PERMITS, SPECIALIZATIONS, SPECIALIZATION_PERMITS, SPELL_PERMITS, SPELL_PERMIT_SPECS, slot_spell_permits
 from ..logic.validation import validate_specializations
 
 # Object classes from Manual -- extending AP core -- representing items and locations that are used in generation
@@ -83,6 +83,12 @@ def before_create_regions(world: World, multiworld: MultiWorld, player: int):
         tracker_slot and world.specialization_permits_enabled
         and tracker_slot.get("specialization_training_enabled", True)
     )
+    if tracker_slot is None:
+        world.spell_permits = tuple(
+            key for key, specs in SPELL_PERMIT_SPECS.items() if specs.intersection(world.options.selected_specializations.value)
+        )
+    else:
+        world.spell_permits = slot_spell_permits(tracker_slot)
 
 # Called after regions and locations are created, in case you want to see or modify that information. Victory location is included.
 def after_create_regions(world: World, multiworld: MultiWorld, player: int):
@@ -110,6 +116,9 @@ def before_create_items_all(item_config: dict[str, int|dict], world: World, mult
     for spec, permit in SPECIALIZATION_PERMITS.items():
         if spec not in selected:
             item_config[permit] = 0
+    for key, permit in SPELL_PERMITS.items():
+        if key not in world.spell_permits:
+            item_config[f"Spell Permit: {permit['name']}"] = 0
     return item_config
 
 # The item pool before starting items are processed, in case you want to see the raw item pool at that stage
@@ -231,6 +240,7 @@ def after_fill_slot_data(slot_data: dict, world: World, multiworld: MultiWorld, 
     slot_data["keystone_result_checks"] = world.keystone_result_checks
     slot_data["specialization_permits_enabled"] = world.specialization_permits_enabled
     slot_data["specialization_training_enabled"] = world.legacy_training_enabled
+    slot_data["spell_permits"] = world.spell_permits
     return slot_data
 
 # This is called right at the end, in case you want to write stuff to the spoiler log

@@ -30,7 +30,7 @@ With **"Auto: on"**, the reader must see the key start and verify that the dunge
 2. During or after the key, click **Prepare copy** and copy the `WOWMPLUS1:…` report with Ctrl+C.
 3. In **Journey**, click **Import Run from Clipboard** and review the proposed checks. If the run belongs to your session and both permissions were unlocked before it started, click **Send checks**. The equivalent commands are `/wow_import <code>` and `/wow_confirm`.
 
-APWoW can recover progress still visible in WoW after reconnecting. If it can verify that the same key finished but cannot verify the timer, the import can grant boss and completion checks. **Keystone Timed** and Goal progress require a verified in-time result.
+APWoW can recover progress still visible in WoW after reconnecting. Manual import is the emergency fallback: it does not verify spell usage, even for specializations with Spell Permits. If APWoW can verify that the same key finished but cannot verify the timer, the import can grant boss and completion checks. **Keystone Timed** and Goal progress require a verified in-time result.
 
 ## Versions and Dependencies
 

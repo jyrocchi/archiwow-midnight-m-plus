@@ -43,7 +43,7 @@ Se contrastó el formato con [WowCoach V22](https://wowcoach.gg/docs/combat-log)
 3. En **Journey**, pulsa **Import Run from Clipboard** y revisa los checks pendientes. La vista previa todavía no envía nada.
 4. Si la key pertenece a esta sesión y ya tenías los permisos al iniciarla, pulsa **Send checks**. Una key válida en tiempo también se añade al panel **Goal**.
 
-En seeds nuevas, importar una key parcial solo propone bosses observados; una key terminada fuera de tiempo puede añadir los checks de completado sin avanzar Goal. El addon no se conecta al servidor ni puede comprobar cuándo recibiste los permisos.
+En seeds nuevas, importar una key parcial solo propone bosses observados; una key terminada fuera de tiempo puede añadir los checks de completado sin avanzar Goal. La importación manual es el respaldo de emergencia: no verifica el uso de hechizos, aunque la especialización tenga permisos de hechizos en la semilla. El addon no se conecta al servidor ni puede comprobar cuándo recibiste los permisos de mazmorra y especialización.
 
 Si te reconectas en mitad de una key, `/apwow` recupera los bosses y las fuerzas que WoW todavía muestra en la instancia. Si WoW confirma que la misma key terminó durante el corte, el reporte da todos sus bosses y `Keystone Completed`, aunque el tiempo no se pueda verificar. `Keystone Timed` y el progreso de Goal requieren un resultado confirmado en tiempo. Copia el reporte con **Prepare copy** e impórtalo en **Journey**.
 

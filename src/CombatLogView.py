@@ -88,9 +88,11 @@ def _diagnostic_row(event):
     def display(value):
         return "—" if value is None else str(value)
 
+    event_time = event.event_at.isoformat(timespec="milliseconds") if event.timestamp_verified else "Unknown"
+    delay = f"{event.delay_ms:+.0f} ms" if event.timestamp_verified else "Unknown"
     return (
-        f"{event.name} | Event: {event.event_at.isoformat(timespec='milliseconds')} | "
-        f"Read: {event.read_at.isoformat(timespec='milliseconds')} | Delay: {event.delay_ms:+.0f} ms\n"
+        f"{event.name} | Event: {event_time} | "
+        f"Read: {event.read_at.isoformat(timespec='milliseconds')} | Delay: {delay}\n"
         f"Dungeon ID: {display(event.dungeon_id)} | Instance ID: {display(event.instance_id)} | "
         f"Key: {display(event.key_level)} | Encounter ID: {display(event.encounter_id)} | "
         f"Encounter result: {display(event.encounter_result)} | "
@@ -106,6 +108,7 @@ class CombatLogView(BoxLayout):
         self.ctx = ctx
         self.config = config
         self._task = None
+        self._checks = None
         self._rows = deque(maxlen=MAX_ROWS)
         self._total = 0
 
@@ -190,6 +193,12 @@ class CombatLogView(BoxLayout):
         if self._task is not None:
             self._task.cancel()
             self._task = None
+        self._checks = None
+
+    def pending_spell_unlocks(self):
+        if self._checks is None:
+            return frozenset()
+        return self._checks.pending_spell_unlocks(self.ctx.wow_live_scope(), self.ctx.wow_spell_receipts)
 
     def _observe_access(self, checks):
         scope = self.ctx.wow_live_scope()
@@ -197,7 +206,8 @@ class CombatLogView(BoxLayout):
         dungeons = {key for key, permit in PERMITS.items() if permit in permits}
         specs = self.ctx.available_specializations() if scope else set()
         checks.observe_access(scope, dungeons, specs, self.ctx.wow_slot_data.get("goal_difficulty", 10),
-                              datetime.now(timezone.utc))
+                              datetime.now(timezone.utc),
+                              spell_receipts=self.ctx.wow_spell_receipts)
         return scope
 
     async def _watch(self, selection, auto_send, remember):
@@ -205,7 +215,11 @@ class CombatLogView(BoxLayout):
             checks = CombatLogChecks()
             deferred = {}
             if auto_send:
+                self._checks = checks
                 self._observe_access(checks)
+
+            recovery = f"Use {import_run_label} as an emergency fallback; spell usage is not verified."
+
             provider = await asyncio.to_thread(CombatLogProvider, selection)
             if remember:
                 self.folder.text = str(provider.folder)
@@ -217,36 +231,41 @@ class CombatLogView(BoxLayout):
                 instance, dungeon, level = provider.recovered_key
                 message = f"Key already in progress: Dungeon ID {dungeon} · Instance ID {instance} · +{level}."
                 if auto_send:
-                    message += f"\nAuto did not observe the key start. Use {import_run_label} for this run."
+                    message += f"\nAuto did not observe the key start. {recovery}"
                 self._rows.append(message)
                 self._total = 1
                 self.output.text = message
                 self.output.cursor = self.output.get_cursor_from_index(len(message))
             while True:
-                scope = self._observe_access(checks) if auto_send else None
+                if auto_send:
+                    self._observe_access(checks)
                 events, errors = await asyncio.to_thread(provider.poll)
                 rows = list(map(_diagnostic_row, events))
                 if auto_send:
+                    scope = self._observe_access(checks)
                     for event in events:
-                        if report := checks.consume(event):
+                        report = checks.consume(event)
+                        if report:
                             deferred[report] = None
-                        elif checks.diagnostic:
+                        for notice in checks.spell_notices:
+                            rows.append(f"Auto: {notice}")
+                            self.ctx.on_print_json({"data": [{"type": "color", "color": "blue", "text": notice}]})
+                        if checks.diagnostic:
                             rows.append(f"Auto: {checks.diagnostic}")
-                        elif key_result(event) in {"timed", "overtime"}:
-                            rows.append(f"Auto: could not validate this run for the slot. Use {import_run_label}.")
-                    scope = self.ctx.wow_live_scope() if scope else None
+                        elif not report and key_result(event) in {"timed", "overtime"}:
+                            rows.append(f"Auto: could not validate this run for the slot. {recovery}")
                     for report in [report for report in deferred if report[0] == scope]:
                         del deferred[report]
                         try:
                             queued, timed = self.ctx.record_live_run(*report)
                         except (OSError, ValueError) as error:
-                            rows.append(f"Auto: {error} Use {import_run_label} if needed.")
+                            rows.append(f"Auto: {error} {recovery}")
                         else:
                             if queued or timed:
                                 rows.append(f"Auto: {queued} new checks queued for Archipelago."
                                             + (" Timed run recorded in Goal." if timed else ""))
                     if any(key_result(event) == "completed" for event in events):
-                        rows.append(f"Auto: timer unavailable. Use {import_run_label} to record the time result.")
+                        rows.append(f"Auto: timer unavailable. {recovery}")
                 self._rows.extend(rows)
                 self._total += len(rows)
                 if rows:
@@ -259,7 +278,9 @@ class CombatLogView(BoxLayout):
                 self.status.text = f"{provider.folder}\n{activity}"
                 if auto_send:
                     self.status.text += (f" · Auto on ({len(deferred)} waiting)"
-                                         if scope else " · Auto waiting for an eligible slot")
+                                          if scope else " · Auto waiting for an eligible slot")
+                    if spell_status := checks.spell_status():
+                        self.status.text += f" · {spell_status}"
                 else:
                     self.status.text += " · Auto off: diagnostics only"
                 if errors:
@@ -270,4 +291,5 @@ class CombatLogView(BoxLayout):
         finally:
             if self._task is asyncio.current_task():
                 self._task = None
+                self._checks = None
                 self.folder.disabled = self.browse.disabled = False
