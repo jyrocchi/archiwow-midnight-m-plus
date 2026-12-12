@@ -4,7 +4,7 @@
 
 APWorld de [Archipelago](https://archipelago.gg/) para **World of Warcraft Retail: Midnight, Mythic+ Season 2**. Se juega en WoW y los checks se envían desde **JyroPielago MidnightS2**. Recibir un `Dungeon Permit` desbloquea esa mazmorra según las reglas de la sesión.
 
-- [Descargas de la versión v0.5.3](https://github.com/jyrocchi/archiwow-midnight-m-plus/releases/tag/v0.5.3)
+- [Descargas de la versión v0.6.0](https://github.com/jyrocchi/archiwow-midnight-m-plus/releases/tag/v0.6.0)
 - APWorld y cliente JyroPielago MidnightS2: [`dist/wowmidnights2.apworld`](dist/wowmidnights2.apworld)
 - Game ID: `WoWMidnightS2`
 - YAML de prueba: [`examples/warlock_any_spec.yaml`](examples/warlock_any_spec.yaml)
@@ -89,7 +89,30 @@ Al completar checks puedes obtener estas recompensas en Archipelago:
 | --- | --- |
 | Dungeon permit | Desbloquea una mazmorra concreta para tu slot. Para obtener checks en ella, necesitas su permiso antes de iniciar la key. |
 | Spec permit | Desbloquea una de las especializaciones que seleccionaste para tu slot. Para obtener checks con esa spec, necesitas su permiso antes de iniciar la key. |
-| Headpat! | Headpat! es la recompensa de relleno porque, por la política de Blizzard, esta integración no puede otorgar objetos ni bloquear habilidades en WoW. Como esta es mi primera versión de Archipelago para WoW, estoy estudiando los datos que se guardan con `/combatlog` para ver si puedo validar runs en las que se usen únicamente ciertos hechizos. Por ahora, ¡disfruten sus headpats! :) |
+| Spell permit | Recompensa opcional de relleno para una spec seleccionada si activas **Spells Unlock**. Combat Log Auto verifica el uso del hechizo en M+; el permiso no modifica la habilidad en WoW. |
+| Headpat! | Recompensa de relleno sin efecto en WoW. |
+
+### Permisos de hechizos por clase
+
+El catálogo contiene **105 permisos** repartidos en **CC**, **Interrupts** y **Movement**. Solo se incluyen los que corresponden a tus especializaciones seleccionadas. Se reparten en los checks existentes y no son necesarios para progresar. Las habilidades unidas por `/` comparten un permiso.
+
+| Clase | CC (48) | Interrupts (20) | Movement (37) |
+| --- | --- | --- | --- |
+| Caballero de la Muerte | Asphyxiate; Blinding Sleet; Death Grip; Gorefiend's Grasp (Blood); Abomination Limb (Blood) | Mind Freeze | Death's Advance / Death Charge; Wraith Walk |
+| Cazador de Demonios | Chaos Nova / Void Nova; Imprison; Sigil of Misery | Disrupt; Sigil of Silence (Vengeance) | Fel Rush (Havoc); Infernal Strike (Vengeance); Shift (Devourer); Vengeful Retreat (Havoc, Devourer) |
+| Druida | Mighty Bash; Maim; Incapacitating Roar; Hibernate; Cyclone; Ursol's Vortex; Typhoon | Skull Bash (Feral, Guardian); Solar Beam (Balance) | Dash / Tiger Dash; Wild Charge; Stampeding Roar |
+| Evocador | Sleep Walk | Quell (Devastation, Augmentation) | Hover / Warp; Rescue; Zephyr |
+| Cazador | Intimidation; Binding Shot; Freezing Trap | Counter Shot (Beast Mastery, Marksmanship); Muzzle (Survival); Wailing Arrow (Beast Mastery, Marksmanship) | Disengage; Aspect of the Cheetah; Harpoon (Survival) |
+| Mago | Polymorph; Mass Polymorph; Ring of Frost; Dragon's Breath; Supernova | Counterspell | Blink / Shimmer; Alter Time |
+| Monje | Leg Sweep; Paralysis; Song of Chi-Ji; Ring of Peace | Spear Hand Strike (Brewmaster, Windwalker) | Roll / Chi Torpedo; Tiger's Lust; Transcendence: Transfer; Flying Serpent Kick (Windwalker) |
+| Paladín | Hammer of Justice; Blinding Light | Rebuke (Protection, Retribution); Avenger's Shield / Divine Toll (Protection) | Divine Steed; Blessing of Freedom |
+| Sacerdote | Holy Word: Chastise (Holy); Shackle Horror; Psychic Scream | Silence (Shadow) | Angelic Feather |
+| Pícaro | Cheap Shot; Kidney Shot; Gouge; Blind | Kick | Sprint; Shadowstep (Assassination, Subtlety); Grappling Hook (Outlaw) |
+| Chamán | Capacitor Totem; Hex; Thunderstorm (Elemental) | Wind Shear | Gust of Wind / Spirit Walk; Wind Rush Totem; Feral Lunge (Enhancement) |
+| Brujo | Shadowfury; Mortal Coil; Seduction / Mesmerize; Fear; Howl of Terror | Spell Lock; Axe Toss (Demonology) | Burning Rush; Demonic Circle: Teleport; Demonic Gateway |
+| Guerrero | Storm Bolt; Shockwave; Intimidating Shout | Pummel; Disrupting Shout (Protection) | Charge; Heroic Leap; Intervene; Piercing Howl |
+
+**Spell Unlocks** muestra el estado de cada permiso. Los recibidos antes de iniciar una llave están activos desde el inicio. En una llave válida, los permisos pendientes se activan con la próxima baja de jefe confirmada o al terminar la llave. Si usas una habilidad bloqueada, conservas los checks ya otorgados, pero no cuentan los que quedan ni el Goal; los permisos pendientes se reservan para la próxima llave. El cliente avisa en rojo al invalidar una run y en azul cuando un permiso se activa o queda reservado para la siguiente llave. Las variantes de Polymorph y Hex comparten su permiso base. Demonic Gateway solo requiere permiso al colocarlo.
 
 ## Para agentes de IA
 

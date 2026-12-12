@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0
+
+- **Character → Spells Unlock** activa hasta 105 permisos opcionales de **CC**, **Interrupts** y **Movement**, según las especializaciones elegidas. Son recompensas de relleno en los checks existentes.
+- La pestaña **Spell Unlocks** muestra qué habilidades están bloqueadas, pendientes o desbloqueadas. **Combat Log Auto** avisa en rojo al invalidar una llave y en azul al activar un permiso o dejarlo pendiente para la siguiente.
+- El cliente vuelve a identificar al personaje local y su especialización al iniciar cada llave. Si falla el registro automático, la importación manual de `/apwow` queda disponible como respaldo sin verificar hechizos.
+- Las seeds nuevas ya no generan un archivo `.apmanual`. Con el `.apworld` instalado, basta con conectarse usando la dirección de la sala y el nombre del slot.
+
+Para actualizar el cliente, reemplaza `wowmidnights2.apworld` y vuelve a abrirlo. Genera una seed nueva si quieres activar **Spells Unlock** en una partida que aún no tiene esos permisos. El addon opcional **APWoW 0.3.0** no requiere actualización.
+
 ## 0.5.3
 
 - **Combat Log** empieza a leer al seleccionar la carpeta. El cliente guarda la ruta y el modo **Auto**, y los restaura al abrirse. **Auto: off** permite seguir viendo los eventos sin enviar checks nuevos.

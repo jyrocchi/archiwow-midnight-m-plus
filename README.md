@@ -4,7 +4,7 @@
 
 An [Archipelago](https://archipelago.gg/) world for **World of Warcraft Retail: Midnight, Mythic+ Season 2**. You play in WoW, and **JyroPielago MidnightS2** sends checks to Archipelago. Dungeon permits unlock the dungeons you can play for your slot.
 
-[Download v0.5.3](https://github.com/jyrocchi/archiwow-midnight-m-plus/releases/tag/v0.5.3) · [`wowmidnights2.apworld`](dist/wowmidnights2.apworld) · [Optional WoW addon](dist/APWoW.zip)
+[Download v0.6.0](https://github.com/jyrocchi/archiwow-midnight-m-plus/releases/tag/v0.6.0) · [`wowmidnights2.apworld`](dist/wowmidnights2.apworld) · [Optional WoW addon](dist/APWoW.zip)
 
 ## Installation and Setup
 
@@ -39,7 +39,7 @@ APWoW can recover progress still visible in WoW after reconnecting. Manual impor
 | Component | Version or requirement |
 | --- | --- |
 | Archipelago | [0.6.8](https://github.com/ArchipelagoMW/Archipelago/tree/0.6.8), tested with the official Windows installer |
-| APWorld | **v0.5.3**, Game ID `WoWMidnightS2`; includes the JyroPielago client |
+| APWorld | **v0.6.0**, Game ID `WoWMidnightS2`; includes the JyroPielago client |
 | World of Warcraft | **Retail: Midnight, Mythic+ Season 2**; Combat Log timing and the addon were tested on Retail **12.1.7** |
 | Optional WoW addon | **APWoW 0.3.0** for manual imports; not required for automatic Combat Log tracking |
 | Manual core | [`manual_stable_20260319`](https://github.com/ManualForArchipelago/Manual/tree/f14927694656a33923817cd1b2ef556cab3eedda), bundled with the APWorld |
@@ -52,6 +52,7 @@ Python, Git, and the packages in [`requirements-dev.txt`](requirements-dev.txt) 
 | --- | --- |
 | `goal_difficulty` | Minimum key level for checks and Goal: `prueba` (+2), `chill` (+10, default), `express` (+12), `normal` (+15), `hard` (+18), or `insano` (+20). Higher keys count; Mythic 0, Heroic, and Normal do not. |
 | `selected_specializations` | Choose at least one [specialization ID](src/catalog/specializations.json). You can combine classes and roles. |
+| `spell_unlocks` | Optional. Enable spell permits for the selected specializations. Defaults to `false`. |
 | `victory_requirement` | `any_spec` requires timing all eight dungeons using any combination of unlocked specs. `all_specs` requires timing all eight on **each** selected spec: 24 timed keys with three specs, for example. |
 
 - **Permits.** New seeds start with two random dungeon permits. The remaining six are placed in the multiworld. Your starting spec is chosen from the selected list; any others require their own **Specialization Permit**. A key counts only if you start it during the session and already have both permissions. Permits cannot be added through starting inventories or shared through `item_links`.
@@ -68,7 +69,30 @@ Completing checks can earn these rewards in Archipelago:
 | --- | --- |
 | Dungeon permit | Unlocks a specific dungeon for your slot. To earn checks there, you need its permit before starting the key. |
 | Spec permit | Unlocks one of your selected specializations for your slot. To earn checks with that spec, you need its permit before starting the key. |
-| Headpat! | Headpat! is the filler reward because Blizzard's policy doesn't allow this integration to grant items or lock abilities in WoW. This is my first version of Archipelago for WoW, and I'm studying the data recorded by `/combatlog` to see whether I can validate runs that use only certain spells. For now, enjoy your headpats! :) |
+| Spell permit | Optional filler reward for a selected specialization when **Spells Unlock** is enabled. Combat Log Auto validates spell use in Mythic+; the permit does not change the spell in WoW. |
+| Headpat! | Filler reward with no in-game effect. |
+
+### Spell permits by class
+
+The catalog contains **105 permits** across **CC**, **Interrupts**, and **Movement**. Only permits applicable to your selected specializations can enter your item pool. They fill existing checks and are never required for progression. Names joined with `/` share one permit.
+
+| Class | CC (48) | Interrupts (20) | Movement (37) |
+| --- | --- | --- | --- |
+| Death Knight | Asphyxiate; Blinding Sleet; Death Grip; Gorefiend's Grasp (Blood); Abomination Limb (Blood) | Mind Freeze | Death's Advance / Death Charge; Wraith Walk |
+| Demon Hunter | Chaos Nova / Void Nova; Imprison; Sigil of Misery | Disrupt; Sigil of Silence (Vengeance) | Fel Rush (Havoc); Infernal Strike (Vengeance); Shift (Devourer); Vengeful Retreat (Havoc, Devourer) |
+| Druid | Mighty Bash; Maim; Incapacitating Roar; Hibernate; Cyclone; Ursol's Vortex; Typhoon | Skull Bash (Feral, Guardian); Solar Beam (Balance) | Dash / Tiger Dash; Wild Charge; Stampeding Roar |
+| Evoker | Sleep Walk | Quell (Devastation, Augmentation) | Hover / Warp; Rescue; Zephyr |
+| Hunter | Intimidation; Binding Shot; Freezing Trap | Counter Shot (Beast Mastery, Marksmanship); Muzzle (Survival); Wailing Arrow (Beast Mastery, Marksmanship) | Disengage; Aspect of the Cheetah; Harpoon (Survival) |
+| Mage | Polymorph; Mass Polymorph; Ring of Frost; Dragon's Breath; Supernova | Counterspell | Blink / Shimmer; Alter Time |
+| Monk | Leg Sweep; Paralysis; Song of Chi-Ji; Ring of Peace | Spear Hand Strike (Brewmaster, Windwalker) | Roll / Chi Torpedo; Tiger's Lust; Transcendence: Transfer; Flying Serpent Kick (Windwalker) |
+| Paladin | Hammer of Justice; Blinding Light | Rebuke (Protection, Retribution); Avenger's Shield / Divine Toll (Protection) | Divine Steed; Blessing of Freedom |
+| Priest | Holy Word: Chastise (Holy); Shackle Horror; Psychic Scream | Silence (Shadow) | Angelic Feather |
+| Rogue | Cheap Shot; Kidney Shot; Gouge; Blind | Kick | Sprint; Shadowstep (Assassination, Subtlety); Grappling Hook (Outlaw) |
+| Shaman | Capacitor Totem; Hex; Thunderstorm (Elemental) | Wind Shear | Gust of Wind / Spirit Walk; Wind Rush Totem; Feral Lunge (Enhancement) |
+| Warlock | Shadowfury; Mortal Coil; Seduction / Mesmerize; Fear; Howl of Terror | Spell Lock; Axe Toss (Demonology) | Burning Rush; Demonic Circle: Teleport; Demonic Gateway |
+| Warrior | Storm Bolt; Shockwave; Intimidating Shout | Pummel; Disrupting Shout (Protection) | Charge; Heroic Leap; Intervene; Piercing Howl |
+
+**Spell Unlocks** shows the state of each permit. Permits received before starting a key are active immediately. In a valid key, pending permits activate at the next confirmed boss kill or when the key finishes. If you use a locked spell, you keep checks already awarded, but the remaining checks and Goal do not count; pending permits wait until the next key. The client shows red invalidation and blue permit notices. Polymorph and Hex variants share their base permit. Demonic Gateway requires a permit only to place it.
 
 ## For AI Agents
 
