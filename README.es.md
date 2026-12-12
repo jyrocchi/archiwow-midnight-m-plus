@@ -30,11 +30,9 @@ APWorld de [Archipelago](https://archipelago.gg/) para **World of Warcraft Retai
 
 Con **"Auto: on"**, el lector debe detectar el inicio de la key y verificar que la mazmorra y la especialización ya estaban desbloqueadas para poder enviar checks. Si abres el lector con una key en curso, puede recuperar el ID de la mazmorra y el nivel de los últimos 64 MiB del log actual para mostrarlos. Si el lector no detectó el inicio, importa el reporte de `/apwow` desde **Journey**. WoW puede tardar en escribir los eventos de combate en el disco, así que los checks no siempre aparecen en el momento en que muere el boss.
 
-Para abrir el cliente con el lector ya activo y el envío automático habilitado, puedes pasar `--combat-log-auto-folder "C:\ruta\World of Warcraft\_retail_"` entre sus argumentos, después del `--` del Launcher.
-
 `Dungeon ID` es el ID de modo desafío (por ejemplo, Murder Row `587`); `Instance ID` identifica el mapa (`2813`). La spec solo se atribuye al jugador local. Los checks pendientes de confirmación se reintentan en el mismo slot al reconectar. `Reset / empty end` identifica el cierre con ceros.
 
-**Timed** y **Overtime** comparan la duración oficial del cierre con la tabla `MapChallengeMode` de Blizzard, [verificada para Retail 12.1.7](https://wago.tools/db2/MapChallengeMode/csv?build=12.1.7.71401). Si falta la cabecera o no se puede validar la run, usa **Journey → Import Run from Clipboard** con el código del addon. El lector trabaja en solo lectura y solo envía a Archipelago los IDs de los checks en modo Auto.
+**Timed** y **Overtime** comparan la duración oficial del cierre con la tabla `MapChallengeMode` de Blizzard, [verificada para Retail 12.1.7](https://wago.tools/db2/MapChallengeMode/csv?build=12.1.7.71401). Si falta la ID de la dungeon o no se puede validar la run, usa **Journey → Import Run from Clipboard** con el código del addon (en caso de emergencia si no se sube automatico `usa el addon /apwow`). El lector trabaja en solo lectura y solo envía a Archipelago los IDs de los checks en modo Auto.
 
 Se contrastó el formato con [WowCoach V22](https://wowcoach.gg/docs/combat-log), [wow-mplus-logs](https://github.com/cody-young/wow-mplus-logs) y logs reales de Retail 12.1.5 y 12.1.7. El retraso incluye lo que tarda WoW en escribir al disco; [Archon describe que Midnight puede tardar varios minutos después del combate](https://www.archon.gg/wow/articles/help/archon-app-help-and-faq).
 
