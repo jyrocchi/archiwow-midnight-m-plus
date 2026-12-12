@@ -18,6 +18,37 @@ APWorld de [Archipelago](https://archipelago.gg/) para **World of Warcraft Retai
 3. Abre **Archipelago Launcher → JyroPielago MidnightS2**, introduce la dirección del servidor y pulsa **Connect**. Cuando aparezca `Enter slot name:`, escribe tu nombre de slot en **Command** y pulsa Enter. También puedes abrir el `.apmanual` que te entregó el anfitrión para precargar el slot.
 4. Revisa en **Journey** los permisos, checks y progreso de **Goal**. Configura [Combat Log en vivo](#combat-log-en-vivo) para el envío automático o usa el [addon opcional](#importar-una-key-desde-wow) para importar runs manualmente.
 
+### Combat Log en vivo
+
+1. Abre **JyroPielago MidnightS2 → Combat Log**. Con **Browse…**, elige la carpeta de WoW, `_retail_` o `Logs`. También puedes escribir la ruta y pulsar Enter. El lector empieza al seleccionar la carpeta, sigue el `WoWCombatLog*.txt` más reciente y vuelve a iniciarse al abrir el cliente.
+2. Habilita **Advanced Combat Logging** en WoW. Usa `/combatlog` para iniciar el registro si ningún addon lo está haciendo.
+
+   **Nota:** Puedes ignorar este paso si tienes instalado un addon que activa `/combatlog` automáticamente, como Raider.IO.
+
+3. Conecta tu slot y activa **Auto: on** para enviar checks. La preferencia queda guardada. El cliente debe estar abierto y conectado al slot antes de iniciar cada key.
+4. Cambia a **Auto: off** para seguir leyendo el log sin enviar checks nuevos. La pestaña muestra los eventos, la hora de lectura, el retraso y por qué no se pudo enviar un check en modo Auto.
+
+Si abres el lector con una key en curso, puede recuperar el ID y el nivel de los últimos 64 MiB del log actual. Ese historial solo aporta contexto al diagnóstico: para enviar checks de esa run, importa el reporte de `/apwow` desde **Journey**.
+
+Para abrir el cliente con el lector ya activo y el envío automático habilitado, puedes pasar `--combat-log-auto-folder "C:\ruta\World of Warcraft\_retail_"` entre sus argumentos, después del `--` del Launcher.
+
+`Dungeon ID` es el ID de modo desafío (por ejemplo, Murder Row `587`); `Instance ID` identifica el mapa (`2813`). La spec solo se atribuye al jugador local. Auto requiere haber observado los permisos de mazmorra y spec antes de empezar la key. Los checks pendientes de confirmación se reintentan en el mismo slot al reconectar. `Reset / empty end` identifica el cierre con ceros.
+
+**Timed** y **Overtime** comparan la duración oficial del cierre con la tabla `MapChallengeMode` de Blizzard, [verificada para Retail 12.1.7](https://wago.tools/db2/MapChallengeMode/csv?build=12.1.7.71401). Si falta la cabecera o no se puede validar la run, usa **Journey → Import Run from Clipboard** con el código del addon. El lector trabaja en solo lectura y solo envía a Archipelago los IDs de los checks en modo Auto.
+
+Se contrastó el formato con [WowCoach V22](https://wowcoach.gg/docs/combat-log), [wow-mplus-logs](https://github.com/cody-young/wow-mplus-logs) y logs reales de Retail 12.1.5 y 12.1.7. El retraso incluye lo que tarda WoW en escribir al disco; [Archon describe que Midnight puede tardar varios minutos después del combate](https://www.archon.gg/wow/articles/help/archon-app-help-and-faq).
+
+### Importar una key desde WoW
+
+1. Extrae [`dist/APWoW.zip`](dist/APWoW.zip) en `World of Warcraft/_retail_/Interface/AddOns`. Al entrar a Retail **12.1.7**, ejecuta `/apwow` para abrir el panel. El addon registra la spec, los bosses y las fuerzas en las Mythic+ de Midnight Season 2.
+2. Durante o después de la key, pulsa **Prepare copy** y copia el texto `WOWMPLUS1:…` con Ctrl+C.
+3. En **Journey**, pulsa **Import Run from Clipboard** y revisa los checks pendientes. La vista previa todavía no envía nada.
+4. Si la key pertenece a esta sesión y ya tenías los permisos al iniciarla, pulsa **Send checks**. Una key válida en tiempo también se añade al panel **Goal**. También puedes usar `/wow_import <código>` y `/wow_confirm` desde **Command**.
+
+En seeds nuevas, importar una key parcial solo propone bosses observados; una key terminada fuera de tiempo puede añadir los checks de completado sin avanzar Goal. El addon no se conecta al servidor ni puede comprobar cuándo recibiste los permisos.
+
+Si te reconectas en mitad de una key, `/apwow` recupera los bosses y las fuerzas que WoW todavía muestra en la instancia. Si WoW confirma que la misma key terminó durante el corte, el reporte da todos sus bosses y `Keystone Completed`, aunque el tiempo no se pueda verificar. `Keystone Timed` y el progreso de Goal requieren un resultado confirmado en tiempo. Copia el reporte con **Prepare copy** e impórtalo en **Journey**.
+
 ## Versiones y dependencias
 
 - **Archipelago 0.6.8**, probado con el instalador oficial para Windows. [Tag `0.6.8`](https://github.com/ArchipelagoMW/Archipelago/tree/0.6.8), commit `54803be064fc7e80c4628777ed0b46a9390f255f`.
@@ -47,37 +78,6 @@ Al confirmar la victoria, el servidor libera las recompensas pendientes con `rel
 El panel **Goal** muestra las keys terminadas a tiempo. El cliente guarda ese progreso en este equipo, por dirección del servidor, seed y slot. Para una partida nueva de la misma seed con un registro independiente, usa otra dirección o puerto.
 
 El cliente comprueba los permisos de mazmorra y especialización al registrar checks; esta restricción también se aplica a `/send`.
-
-## Importar una key desde WoW
-
-1. Extrae [`dist/APWoW.zip`](dist/APWoW.zip) en `World of Warcraft/_retail_/Interface/AddOns`. Al entrar a Retail **12.1.7**, ejecuta `/apwow` para abrir el panel. El addon registra la spec, los bosses y las fuerzas en las Mythic+ de Midnight Season 2.
-2. Durante o después de la key, pulsa **Prepare copy** y copia el texto `WOWMPLUS1:…` con Ctrl+C.
-3. En **Journey**, pulsa **Import Run from Clipboard** y revisa los checks pendientes. La vista previa todavía no envía nada.
-4. Si la key pertenece a esta sesión y ya tenías los permisos al iniciarla, pulsa **Send checks**. Una key válida en tiempo también se añade al panel **Goal**. También puedes usar `/wow_import <código>` y `/wow_confirm` desde **Command**.
-
-En seeds nuevas, importar una key parcial solo propone bosses observados; una key terminada fuera de tiempo puede añadir los checks de completado sin avanzar Goal. El addon no se conecta al servidor ni puede comprobar cuándo recibiste los permisos.
-
-Si te reconectas en mitad de una key, `/apwow` recupera los bosses y las fuerzas que WoW todavía muestra en la instancia. Si WoW confirma que la misma key terminó durante el corte, el reporte da todos sus bosses y `Keystone Completed`, aunque el tiempo no se pueda verificar. `Keystone Timed` y el progreso de Goal requieren un resultado confirmado en tiempo. Copia el reporte con **Prepare copy** e impórtalo en **Journey**.
-
-## Combat Log en vivo
-
-1. Abre **JyroPielago MidnightS2 → Combat Log**. Con **Browse…**, elige la carpeta de WoW, `_retail_` o `Logs`. También puedes escribir la ruta y pulsar Enter. El lector empieza al seleccionar la carpeta, sigue el `WoWCombatLog*.txt` más reciente y vuelve a iniciarse al abrir el cliente.
-2. Habilita **Advanced Combat Logging** en WoW. Usa `/combatlog` para iniciar el registro si ningún addon lo está haciendo.
-
-   **Nota:** Puedes ignorar este paso si tienes instalado un addon que activa `/combatlog` automáticamente, como Raider.IO.
-
-3. Conecta tu slot y activa **Auto: on** para enviar checks. La preferencia queda guardada. El cliente debe estar abierto y conectado al slot antes de iniciar cada key.
-4. Cambia a **Auto: off** para seguir leyendo el log sin enviar checks nuevos. La pestaña muestra los eventos, la hora de lectura, el retraso y por qué no se pudo enviar un check en modo Auto.
-
-Si abres el lector con una key en curso, puede recuperar el ID y el nivel de los últimos 64 MiB del log actual. Ese historial solo aporta contexto al diagnóstico: para enviar checks de esa run, importa el reporte de `/apwow` desde **Journey**.
-
-Para abrir el cliente con el lector ya activo y el envío automático habilitado, puedes pasar `--combat-log-auto-folder "C:\ruta\World of Warcraft\_retail_"` entre sus argumentos, después del `--` del Launcher.
-
-`Dungeon ID` es el ID de modo desafío (por ejemplo, Murder Row `587`); `Instance ID` identifica el mapa (`2813`). La spec solo se atribuye al jugador local. Auto requiere haber observado los permisos de mazmorra y spec antes de empezar la key. Los checks pendientes de confirmación se reintentan en el mismo slot al reconectar. `Reset / empty end` identifica el cierre con ceros.
-
-**Timed** y **Overtime** comparan la duración oficial del cierre con la tabla `MapChallengeMode` de Blizzard, [verificada para Retail 12.1.7](https://wago.tools/db2/MapChallengeMode/csv?build=12.1.7.71401). Si falta la cabecera o no se puede validar la run, usa **Journey → Import Run from Clipboard** con el código del addon. El lector trabaja en solo lectura y solo envía a Archipelago los IDs de los checks en modo Auto.
-
-Se contrastó el formato con [WowCoach V22](https://wowcoach.gg/docs/combat-log), [wow-mplus-logs](https://github.com/cody-young/wow-mplus-logs) y logs reales de Retail 12.1.5 y 12.1.7. El retraso incluye lo que tarda WoW en escribir al disco; [Archon describe que Midnight puede tardar varios minutos después del combate](https://www.archon.gg/wow/articles/help/archon-app-help-and-faq).
 
 Referencias: [rotación oficial de Blizzard](https://worldofwarcraft.blizzard.com/en-us/news/24294369/), [listado de encuentros](https://conquestcapped.com/guides/wow/mythic-plus-dungeons-list/), [documentación de Manual](https://github.com/ManualForArchipelago/Manual/tree/manual_stable_20260319/docs) y [conexión del cliente](https://github.com/ManualForArchipelago/Manual/blob/manual_stable_20260319/docs/play/connect-client.md).
 
