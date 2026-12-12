@@ -29,6 +29,11 @@ class ActiveKey:
     bosses: set[int] = field(default_factory=set)
     reported_bosses: frozenset[int] = frozenset()
     spell_failures: dict[str, str] = field(default_factory=dict)
+    deferred_spell_notices: set[str] = field(default_factory=set)
+
+    @property
+    def spell_failure(self):
+        return next((reason for key, reason in self.spell_failures.items() if self.spec in SPELL_PERMIT_SPECS[key]), None)
 
 
 class CombatLogChecks:
@@ -39,6 +44,7 @@ class CombatLogChecks:
         self.spec_times = {}
         self.spell_receipts = {}
         self.spell_notices = []
+        self.run_invalidated_notice = None
         self.diagnostic = None
 
     def observe_access(self, scope, dungeons, specs, level, observed_at, *, spell_receipts=None):
@@ -66,8 +72,8 @@ class CombatLogChecks:
                 state = "locked"
             elif active is None:
                 state = "unlocked for next key"
-            elif active.spell_unlocked_at.get(key) is None:
-                state = "pending next boss kill or key completion"
+            elif key in active.spell_unlocked_at and active.spell_unlocked_at[key] is None:
+                state = "pending next key" if active.spell_failure else "pending next boss kill or key completion"
             else:
                 state = "unlocked"
             states[key] = state
@@ -79,15 +85,33 @@ class CombatLogChecks:
 
     def pending_spell_unlocks(self, scope, receipts):
         if scope is None or scope != self.scope:
-            return frozenset()
+            return {}
         active = max(self.active.values(), key=lambda key: key.start.event_at, default=None)
         if active is None:
-            return frozenset()
-        return frozenset(
-            key for key, unlocked_at in active.spell_unlocked_at.items()
+            return {}
+        state = "Next key" if active.spell_failure else "Pending"
+        return {
+            key: state for key, unlocked_at in active.spell_unlocked_at.items()
             if unlocked_at is None and receipts.get(key) is not None
             and (active.spec is None or active.spec in SPELL_PERMIT_SPECS[key])
-        )
+        }
+
+    def deferred_notices(self, observed_at):
+        active = max(self.active.values(), key=lambda key: key.start.event_at, default=None)
+        if active is None or active.scope != self.scope or not active.spell_failure:
+            return []
+        return self._deferred_notices(active, observed_at)
+
+    def _deferred_notices(self, active, observed_at):
+        notices = []
+        for key, unlocked_at in active.spell_unlocked_at.items():
+            received_at = self.spell_receipts.get(key)
+            if (unlocked_at is None and received_at is not None and received_at <= observed_at
+                    and active.spec in SPELL_PERMIT_SPECS[key] and key not in active.deferred_spell_notices):
+                active.deferred_spell_notices.add(key)
+                notices.append(f"{SPELL_PERMITS[key]['name']} permit received: you can use it in your next key. "
+                               "This key did not pass spell verification.")
+        return notices
 
     def _observe_cast(self, active, event):
         cast_at = event.event_at if event.timestamp_verified else active.start.event_at
@@ -108,6 +132,7 @@ class CombatLogChecks:
 
     def consume(self, event) -> tuple[Path, Run] | None:
         self.spell_notices.clear()
+        self.run_invalidated_notice = None
         self.diagnostic = None
         stream = event.stream
         if event.name == "CHALLENGE_MODE_START":
@@ -156,6 +181,7 @@ class CombatLogChecks:
             return None
 
         previous_spec = active.spec
+        previous_failure = active.spell_failure
         if event.spec_id is not None and event.spec_at is not None:
             spec = SPEC_IDS.get(event.spec_id)
             if active.spec is None and start.event_at <= event.spec_at <= start.event_at + timedelta(seconds=1):
@@ -170,12 +196,24 @@ class CombatLogChecks:
                 return None
 
         self._observe_cast(active, event)
+        failure = active.spell_failure
+        if failure:
+            if previous_failure is None:
+                self.run_invalidated_notice = (
+                    f"Run invalidated: {failure}. "
+                    "Checks already awarded are kept. Remaining checks and Goal will not count for this key."
+                )
+            self.spell_notices.extend(self._deferred_notices(active, event.event_at))
         if killed_boss and (
             not event.matched_encounter or event.encounter_id not in WOW_IDS["dungeons"][active.dungeon]["bosses"]
         ):
             self.diagnostic = "Boss kill could not be matched to a supported encounter in this key."
             return None
         result = key_result(event) if event.name == "CHALLENGE_MODE_END" and event.key_level == start.key_level else None
+        if failure:
+            if self.diagnostic is None and (result or active.spec != previous_spec):
+                self.diagnostic = f"{failure}. No further checks or Goal count for this key."
+            return None
         if killed_boss or result:
             for key, unlocked_at in active.spell_unlocked_at.items():
                 received_at = self.spell_receipts.get(key)
@@ -184,11 +222,6 @@ class CombatLogChecks:
                     if active.spec in SPELL_PERMIT_SPECS[key]:
                         when = "you can now use it in this key" if killed_boss else "you can use it in your next key"
                         self.spell_notices.append(f"{SPELL_PERMITS[key]['name']} unlocked: {when}.")
-        failure = next((reason for key, reason in active.spell_failures.items() if active.spec in SPELL_PERMIT_SPECS[key]), None)
-        if failure:
-            if self.diagnostic is None and (result or active.spec != previous_spec):
-                self.diagnostic = f"{failure}. No further checks or Goal count for this key."
-            return None
         if killed_boss:
             active.bosses.add(event.encounter_id)
             if active.spec is None and self.diagnostic is None:

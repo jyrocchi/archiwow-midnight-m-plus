@@ -197,7 +197,7 @@ class CombatLogView(BoxLayout):
 
     def pending_spell_unlocks(self):
         if self._checks is None:
-            return frozenset()
+            return {}
         return self._checks.pending_spell_unlocks(self.ctx.wow_live_scope(), self.ctx.wow_spell_receipts)
 
     def _observe_access(self, checks):
@@ -219,6 +219,10 @@ class CombatLogView(BoxLayout):
                 self._observe_access(checks)
 
             recovery = f"Use {import_run_label} as an emergency fallback; spell usage is not verified."
+
+            def show_spell_notice(notice, color="blue"):
+                rows.append(f"Auto: {notice}")
+                self.ctx.on_print_json({"data": [{"type": "color", "color": color, "text": notice}]})
 
             provider = await asyncio.to_thread(CombatLogProvider, selection)
             if remember:
@@ -247,13 +251,16 @@ class CombatLogView(BoxLayout):
                         report = checks.consume(event)
                         if report:
                             deferred[report] = None
-                        for notice in checks.spell_notices:
-                            rows.append(f"Auto: {notice}")
-                            self.ctx.on_print_json({"data": [{"type": "color", "color": "blue", "text": notice}]})
-                        if checks.diagnostic:
+                        if checks.run_invalidated_notice:
+                            show_spell_notice(checks.run_invalidated_notice, "red")
+                        elif checks.diagnostic:
                             rows.append(f"Auto: {checks.diagnostic}")
                         elif not report and key_result(event) in {"timed", "overtime"}:
                             rows.append(f"Auto: could not validate this run for the slot. {recovery}")
+                        for notice in checks.spell_notices:
+                            show_spell_notice(notice)
+                    for notice in checks.deferred_notices(datetime.now(timezone.utc)):
+                        show_spell_notice(notice)
                     for report in [report for report in deferred if report[0] == scope]:
                         del deferred[report]
                         try:

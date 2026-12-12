@@ -18,6 +18,7 @@ GROUPS = (("Spell Permits", "Interrupts"), ("Movement Permits", "Movement"), ("C
 STATUS = {
     "Locked": (1, 0.62, 0.62, 1),
     "Pending": (1, 0.81, 0.47, 1),
+    "Next key": (1, 0.81, 0.47, 1),
     "Unlocked": (0.55, 0.87, 1, 1),
 }
 
@@ -60,7 +61,7 @@ class SpellUnlocksView(BoxLayout):
         connected = bool(self.ctx.server and self.ctx.slot is not None and self.ctx.game in wow_game_names)
         specs = enabled_specs(self.ctx.wow_slot_data) if connected else ()
         receipts = tuple(self.ctx.wow_spell_receipts.items()) if connected else ()
-        pending = self.pending_unlocks() if receipts else frozenset()
+        pending = self.pending_unlocks() if receipts else {}
         snapshot = connected, specs, receipts, pending
         if snapshot == self._snapshot:
             return
@@ -78,14 +79,18 @@ class SpellUnlocksView(BoxLayout):
         counts = Counter()
         for key, received in receipts:
             permit = SPELL_PERMITS[key]
-            state = "Locked" if received is None else "Pending" if key in pending else "Unlocked"
+            state = "Locked" if received is None else pending.get(key, "Unlocked")
             counts[state] += 1
             applies_to = ", ".join(spec_label(spec) for spec in specs if spec in SPELL_PERMIT_SPECS[key])
             groups[permit.get("category", "Spell Permits")].append((permit["name"], applies_to, state))
 
-        self.summary.text = "  ·  ".join(f"{counts[state]} {state.lower()}" for state in STATUS)
-        if pending:
+        self.summary.text = "  ·  ".join(
+            f"{counts[state]} {state.lower()}" for state in STATUS if state != "Next key" or counts[state]
+        )
+        if counts["Pending"]:
             self.rows.add_widget(text_label("Pending permits activate at the next confirmed boss kill or key completion."))
+        if counts["Next key"]:
+            self.rows.add_widget(text_label("This key was invalidated. Permits marked Next key cannot be used until the next key."))
         for category, title in GROUPS:
             if category not in groups:
                 continue

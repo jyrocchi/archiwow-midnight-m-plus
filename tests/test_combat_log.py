@@ -212,6 +212,7 @@ def test_unsupported_version_and_empty_end(tmp_path):
         (4, True, True, [], False, "normal"),
         (4, False, True, [{3207}, {3207, 3208}, {3207, 3208, 3209}], True, "normal"),
         (7, False, True, [{3207}], False, "normal"),
+        (8, False, True, [{3207}], False, "normal"),
         (12, False, True, [{3207}], False, "normal"),
         (-1, True, True, [{3207}, {3207, 3208}, {3207, 3208, 3209}], True, "normal"),
         (None, False, False, [{3207}, {3207, 3208}, {3207, 3208, 3209}], True, "normal"),
@@ -233,6 +234,7 @@ def test_mind_freeze_preserves_checks_before_a_locked_cast(tmp_path, receipt_sec
     teammate = 'Player-1234-ABCDEF,"Other",0x512,0x0'
     spell = ',Creature-0-0-2825-9-123-ABC,"NPC",0xa48,0x0,47528,"Mind Freeze",0x10'
     cast = f"SPELL_CAST_SUCCESS,{local}{spell}"
+    locked_cast = cast.replace('47528,"Mind Freeze"', '221562,"Asphyxiate"') if receipt_second == 8 else cast
     key = 'CHALLENGE_MODE_START,"Den of Nalorakk",2825,586,10,[162,10,9]'
     combatant = f"COMBATANT_INFO,Player-1234-ABBCCD,{stats},250,[(1,2,3)],()"
     end = "CHALLENGE_MODE_END,2825,1,10,1342231,331.284546,3677.304199"
@@ -244,7 +246,7 @@ def test_mind_freeze_preserves_checks_before_a_locked_cast(tmp_path, receipt_sec
         (5, 'ENCOUNTER_END,3207,"The Hoardmonger",8,5,0,2000'),
         (5, 'ENCOUNTER_START,3207,"The Hoardmonger",8,5,2825'),
         (6, 'ENCOUNTER_END,3207,"The Hoardmonger",8,5,1,1000'),
-        (7, cast), (8, 'ENCOUNTER_START,3208,"Sentinel of Winter",8,5,2825'),
+        (7, locked_cast), (8, 'ENCOUNTER_START,3208,"Sentinel of Winter",8,5,2825'),
         (9, 'ENCOUNTER_END,3208,"Sentinel of Winter",8,5,1,1000'),
         (10, 'ENCOUNTER_START,3209,"Nalorakk",8,5,2825'),
         (11, 'ENCOUNTER_END,3209,"Nalorakk",8,5,1,1000'),
@@ -268,7 +270,9 @@ def test_mind_freeze_preserves_checks_before_a_locked_cast(tmp_path, receipt_sec
     events, errors = provider.poll()
     assert not errors
     unverified = cast_variant in {"damaged_guid", "damaged_time"}
-    assert sum(event.spell_id == 47528 for event in events) == (2 if cast_before_boss else int(not unverified))
+    assert sum(event.spell_id == 47528 for event in events) == (
+        2 if cast_before_boss else int(not unverified and receipt_second != 8)
+    )
     assert sum(event.name == "SPELL_CAST_UNVERIFIED" for event in events) == int(unverified)
     if cast_variant == "late_line":
         index = next(i for i, event in enumerate(events) if event.spell_id == 47528)
@@ -277,30 +281,59 @@ def test_mind_freeze_preserves_checks_before_a_locked_cast(tmp_path, receipt_sec
     received = None if receipt_second is None else start + timedelta(seconds=receipt_second)
     checks = CombatLogChecks()
     scope = tmp_path / "slot.json"
-    receipts = {"mind_freeze": received} if enabled else {}
+    receipts = {"mind_freeze": None if receipt_second == 8 else received} if enabled else {}
+    if receipt_second == 8:
+        receipts["asphyxiate"] = None
     checks.observe_access(scope, {"den_of_nalorakk"}, {"death_knight_blood"}, 10,
                           provider.started_at, spell_receipts=receipts)
     reports, diagnostics, notices = [], [], []
+    invalidations = []
+    deferred_notice = "Mind Freeze permit received: you can use it in your next key. This key did not pass spell verification."
     for event in events:
         if report := checks.consume(event):
             reports.append(report[1])
         if checks.diagnostic:
             diagnostics.append(checks.diagnostic)
+        if checks.run_invalidated_notice:
+            invalidations.append((event.name, checks.run_invalidated_notice))
         notices.extend((event.name, notice) for notice in checks.spell_notices)
+        if receipt_second == 8 and event.spell_id == 221562:
+            receipts["mind_freeze"] = received
+            checks.observe_access(scope, {"den_of_nalorakk"}, {"death_knight_blood"}, 10,
+                                  received, spell_receipts=receipts)
+            assert checks.deferred_notices(received) == [deferred_notice]
+            assert not checks.deferred_notices(received)
+            notices.append(("RECEIVED_ITEMS", deferred_notice))
         if enabled and receipt_second == 4 and event.name == "ENCOUNTER_END":
-            expected_pending = {"mind_freeze"} if event.encounter_result == "Wipe" else set()
+            expected_pending = {"mind_freeze": "Pending"} if event.encounter_result == "Wipe" else {}
+            if event.encounter_result == "Kill" and cast_before_boss:
+                expected_pending = {"mind_freeze": "Next key"}
             assert checks.pending_spell_unlocks(scope, receipts) == expected_pending
             assert not checks.pending_spell_unlocks(tmp_path / "other-slot.json", receipts)
+        if receipt_second in {7, 8} and event.encounter_result == "Kill" and event.encounter_id == 3208:
+            assert checks.pending_spell_unlocks(scope, receipts) == {"mind_freeze": "Next key"}
     assert not checks.pending_spell_unlocks(scope, receipts)
     assert [run.bosses for run in reports if run.result == "partial"] == expected_bosses
     assert any(run.result == "timed" for run in reports) is completed
+    if completed:
+        assert not invalidations
+    else:
+        (event_name, notice), = invalidations
+        assert event_name == ("SPELL_CAST_UNVERIFIED" if unverified else "SPELL_CAST_SUCCESS")
+        assert notice.startswith("Run invalidated: ")
+        assert ("Asphyxiate" if receipt_second == 8 else "Mind Freeze") in notice
+        assert "Checks already awarded are kept." in notice
     if unverified and not completed:
         assert any("possible Mind Freeze cast could not be verified" in message for message in diagnostics)
     if cast_variant in {"damaged_name", "late_line"}:
         assert any("Mind Freeze used while locked" in message for message in diagnostics)
     if receipt_second == 12:
-        assert notices == [("CHALLENGE_MODE_END", "Mind Freeze unlocked: you can use it in your next key.")]
-    elif receipt_second in {4, 7}:
+        assert notices == [("CHALLENGE_MODE_END", deferred_notice)]
+    elif receipt_second == 8:
+        assert notices == [("RECEIVED_ITEMS", deferred_notice)]
+    elif receipt_second == 7 or (receipt_second == 4 and cast_before_boss):
+        assert notices == [("SPELL_CAST_SUCCESS", deferred_notice)]
+    elif receipt_second == 4:
         assert notices == [("ENCOUNTER_END", "Mind Freeze unlocked: you can now use it in this key.")]
     else:
         assert not notices
