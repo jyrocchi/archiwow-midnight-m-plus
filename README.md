@@ -10,7 +10,7 @@ An [Archipelago](https://archipelago.gg/) world for **World of Warcraft Retail: 
 
 1. Install **Archipelago 0.6.8** and open `wowmidnights2.apworld` with Archipelago Launcher. On Windows, you can also copy it into `C:\ProgramData\Archipelago\custom_worlds\`. To update an existing installation, replace the file and reopen the client. You do not need to regenerate your seed.
 2. To configure your slot, open **Archipelago Launcher → Options Creator** and select `WoWMidnightS2`. In **Goal**, set **Progression Balance**, **Minimum Keystone Level**, and **Victory Requirement**. Under **Character → List your Class/Spec → Edit**, type at least three letters of a class or specialization to see suggestions. Export the YAML for your host or start from an [example](examples/). Use a different slot name for each player in a multiworld.
-3. Open **Archipelago Launcher → JyroPielago MidnightS2**, enter the server address, and click **Connect**. At the `Enter slot name:` prompt, type your slot name in **Command**. If your host provides a `.apmanual` file, open it with the Launcher to prefill the slot.
+3. Open **Archipelago Launcher → JyroPielago MidnightS2**, enter the server address, and click **Connect**. At the `Enter slot name:` prompt, type your slot name in **Command**.
 4. Open **Journey** to see dungeon permits, checks, and timed runs in **Goal**. Set up automatic tracking or use the optional addon to import runs manually.
 
 ### Automatic tracking with Combat Log
@@ -22,7 +22,7 @@ An [Archipelago](https://archipelago.gg/) world for **World of Warcraft Retail: 
 2. In **JyroPielago → Combat Log**, click **Browse…** and select the WoW installation, `_retail_`, or `Logs` folder. You can also paste the path and press Enter. The reader follows the latest `WoWCombatLog*.txt` and remembers the folder when you reopen the client.
 3. While connected to your slot, switch to **Auto: on** before the keystone starts. The client remembers this setting. **Auto: off** still shows log events without sending new checks.
 
-Auto must see the key start and verify that the dungeon and specialization were unlocked at that point. If you open the reader mid-run, it can recover the dungeon ID and key level from the latest 64 MiB of the current log for display. Use the manual import for runs whose start Auto did not see. WoW can take time to write combat events to disk, so checks do not always appear the moment a boss dies.
+With **"Auto: on"**, the reader must see the key start and verify that the dungeon and specialization were unlocked at that point before it can send checks. If you open the reader mid-run, it can recover the dungeon ID and key level from the latest 64 MiB of the current log for display. Use the manual import if the reader missed the key start. WoW can take time to write combat events to disk, so checks do not always appear the moment a boss dies.
 
 ### Manual import with APWoW
 

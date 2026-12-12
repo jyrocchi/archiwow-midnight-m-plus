@@ -15,7 +15,7 @@ APWorld de [Archipelago](https://archipelago.gg/) para **World of Warcraft Retai
 
 1. Instala **Archipelago 0.6.8** y abre `wowmidnights2.apworld` con Archipelago Launcher. También puedes copiarlo a `C:\ProgramData\Archipelago\custom_worlds\`. Si estás actualizando, reemplaza el archivo anterior y vuelve a abrir el cliente; no hace falta regenerar la seed.
 2. Para preparar un slot, abre **Archipelago Launcher → Options Creator** y selecciona `WoWMidnightS2`. En **Goal**, configura **Progression Balance**, **Minimum Keystone Level** y **Victory Requirement**. En **Character → List your Class/Spec → Edit**, escribe al menos tres letras de la clase o la spec para ver sugerencias. Exporta el YAML para el anfitrión o parte de un [ejemplo](examples/). Usa nombres de slot distintos en una sesión multijugador.
-3. Abre **Archipelago Launcher → JyroPielago MidnightS2**, introduce la dirección del servidor y pulsa **Connect**. Cuando aparezca `Enter slot name:`, escribe tu nombre de slot en **Command** y pulsa Enter. También puedes abrir el `.apmanual` que te entregó el anfitrión para precargar el slot.
+3. Abre **Archipelago Launcher → JyroPielago MidnightS2**, introduce la dirección del servidor y pulsa **Connect**. Cuando aparezca `Enter slot name:`, escribe tu nombre de slot en **Command** y pulsa Enter.
 4. Revisa en **Journey** los permisos, checks y progreso de **Goal**. Configura [Combat Log en vivo](#combat-log-en-vivo) para el envío automático o usa el [addon opcional](#importar-una-key-desde-wow) para importar runs manualmente.
 
 ### Combat Log en vivo
@@ -28,11 +28,11 @@ APWorld de [Archipelago](https://archipelago.gg/) para **World of Warcraft Retai
 3. Conecta tu slot y activa **Auto: on** para enviar checks. La preferencia queda guardada. El cliente debe estar abierto y conectado al slot antes de iniciar cada key.
 4. Cambia a **Auto: off** para seguir leyendo el log sin enviar checks nuevos. La pestaña muestra los eventos, la hora de lectura, el retraso y por qué no se pudo enviar un check en modo Auto.
 
-Si abres el lector con una key en curso, puede recuperar el ID y el nivel de los últimos 64 MiB del log actual. Ese historial solo aporta contexto al diagnóstico: para enviar checks de esa run, importa el reporte de `/apwow` desde **Journey**.
+Con **"Auto: on"**, el lector debe detectar el inicio de la key y verificar que la mazmorra y la especialización ya estaban desbloqueadas para poder enviar checks. Si abres el lector con una key en curso, puede recuperar el ID de la mazmorra y el nivel de los últimos 64 MiB del log actual para mostrarlos. Si el lector no detectó el inicio, importa el reporte de `/apwow` desde **Journey**. WoW puede tardar en escribir los eventos de combate en el disco, así que los checks no siempre aparecen en el momento en que muere el boss.
 
 Para abrir el cliente con el lector ya activo y el envío automático habilitado, puedes pasar `--combat-log-auto-folder "C:\ruta\World of Warcraft\_retail_"` entre sus argumentos, después del `--` del Launcher.
 
-`Dungeon ID` es el ID de modo desafío (por ejemplo, Murder Row `587`); `Instance ID` identifica el mapa (`2813`). La spec solo se atribuye al jugador local. Auto requiere haber observado los permisos de mazmorra y spec antes de empezar la key. Los checks pendientes de confirmación se reintentan en el mismo slot al reconectar. `Reset / empty end` identifica el cierre con ceros.
+`Dungeon ID` es el ID de modo desafío (por ejemplo, Murder Row `587`); `Instance ID` identifica el mapa (`2813`). La spec solo se atribuye al jugador local. Los checks pendientes de confirmación se reintentan en el mismo slot al reconectar. `Reset / empty end` identifica el cierre con ceros.
 
 **Timed** y **Overtime** comparan la duración oficial del cierre con la tabla `MapChallengeMode` de Blizzard, [verificada para Retail 12.1.7](https://wago.tools/db2/MapChallengeMode/csv?build=12.1.7.71401). Si falta la cabecera o no se puede validar la run, usa **Journey → Import Run from Clipboard** con el código del addon. El lector trabaja en solo lectura y solo envía a Archipelago los IDs de los checks en modo Auto.
 
