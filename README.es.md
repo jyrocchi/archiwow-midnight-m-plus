@@ -41,7 +41,7 @@ Se contrastó el formato con [WowCoach V22](https://wowcoach.gg/docs/combat-log)
 1. Extrae [`dist/APWoW.zip`](dist/APWoW.zip) en `World of Warcraft/_retail_/Interface/AddOns`. Al entrar a Retail **12.1.7**, ejecuta `/apwow` para abrir el panel. El addon registra la spec, los bosses y las fuerzas en las Mythic+ de Midnight Season 2.
 2. Durante o después de la key, pulsa **Prepare copy** y copia el texto `WOWMPLUS1:…` con Ctrl+C.
 3. En **Journey**, pulsa **Import Run from Clipboard** y revisa los checks pendientes. La vista previa todavía no envía nada.
-4. Si la key pertenece a esta sesión y ya tenías los permisos al iniciarla, pulsa **Send checks**. Una key válida en tiempo también se añade al panel **Goal**. También puedes usar `/wow_import <código>` y `/wow_confirm` desde **Command**.
+4. Si la key pertenece a esta sesión y ya tenías los permisos al iniciarla, pulsa **Send checks**. Una key válida en tiempo también se añade al panel **Goal**.
 
 En seeds nuevas, importar una key parcial solo propone bosses observados; una key terminada fuera de tiempo puede añadir los checks de completado sin avanzar Goal. El addon no se conecta al servidor ni puede comprobar cuándo recibiste los permisos.
 
