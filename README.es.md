@@ -79,6 +79,16 @@ El cliente comprueba los permisos de mazmorra y especialización al registrar ch
 
 Referencias: [rotación oficial de Blizzard](https://worldofwarcraft.blizzard.com/en-us/news/24294369/), [listado de encuentros](https://conquestcapped.com/guides/wow/mythic-plus-dungeons-list/), [documentación de Manual](https://github.com/ManualForArchipelago/Manual/tree/manual_stable_20260319/docs) y [conexión del cliente](https://github.com/ManualForArchipelago/Manual/blob/manual_stable_20260319/docs/play/connect-client.md).
 
+## Checks
+
+Al completar checks puedes obtener estas recompensas en Archipelago:
+
+| Recompensa | Descripción |
+| --- | --- |
+| Dungeon permit | Desbloquea una mazmorra concreta para tu slot. Para obtener checks en ella, necesitas su permiso antes de iniciar la key. |
+| Spec permit | Desbloquea una de las especializaciones que seleccionaste para tu slot. Para obtener checks con esa spec, necesitas su permiso antes de iniciar la key. |
+| Headpat! | Headpat! es la recompensa de relleno porque, por la política de Blizzard, esta integración no puede otorgar objetos ni bloquear habilidades en WoW. Como esta es mi primera versión de Archipelago para WoW, estoy estudiando los datos que se guardan con `/combatlog` para ver si puedo validar runs en las que se usen únicamente ciertos hechizos. Por ahora, ¡disfruten sus headpats! :) |
+
 ## Para agentes de IA
 
 ### Build y pruebas

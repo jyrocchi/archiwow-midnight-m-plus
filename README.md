@@ -58,6 +58,16 @@ Python, Git, and the packages in [`requirements-dev.txt`](requirements-dev.txt) 
 
 See the [tracker notes](tracker.md), [Blizzard’s dungeon rotation](https://worldofwarcraft.blizzard.com/en-us/news/24294369/), and the [APWoW design notes](docs/addon-midnight.md) for more detail.
 
+## Checks
+
+Completing checks can earn these rewards in Archipelago:
+
+| Reward | Description |
+| --- | --- |
+| Dungeon permit | Unlocks a specific dungeon for your slot. To earn checks there, you need its permit before starting the key. |
+| Spec permit | Unlocks one of your selected specializations for your slot. To earn checks with that spec, you need its permit before starting the key. |
+| Headpat! | Headpat! is the filler reward because Blizzard's policy doesn't allow this integration to grant items or lock abilities in WoW. This is my first version of Archipelago for WoW, and I'm studying the data recorded by `/combatlog` to see whether I can validate runs that use only certain spells. For now, enjoy your headpats! :) |
+
 ## For AI Agents
 
 ### Build and Tests
