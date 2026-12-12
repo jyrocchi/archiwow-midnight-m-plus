@@ -79,6 +79,61 @@ def test_live_v22_metadata_and_local_spec(tmp_path):
     assert not any(sync.consume(event) for event in events)
 
 
+@pytest.mark.parametrize("changes_during_key", [False, True])
+@pytest.mark.parametrize(("second_guid", "second_spec_id", "second_spec", "spell_id", "permit"), [
+    ("Player-1-DEF", 250, "death_knight_blood", 49576, "death_grip"),
+    ("Player-1-ABC", 65, "paladin_holy", 115750, "blinding_light"),
+])
+def test_local_character_and_spec_are_identified_at_each_key_start(
+    tmp_path, second_guid, second_spec_id, second_spec, spell_id, permit, changes_during_key,
+):
+    logs = tmp_path / "Logs"
+    logs.mkdir()
+    provider = CombatLogProvider(str(logs))
+    start = provider.started_at + timedelta(seconds=2)
+    stats = "1,265,622,44483,3402,0,0,0,0,861,861,861,24,0,682,682,682,111,920,685,685,685,1179"
+    paladin = 'Player-1-ABC,"Paladin",0x511,0x0'
+    second_player = f'{second_guid},"Local",0x511,0x0'
+    target = 'Creature-0-123-2813-42-123-000001,"NPC",0x10a48,0x0'
+    changed_spec_id = 66 if second_spec_id == 65 else 251
+    payloads = [
+        (0, HEADER), (1, START), (1, f"COMBATANT_INFO,Player-1-ABC,{stats},66,[(1,2,3)],()"),
+        (2, f'SPELL_CAST_SUCCESS,{paladin},{target},853,"Hammer of Justice",0x2'), (3, END),
+        (4, 'ZONE_CHANGE,0,"Silvermoon City",0'), (5, HEADER),
+        (6, START), (6, f"COMBATANT_INFO,Player-1-234,{stats},66,[(1,2,3)],()"),
+        (6, f"COMBATANT_INFO,{second_guid},{stats},{second_spec_id},[(1,2,3)],()"),
+        (7, f'SPELL_CAST_SUCCESS,{second_player},{target},{spell_id},"Spell",0x20'), (8, END),
+    ]
+    if changes_during_key:
+        payloads.insert(-1, (7, f"COMBATANT_INFO,{second_guid},{stats},{changed_spec_id},[(1,2,3)],()"))
+    append(logs / "WoWCombatLog.txt", b"".join(
+        line(payload, start + timedelta(seconds=offset), "0") for offset, payload in payloads
+    ))
+    events, errors = provider.poll()
+    assert not errors
+    casts = [event for event in events if event.name == "SPELL_CAST_SUCCESS"]
+    assert [(event.spec_id, event.spell_permits) for event in casts] == [
+        (66, ("hammer_of_justice",)),
+        (second_spec_id, (permit,)),
+    ]
+    assert casts[1].spec_at == start + timedelta(seconds=6)
+
+    checks = CombatLogChecks()
+    checks.observe_access(tmp_path / "slot.json", {"murder_row"}, {"paladin_protection", second_spec},
+                          10, provider.started_at, spell_receipts={"hammer_of_justice": None, permit: start})
+    reports, diagnostics = [], []
+    for event in events:
+        if report := checks.consume(event):
+            reports.append(report[1])
+        if checks.diagnostic:
+            diagnostics.append(checks.diagnostic)
+    if changes_during_key:
+        assert not reports
+        assert "The local specialization no longer matches the one recorded at key start." in diagnostics
+    else:
+        assert [(run.spec, run.result) for run in reports] == [(second_spec, "timed")]
+
+
 def test_live_tail_skips_history_and_handles_splits_rotation_and_truncation(tmp_path):
     logs = tmp_path / "Logs"
     logs.mkdir()

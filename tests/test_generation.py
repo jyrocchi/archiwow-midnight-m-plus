@@ -84,14 +84,9 @@ def read_seed(ap, folder, players, seed=30319):
         assert raw[0] == 3
         data = SeedReader(io.BytesIO(zlib.decompress(raw[1:]))).load()
         spoiler = archive.read(next(name for name in archive.namelist() if name.endswith("_Spoiler.txt"))).decode("utf-8")
-        manual_slots = {}
-        for name in archive.namelist():
-            if name.endswith(".apmanual"):
-                with ZipFile(io.BytesIO(archive.read(name))) as manual:
-                    manifest = json.loads(manual.read("archipelago.json"))
-                    assert manifest["game"] == GAME_ID
-                    manual_slots[manifest["player_name"]] = manifest["player"]
-    return data, spoiler, manual_slots
+        assert not any(name.endswith(".apmanual") for name in archive.namelist())
+    slots = {info.name: slot for slot, info in data["slot_info"].items() if info.game == GAME_ID}
+    return data, spoiler, slots
 
 
 def check_slot(data, slots, player, expected_checks):

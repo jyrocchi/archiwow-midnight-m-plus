@@ -120,6 +120,6 @@ try {
 }
 ```
 
-Open **JyroPielago MidnightS2** and connect to `127.0.0.1:38230` as `WarlockTest`, or open that slot’s `.apmanual` from the generated ZIP. The server uses the ZIP without extracting it. The example produces **68 checks** (44 base and 24 specialization checks) and requires timing all eight dungeons at **+10** or higher.
+Open **JyroPielago MidnightS2** and connect to `127.0.0.1:38230` as `WarlockTest`. The server uses the ZIP without extracting it. The example produces **68 checks** (44 base and 24 specialization checks) and requires timing all eight dungeons at **+10** or higher.
 
 To test automatic tracking, use a test Combat Log and the local slot. Verify in **Journey** that boss checks arrive before the key ends and that **Goal** only advances for an in-time completion. Keep local logs, generated seeds, and saves out of Git; `local/` is ignored.

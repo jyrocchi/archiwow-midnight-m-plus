@@ -219,6 +219,8 @@ class _RetailParser:
             self.key = (instance_id, dungeon_id, level)
             self.zone = instance_id
             self.encounter = None
+            # A log file can span multiple characters without a version change.
+            self.local_guid = None
             self.specs.clear()
             return self._event(name, event_at, read_at, detail=fields[0])
         if name == b"CHALLENGE_MODE_END":

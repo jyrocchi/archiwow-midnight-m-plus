@@ -137,6 +137,6 @@ try {
 }
 ```
 
-Abre **JyroPielago MidnightS2** y conecta `WarlockTest` a `127.0.0.1:38230`, o abre el `.apmanual` de ese slot incluido en el ZIP de la seed. El servidor usa el ZIP sin extraer. La configuración de ejemplo tiene **68 checks** (44 base y 24 de spec), y la meta requiere las ocho mazmorras en tiempo a **+10** o superior. `--release_mode auto` libera los checks restantes al ganar; `--collect_mode disabled` evita recoger también objetos de otros mundos.
+Abre **JyroPielago MidnightS2** y conecta `WarlockTest` a `127.0.0.1:38230`. El servidor usa el ZIP sin extraer. La configuración de ejemplo tiene **68 checks** (44 base y 24 de spec), y la meta requiere las ocho mazmorras en tiempo a **+10** o superior. `--release_mode auto` libera los checks restantes al ganar; `--collect_mode disabled` evita recoger también objetos de otros mundos.
 
 Para probar el envío automático, usa un log de prueba y el slot local. Comprueba en **Journey** que los checks del boss llegan antes de terminar la key y que **Goal** solo avanza con un completado en tiempo. Mantén los logs, seeds y guardados de prueba fuera de Git; `local/` está ignorado.
