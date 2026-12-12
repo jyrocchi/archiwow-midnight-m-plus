@@ -13,6 +13,8 @@ An [Archipelago](https://archipelago.gg/) world for **World of Warcraft Retail: 
 3. Open **Archipelago Launcher → JyroPielago MidnightS2**, enter the server address, and click **Connect**. At the `Enter slot name:` prompt, type your slot name in **Command**.
 4. Open **Journey** to see dungeon permits, checks, and timed runs in **Goal**. Set up automatic tracking or use the optional addon to import runs manually.
 
+To play with spell permits, check **Spells Unlock** below the specialization list under **Character** before exporting the YAML. With `spell_unlocks: true`, a new seed places the permits as filler rewards in existing checks.
+
 ### Automatic tracking with Combat Log
 
 1. In WoW, enable **Advanced Combat Logging**. Use `/combatlog` to start logging if another addon is not already doing so.

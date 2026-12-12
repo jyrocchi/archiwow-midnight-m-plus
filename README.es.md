@@ -18,6 +18,8 @@ APWorld de [Archipelago](https://archipelago.gg/) para **World of Warcraft Retai
 3. Abre **Archipelago Launcher → JyroPielago MidnightS2**, introduce la dirección del servidor y pulsa **Connect**. Cuando aparezca `Enter slot name:`, escribe tu nombre de slot en **Command** y pulsa Enter.
 4. Revisa en **Journey** los permisos, checks y progreso de **Goal**. Configura [Combat Log en vivo](#combat-log-en-vivo) para el envío automático o usa el [addon opcional](#importar-una-key-desde-wow) para importar runs manualmente.
 
+Para jugar con permisos de hechizos, marca **Spells Unlock** debajo de la lista de especializaciones en **Character** antes de exportar el YAML. Con `spell_unlocks: true`, la seed nueva reparte esos permisos como relleno en los checks existentes.
+
 ### Combat Log en vivo
 
 1. Abre **JyroPielago MidnightS2 → Combat Log**. Con **Browse…**, elige la carpeta de WoW, `_retail_` o `Logs`. También puedes escribir la ruta y pulsar Enter. El lector empieza al seleccionar la carpeta, sigue el `WoWCombatLog*.txt` más reciente y vuelve a iniciarse al abrir el cliente.

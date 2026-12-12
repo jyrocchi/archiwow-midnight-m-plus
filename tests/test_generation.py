@@ -99,7 +99,10 @@ def check_slot(data, slots, player, expected_checks):
     options = player[GAME_ID]
     started = 2
     selected = options["selected_specializations"]
-    spell_permits = {key for key, specs in SPELL_PERMIT_SPECS.items() if specs.intersection(selected)}
+    spell_permits = {
+        key for key, specs in SPELL_PERMIT_SPECS.items()
+        if options.get("spell_unlocks", False) and specs.intersection(selected)
+    }
     spec_permits = len(selected) > 1
     package = data["datapackage"][GAME_ID]
     assert data["slot_info"][slot].game == GAME_ID
@@ -192,6 +195,12 @@ def test_all_modalities_and_mixed_multiworld(installation, tmp_path):
             key for key, spec in SPECIALIZATIONS.items() if spec["role"] == role
         ]
         cases.append((player, count))
+    for player, _ in cases:
+        player[GAME_ID]["spell_unlocks"] = True
+    disabled = example("single_spec")
+    disabled["name"] = "SpellsOff"
+    disabled[GAME_ID]["spell_unlocks"] = False
+    cases.append((disabled, 44))
     official = {"name": "OfficialTest", "game": "ChecksFinder", "ChecksFinder": {}}
     data, spoiler, slots = read_seed(installation, tmp_path, [player for player, _ in cases] + [official])
     assert len(slots) == len(cases)

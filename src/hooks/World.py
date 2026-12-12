@@ -83,12 +83,14 @@ def before_create_regions(world: World, multiworld: MultiWorld, player: int):
         tracker_slot and world.specialization_permits_enabled
         and tracker_slot.get("specialization_training_enabled", True)
     )
-    if tracker_slot is None:
+    if tracker_slot is not None:
+        world.spell_permits = slot_spell_permits(tracker_slot)
+    elif world.options.spell_unlocks.value:
         world.spell_permits = tuple(
             key for key, specs in SPELL_PERMIT_SPECS.items() if specs.intersection(world.options.selected_specializations.value)
         )
     else:
-        world.spell_permits = slot_spell_permits(tracker_slot)
+        world.spell_permits = ()
 
 # Called after regions and locations are created, in case you want to see or modify that information. Victory location is included.
 def after_create_regions(world: World, multiworld: MultiWorld, player: int):

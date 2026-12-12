@@ -1,4 +1,4 @@
-from Options import Accessibility, Choice, OptionList, ProgressionBalancing, Visibility
+from Options import Accessibility, Choice, OptionList, ProgressionBalancing, Toggle, Visibility
 
 from ..logic.catalog import CLASSES, KEYSTONE_LEVELS, SPECIALIZATIONS
 
@@ -59,6 +59,15 @@ class SelectedSpecializations(OptionList):
     default = ("warlock_affliction",)
 
 
+class SpellsUnlock(Toggle):
+    """Add spell permits for your selected specializations as filler rewards in existing checks.
+
+    Combat Log Auto requires the matching permit to use a locked spell during a keystone.
+    """
+
+    display_name = "Spells Unlock"
+
+
 class VictoryRequirement(Choice):
     """Any Spec: Time each of the eight dungeons once, using any mix of unlocked specs.
 
@@ -79,6 +88,7 @@ def before_options_defined(options):
         "progression_balancing": ProgressionBalance,
         "accessibility": FullAccessibility,
         "selected_specializations": SelectedSpecializations,
+        "spell_unlocks": SpellsUnlock,
         "goal_difficulty": GoalDifficulty,
         "victory_requirement": VictoryRequirement,
     })
@@ -92,7 +102,7 @@ def after_options_defined(options):
 def before_option_groups_created(groups):
     return {
         "Goal": [ProgressionBalance, GoalDifficulty, VictoryRequirement],
-        "Character": [SelectedSpecializations],
+        "Character": [SelectedSpecializations, SpellsUnlock],
         **groups,
     }
 
