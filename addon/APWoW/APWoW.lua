@@ -31,8 +31,8 @@ if panel.InsetBg then
 end
 local illustration = panel:CreateTexture(nil, "BACKGROUND", nil, 2)
 illustration:SetTexture([[Interface\AddOns\]] .. addonName .. [[\Media\Jyrodoro.tga]])
-illustration:SetPoint("CENTER", 0, -10)
-illustration:SetSize(248, 248)
+illustration:SetPoint("CENTER", 104, 6)
+illustration:SetSize(208, 208)
 illustration:SetAlpha(0.30)
 
 local title = panel.TitleText or panel:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
