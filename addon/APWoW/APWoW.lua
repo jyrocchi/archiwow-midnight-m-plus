@@ -1,5 +1,6 @@
 local addonName = ...
 local SEASON = 18
+local artwork = [[Interface\AddOns\]] .. addonName .. [[\Media\Jyrodoro.tga]]
 local panel = CreateFrame("Frame", "APWoWFrame", UIParent, "BasicFrameTemplateWithInset")
 panel:SetSize(488, 290)
 panel:SetPoint("CENTER")
@@ -30,7 +31,7 @@ if panel.InsetBg then
     panel.InsetBg:SetVertexColor(0.60, 0.60, 0.60)
 end
 local illustration = panel:CreateTexture(nil, "BACKGROUND", nil, 2)
-illustration:SetTexture([[Interface\AddOns\]] .. addonName .. [[\Media\Jyrodoro.tga]])
+illustration:SetTexture(artwork)
 illustration:SetPoint("CENTER", 104, 6)
 illustration:SetSize(208, 208)
 illustration:SetAlpha(0.30)
@@ -342,8 +343,7 @@ copy:SetScript("OnClick", function()
     end
 end)
 
-SLASH_APWOW1 = "/apwow"
-SlashCmdList.APWOW = function()
+local function togglePanel()
     if panel:IsShown() then
         panel:Hide()
     else
@@ -351,6 +351,24 @@ SlashCmdList.APWOW = function()
         render()
     end
 end
+
+SLASH_APWOW1 = "/apwow"
+SlashCmdList.APWOW = togglePanel
+
+local minimapButton = CreateFrame("Button", "APWoWMinimapButton", Minimap)
+minimapButton:SetSize(30, 30)
+minimapButton:SetPoint("RIGHT", Minimap, "LEFT", 3, -16)
+minimapButton:SetNormalTexture(artwork)
+minimapButton:SetHighlightTexture([[Interface\Minimap\UI-Minimap-ZoomButton-Highlight]], "ADD")
+minimapButton:RegisterForClicks("LeftButtonUp")
+minimapButton:SetScript("OnClick", togglePanel)
+minimapButton:SetScript("OnEnter", function(button)
+    GameTooltip:SetOwner(button, "ANCHOR_LEFT")
+    GameTooltip:SetText("JyroPielago APWoW")
+    GameTooltip:AddLine("Click to open or close the Mythic+ panel.", 1, 1, 1)
+    GameTooltip:Show()
+end)
+minimapButton:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
 for _, event in ipairs({"ADDON_LOADED", "PLAYER_ENTERING_WORLD", "PLAYER_SPECIALIZATION_CHANGED",
                         "CHALLENGE_MODE_START", "CHALLENGE_MODE_COMPLETED", "CHALLENGE_MODE_RESET",

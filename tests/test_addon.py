@@ -18,6 +18,7 @@ def load_addon(*, start=True):
     function methods:StartMoving() self.moving = true end
     function methods:StopMovingOrSizing() self.moving = false end
     function methods:SetTexture(path) self.texturePath = path end
+    methods.SetNormalTexture = methods.SetTexture
     function methods:SetAlpha(alpha) self.alpha = alpha end
     function methods:SetText(text)
         self.text = text
@@ -36,13 +37,16 @@ def load_addon(*, start=True):
         return self.illustration
     end
     UIParent = {GetCenter = function() return 960, 540 end}
-    function CreateFrame()
+    Minimap = {}
+    function CreateFrame(_, name, parent)
         local frame = setmetatable({}, {__index = function(_, name)
             return methods[name] or function() end
         end})
         frame.TitleText = frame
         frame.InsetBg = setmetatable({}, getmetatable(frame))
         widgets[#widgets + 1] = frame
+        if name then _G[name] = frame end
+        frame.parent = parent
         return frame
     end
     SlashCmdList = {}
@@ -117,6 +121,22 @@ def test_addon_background_and_drag_position():
     """)
     assert panel.point[4] == -140 and panel.point[5] == 80
     assert parse_run(lua.eval("exportRun()")).bosses == {3101}
+
+
+def test_minimap_icon_toggles_the_same_panel_as_the_slash_command():
+    lua = load_addon()
+    assert lua.eval("APWoWMinimapButton.parent == Minimap")
+    assert lua.eval("APWoWMinimapButton.texturePath == widgets[1].illustration.texturePath")
+    lua.execute("""
+    local panel = APWoWFrame
+    assert(not panel:IsShown())
+    APWoWMinimapButton:OnClick()
+    assert(panel:IsShown())
+    APWoWMinimapButton:OnClick()
+    assert(not panel:IsShown())
+    SlashCmdList.APWOW()
+    assert(panel:IsShown())
+    """)
 
 
 def test_lua_exports_observed_progress_and_completed_runs_for_manual():

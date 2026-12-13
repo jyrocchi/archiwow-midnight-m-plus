@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.2
+
+- **APWoW 0.3.2** añade un botón a la izquierda del minimapa de WoW. Haz clic izquierdo para abrir o cerrar el panel de Mythic+. El comando `/apwow` sigue disponible.
+
+Si ya tienes el cliente v0.6.1, basta con actualizar el addon. Puedes seguir usando la misma seed.
+
 ## 0.6.1
 
 - **Goal: Any Spec** recupera el progreso a partir de los checks `Keystone Timed` confirmados por Archipelago, aunque falte el historial local.

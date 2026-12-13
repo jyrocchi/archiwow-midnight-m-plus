@@ -4,7 +4,7 @@
 
 An [Archipelago](https://archipelago.gg/) world for **World of Warcraft Retail: Midnight, Mythic+ Season 2**. You play in WoW, and **JyroPielago MidnightS2** sends checks to Archipelago. Dungeon permits unlock the dungeons you can play for your slot.
 
-[Download v0.6.1](https://github.com/jyrocchi/archiwow-midnight-m-plus/releases/tag/v0.6.1) · [`wowmidnights2.apworld`](dist/wowmidnights2.apworld) · [Optional WoW addon](dist/APWoW.zip)
+[Download v0.6.2](https://github.com/jyrocchi/archiwow-midnight-m-plus/releases/tag/v0.6.2) · [`wowmidnights2.apworld`](dist/wowmidnights2.apworld) · [Optional WoW addon](dist/APWoW.zip)
 
 ## Installation and Setup
 
@@ -28,7 +28,7 @@ With **"Auto: on"**, the reader must see the key start and verify that the dunge
 
 ### Manual import with APWoW
 
-1. Extract [`APWoW.zip`](dist/APWoW.zip) into `World of Warcraft/_retail_/Interface/AddOns` and type `/apwow` in WoW.
+1. Extract [`APWoW.zip`](dist/APWoW.zip) into `World of Warcraft/_retail_/Interface/AddOns`. In WoW, click the APWoW icon to the left of the minimap or type `/apwow` to open the panel.
 2. During or after the key, click **Prepare copy** and copy the `WOWMPLUS1:…` report with Ctrl+C.
 3. In **Journey**, click **Import Run from Clipboard** and review the proposed checks. If the run belongs to your session and both permissions were unlocked before it started, click **Send checks**. The equivalent commands are `/wow_import <code>` and `/wow_confirm`.
 
@@ -39,9 +39,9 @@ APWoW can recover progress still visible in WoW after reconnecting. Manual impor
 | Component | Version or requirement |
 | --- | --- |
 | Archipelago | [0.6.8](https://github.com/ArchipelagoMW/Archipelago/tree/0.6.8), tested with the official Windows installer |
-| APWorld | **v0.6.1**, Game ID `WoWMidnightS2`; includes the JyroPielago client |
+| APWorld | **v0.6.2**, Game ID `WoWMidnightS2`; includes the JyroPielago client |
 | World of Warcraft | **Retail: Midnight, Mythic+ Season 2**; Combat Log timing and the addon were tested on Retail **12.1.7** |
-| Optional WoW addon | **APWoW 0.3.1** for manual imports; not required for automatic Combat Log tracking |
+| Optional WoW addon | **APWoW 0.3.2** for manual imports; not required for automatic Combat Log tracking |
 | Manual core | [`manual_stable_20260319`](https://github.com/ManualForArchipelago/Manual/tree/f14927694656a33923817cd1b2ef556cab3eedda), bundled with the APWorld |
 
 Python, Git, and the packages in [`requirements-dev.txt`](requirements-dev.txt) are for building and testing; players do not need to install them.
