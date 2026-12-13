@@ -4,12 +4,12 @@
 
 APWorld de [Archipelago](https://archipelago.gg/) para **World of Warcraft Retail: Midnight, Mythic+ Season 2**. Se juega en WoW y los checks se envían desde **JyroPielago MidnightS2**. Recibir un `Dungeon Permit` desbloquea esa mazmorra según las reglas de la sesión.
 
-- [Descargas de la versión v0.6.0](https://github.com/jyrocchi/archiwow-midnight-m-plus/releases/tag/v0.6.0)
+- [Descargas de la versión v0.6.1](https://github.com/jyrocchi/archiwow-midnight-m-plus/releases/tag/v0.6.1)
 - APWorld y cliente JyroPielago MidnightS2: [`dist/wowmidnights2.apworld`](dist/wowmidnights2.apworld)
 - Game ID: `WoWMidnightS2`
 - YAML de prueba: [`examples/warlock_any_spec.yaml`](examples/warlock_any_spec.yaml)
 - Registro de keys: [`tracker.md`](tracker.md)
-- Addon de registro manual v0.3.0: [`dist/APWoW.zip`](dist/APWoW.zip) · [guía y diseño](docs/addon-midnight.md)
+- Addon de registro manual v0.3.1: [`dist/APWoW.zip`](dist/APWoW.zip) · [guía y diseño](docs/addon-midnight.md)
 
 ## Instalación y configuración
 

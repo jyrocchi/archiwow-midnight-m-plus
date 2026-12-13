@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1
+
+- **Goal: Any Spec** recupera el progreso a partir de los checks `Keystone Timed` confirmados por Archipelago, aunque falte el historial local.
+- El cliente y **APWoW 0.3.1** muestran el nuevo icono de JyroPielago. La ilustración del panel del addon se ajustó a la zona derecha.
+
+Puedes actualizar ambos archivos y seguir usando la misma seed.
+
 ## 0.6.0
 
 - **Character → Spells Unlock** activa hasta 105 permisos opcionales de **CC**, **Interrupts** y **Movement**, según las especializaciones elegidas. Son recompensas de relleno en los checks existentes.
