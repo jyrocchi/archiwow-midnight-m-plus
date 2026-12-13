@@ -2,6 +2,7 @@
 ## Title: JyroPielago APWoW MidnightS2
 ## Notes: Records your Midnight Mythic+ progress for manual Archipelago import.
 ## Version: 0.3.0
+## IconTexture: Interface\AddOns\APWoW\Media\Jyrodoro
 ## SavedVariablesPerCharacter: APWoWLog
 
 APWoW.lua
