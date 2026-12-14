@@ -1,4 +1,4 @@
-# Archiwow Midnight m+
+# Archiwow Midnight m+ Season2 (Futuramente S3)
 
 **English** · [Español](README.es.md)
 
